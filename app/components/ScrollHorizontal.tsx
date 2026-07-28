@@ -307,6 +307,7 @@ export default function ScrollHorizontal() {
           transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
           will-change: transform;
           cursor: default;
+          margin-top: 40px;
         }
 
         .card .card-img {
