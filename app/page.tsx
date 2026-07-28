@@ -14,6 +14,7 @@ import TrustedSection from "./components/TrustedSection";
 // import ServicesSlider from "./components/ServicesSlider";
 import Solutionss from "./solutions/Solutionss";
 import ScrollHorizontal from "./components/ScrollHorizontal";
+// import Test from "./components/Test";
 // import ExpertDetails from "./components/ExpertDetails";
 // import PortfolioPage from "./solutions/PortfolioPage";
 // import Banner from "./components/Banner";
@@ -34,6 +35,7 @@ export default function Home() {
         <AISolution />
         <SolutionSection />
         <ScrollHorizontal/>
+   
         {/* <Solut/> */}
     
         {/* <ServicesSlider /> */}
