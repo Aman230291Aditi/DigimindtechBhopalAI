@@ -26,14 +26,18 @@ const cardVariants: Variants = {
   visible: { opacity: 1, x: 0, transition: { duration: 0.7, ease: "easeOut" } },
 };
 
-const floatAnimation = {
-  y: [0, -10, 0],
-  transition: {
-    duration: 4,
-    ease: "easeInOut",
-    repeat: Infinity,
-    repeatType: "mirror",
-  },
+const floatAnimation: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: [0, -10, 0],
+    transition: {
+      duration: 4,
+      ease: "easeInOut",
+      repeat: Infinity,
+      repeatType: "mirror",
+    }
+  }
 };
 
 export default function Solutionss() {
