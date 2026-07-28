@@ -1,16 +1,12 @@
-/**
- * Portfolio Data
- * Single source of truth for all portfolio content
- */
 
 import type {
   PersonalInfo,
   Experience,
   Education,
   SocialLink,
-} from "@/types/portfolio";
+} from "../type/portfolio";
 
-// ===== Portfolio Data =====
+
 
 export const personalInfo: PersonalInfo = {
   name: "Sarah Mitchell",

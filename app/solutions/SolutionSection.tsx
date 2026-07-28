@@ -2,11 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { LayoutGroup, motion } from "framer-motion";
+import { LayoutGroup, motion, Variants } from "framer-motion";
 import { GradientText } from "@/components/ui/gradient-text";
 import { TextRotate } from "../components/TextRotate";
 import Button from "../components/Button";
-const cardVariants = {
+const cardVariants: Variants = {
   hidden: {
     opacity: 0,
     scale: 0.3, // Much smaller start
@@ -30,11 +30,11 @@ const cardVariants = {
 
 const SolutionSection = () => {
   // Data for the right side cards
-  const services = [
+  const solutions = [
     {
       id: 1,
       imageSrc: "/images/solutions/solution2.jpg",
-      title: "AI Solutions",
+      title: "ERP",
       description:
         "Empower your business with intelligent automation, speech recognition, machine learning, and AI-driven decision making.",
       buttonText: "Explore Solutions",
@@ -43,7 +43,7 @@ const SolutionSection = () => {
     {
       id: 2,
       imageSrc: "/images/solutions/solution1.avif",
-      title: "Research & Innovation",
+      title: "Project Management System",
       description:
         "Driving the next generation of technology through continuous research, innovation, and digital transformation.",
       buttonText: "Learn More",
@@ -52,7 +52,7 @@ const SolutionSection = () => {
     {
       id: 3,
       imageSrc: "/images/solutions/solution2.avif",
-      title: "Technology Consulting",
+      title: "Facility Management Solution",
       description:
         "Strategic consulting services that help organizations adopt modern technologies and achieve business goals.",
       buttonText: "Get Started",
@@ -61,7 +61,7 @@ const SolutionSection = () => {
     {
       id: 4,
       imageSrc: "/images/solutions/solution3.avif",
-      title: "Enterprise Solutions",
+      title: "Sports & Event Management System",
       description:
         "Customized enterprise applications designed to improve efficiency, productivity, and business growth.",
       buttonText: "View Solutions",
@@ -70,7 +70,7 @@ const SolutionSection = () => {
     {
       id: 5,
       imageSrc: "/images/solutions/solution4.avif",
-      title: "IT Solutions & Outsourcing",
+      title: "GPMS",
       description:
         "Reliable IT services and outsourcing solutions tailored to meet your business requirements.",
       buttonText: "Discover More",
@@ -79,7 +79,25 @@ const SolutionSection = () => {
     {
       id: 6,
       imageSrc: "/images/solutions/solution5.avif",
-      title: "Speech To Text",
+      title: "BG Management",
+      description:
+        "Convert spoken language into accurate text with our enterprise-grade speech recognition platform.",
+      buttonText: "Learn More",
+      buttonLink: "/speech-to-text",
+    },
+    {
+      id: 7,
+      imageSrc: "/images/solutions/solution5.avif",
+      title: "Human resource management system",
+      description:
+        "Convert spoken language into accurate text with our enterprise-grade speech recognition platform.",
+      buttonText: "Learn More",
+      buttonLink: "/speech-to-text",
+    },
+    {
+      id: 8,
+      imageSrc: "/images/solutions/solution5.avif",
+      title: "Fleet Management Solution",
       description:
         "Convert spoken language into accurate text with our enterprise-grade speech recognition platform.",
       buttonText: "Learn More",
@@ -172,26 +190,15 @@ const SolutionSection = () => {
                 <motion.p className="flex whitespace-pre" layout>
                   <TextRotate
                     texts={[
-                      "Services For Management.",
-                      "Services For Solutions.",
-                      "Services For Expertise.",
-                      "Services For Innovation.",
-                      "Services For Technology.",
-                      "Services For Development.",
-                      "Services For Digital.",
-                      "Services For Consulting.",
-                      "Services For Engineering.",
-                      "Services For Transformation.",
-                      "Services For Automation.",
-                      "Services For Cloud.",
-                      "Services For Software.",
-                      "Services For Strategy.",
-                      "Services For Security.",
-                      "Services For Analytics.",
-                      "Services For AI.",
-                      "Services For Products.",
-                      "Services For Support.",
-                      "Services For Design.",
+                      "AI Software Development",
+                      "LLM Development",
+                      "AI Consulting",
+                      "Video Analytics",
+                      "Technical Consulting",
+                      "Data Engineering",
+                      "Product Engineering",
+                      "Cloud Management",
+                      "Custom Solutions (Web Applications and Mobile Apps)",
                     ]}
                     mainClassName="text-4xl md:text-4xl font-bold text-gray-900 leading-tight  text-primary-blue overflow-hidden py-0.5 sm:py-1 md:py-2 justify-center rounded-xs pr-3 pl-1"
                     staggerFrom={"first"}
@@ -213,13 +220,11 @@ const SolutionSection = () => {
             </p>
 
             <Button href="/" label="Get Started Now" />
-
-           
           </div>
 
           {/* RIGHT COLUMN - SCROLLING CONTENT */}
           <div className="flex flex-col gap-8 py-16 md:py-20 lg:col-span-7">
-            {services.map((service) => (
+            {solutions.map((service) => (
               <motion.div
                 key={service.id}
                 variants={cardVariants}
@@ -230,8 +235,6 @@ const SolutionSection = () => {
               >
                 {/* Card Content */}
 
-
-                
                 <div className="relative z-10 flex flex-col md:flex-row rounded-xl bg-white p-2 ">
                   {/* Animated Border */}
                   {/* <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 animate-[spin_4s_linear_infinite] bg-[conic-gradient(from_0deg,#06b6d4,#8b5cf6,#06b6d4)]" /> */}

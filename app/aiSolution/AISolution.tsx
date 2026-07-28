@@ -36,7 +36,11 @@ const accordionItems = [
 ];
 
 // --- Accordion Item Component ---
-const AccordionItem = ({ item, isActive, onMouseEnter }) => {
+const AccordionItem = ({ item, isActive, onMouseEnter } :  {
+  item: any;
+  isActive: boolean;
+  onMouseEnter: () => void;
+}) => {
   return (
     <div
       className={`
@@ -51,11 +55,7 @@ const AccordionItem = ({ item, isActive, onMouseEnter }) => {
         src={item.imageUrl}
         alt={item.title}
         className="absolute inset-0 w-full h-full object-cover"
-        onError={(e) => {
-          e.target.onerror = null;
-          e.target.src =
-            "https://placehold.co/400x450/2d3748/ffffff?text=Image+Error";
-        }}
+       
       />
       {/* Dark overlay for better text readability */}
       <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/30"></div>
@@ -83,7 +83,7 @@ const AccordionItem = ({ item, isActive, onMouseEnter }) => {
 export function AISolution() {
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const handleItemHover = (index) => {
+  const handleItemHover = (index : number) => {
     setActiveIndex(index);
   };
 

@@ -160,11 +160,12 @@ const navItems: NavItem[] = [
             { label: "Cloud Management", href: "/services/cloud-management" },
             {
               label: "Custom Solutions(Web Applications and Mobile Apps)",
-              href: "/services/cloud-management",
+              href: "/services/custom-solutions",
             },
           ],
         },
         {
+          items: [],
           image: {
             src: "https://cdn.sanity.io/images/rjtqmwfu/web3-prod/576565d3fd7ed8946389af7b03c5d38a0b652b4e-576x576.png?auto=format&fit=max&q=100&w=288",
             alt: "Model Vault",
@@ -216,6 +217,7 @@ const navItems: NavItem[] = [
           ],
         },
         {
+          items: [],
           image: {
             src: "https://cdn.sanity.io/images/rjtqmwfu/web3-prod/c0c46b9c5008a6c82db0cf1c2acf23bf7dab0044-576x576.png?auto=format&fit=max&q=100&w=288",
             alt: "Digimind Labs",
@@ -245,7 +247,7 @@ const navItems: NavItem[] = [
       ],
     },
   },
-   {
+  {
     label: "Company",
     href: "/company",
     dropdown: {
@@ -254,7 +256,6 @@ const navItems: NavItem[] = [
           items: [
             { label: "About Us", href: "/about" },
             { label: "News & Event", href: "/careers" },
-          
           ],
         },
       ],
@@ -266,9 +267,7 @@ const navItems: NavItem[] = [
     dropdown: {
       sections: [
         {
-          items: [
-            { label: "Contact Sales", href: "/contact/sales" },
-          ],
+          items: [{ label: "Contact Sales", href: "/contact/sales" }],
         },
       ],
     },

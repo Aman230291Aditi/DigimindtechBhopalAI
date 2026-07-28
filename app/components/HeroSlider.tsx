@@ -148,7 +148,7 @@ export default function HeroSlider() {
                         duration: 0.8,
                         ease: [0.25, 0.46, 0.45, 0.94],
                       }}
-                      className="text-3xl font-black tracking-tight text-white sm:text-6xl lg:text-4xl xl:text-5xl"
+                      className="text-3xl font-black tracking-wide text-white sm:text-6xl lg:text-4xl xl:text-5xl"
                     >
                       {currentSlide.title}
                     </motion.h1>

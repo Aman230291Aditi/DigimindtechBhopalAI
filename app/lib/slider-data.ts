@@ -9,7 +9,7 @@ export interface SlideType {
 export const slides: SlideType[] = [
   {
     id: 1,
-    title: "AI",
+    title: "DIGIMING AI",
     description:
       "Transforming businesses through Artificial Intelligence, automation, predictive analytics, and intelligent decision-making systems.",
     image: "/images/banner/bg_6.jpg",

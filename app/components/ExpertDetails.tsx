@@ -467,12 +467,12 @@ export default function ExpertDetails() {
                     <h2 className="text-xl md:text-2xl font-semibold mb-6 md:mb-8">Skills</h2>
                     <div>
                       <div className="flex flex-wrap gap-2 md:gap-3">
-                        {personalInfo.skills.split(",").map((skill, index) => (
+                        {personalInfo.skills.split(",").map((item:any, index:number) => (
                           <span
                             key={index}
                             className="px-3 md:px-4 py-2 md:py-2 bg-secondary text-secondary-foreground text-sm md:text-body rounded-md active:scale-95 transition-transform"
                           >
-                            {skill.trim()}
+                            {item.trim()}
                           </span>
                         ))}
                       </div>

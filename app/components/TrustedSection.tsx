@@ -1,7 +1,43 @@
 "use client";
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
+import React from "react";
 
-const textVariants = {
+type Solution = {
+  label: string;
+  href: string;
+  iconUrl: string;
+};
+
+type LargeContent = {
+  logoUrl: string;
+  logoAlt: string;
+  title: string;
+  description: string;
+  link: string;
+  solutions: Solution[];
+};
+
+type LargeColumn = {
+  type: "large";
+  width: string;
+  content: LargeContent;
+};
+
+type SmallItem = {
+  logoUrl: string;
+  alt: string;
+  link: string;
+};
+
+type SmallGroupColumn = {
+  type: "small-group";
+  width: string;
+  items: SmallItem[];
+};
+
+type Column = LargeColumn | SmallGroupColumn;
+
+const textVariants: Variants = {
   hidden: { opacity: 0, y: 20 },
   visible: (i: number) => ({
     opacity: 1,
@@ -17,7 +53,7 @@ const textVariants = {
 // JSON data structure for all columns
 const columnsData = [
   {
-    type: "large",
+   type: "large" as const,
     width: "445px",
     content: {
       logoUrl:
@@ -38,7 +74,7 @@ const columnsData = [
     },
   },
   {
-    type: "small-group",
+    type: "small-group" as const,
     width: "220px",
     items: [
       {
@@ -56,7 +92,7 @@ const columnsData = [
     ],
   },
   {
-    type: "small-group",
+    type: "small-group" as const,
     width: "220px",
     items: [
       {
@@ -74,7 +110,7 @@ const columnsData = [
     ],
   },
   {
-    type: "large",
+    type: "large" as const,
     width: "445px",
     content: {
       logoUrl:
@@ -95,7 +131,7 @@ const columnsData = [
     },
   },
   {
-    type: "small-group",
+    type: "small-group" as const,
     width: "220px",
     items: [
       {
@@ -113,7 +149,7 @@ const columnsData = [
     ],
   },
   {
-    type: "large",
+    type: "large" as const,
     width: "445px",
     content: {
       logoUrl:
@@ -134,7 +170,7 @@ const columnsData = [
     },
   },
   {
-    type: "small-group",
+    type: "small-group" as const,
     width: "220px",
     items: [
       {
@@ -152,7 +188,7 @@ const columnsData = [
     ],
   },
   {
-    type: "small-group",
+    type: "small-group" as const,
     width: "220px",
     items: [
       {
@@ -170,7 +206,7 @@ const columnsData = [
     ],
   },
   {
-    type: "large",
+    type: "large" as const,
     width: "445px",
     content: {
       logoUrl:
@@ -197,7 +233,7 @@ const columnsData = [
     },
   },
   {
-    type: "small-group",
+    type: "small-group" as const,
     width: "220px",
     items: [
       {
@@ -217,17 +253,17 @@ const columnsData = [
 ];
 
 // Component to render a single column based on type
-const ColumnRenderer = ({ column }: { column: (typeof columnsData)[0] }) => {
+const ColumnRenderer = ({ column }: { column: Column }) => {
   if (column.type === "large") {
     const { content } = column;
     return (
       <div
-        className={`mq-column large  flex-shrink-0`}
+        className="mq-column large flex-shrink-0"
         style={{ width: column.width }}
       >
         <div className="mq-column-group">
           <div className="bg-white border rounded-md py-6">
-            <div className="grid_cards__card border-b  px-6 py-5 pb-3">
+            <div className="grid_cards__card border-b px-6 py-5 pb-3">
               <div className="grid_cards__card_content">
                 <a
                   href={content.link}
@@ -288,7 +324,10 @@ const ColumnRenderer = ({ column }: { column: (typeof columnsData)[0] }) => {
 
   // small-group type
   return (
-    <div className={`mq-column w-[${column.width}] flex-shrink-0`}>
+    <div
+      className="mq-column flex-shrink-0"
+      style={{ width: column.width }}
+    >
       <div className="mq-column-group flex flex-col gap-4">
         {column.items.map((item, idx) => (
           <a
@@ -318,7 +357,7 @@ const ColumnRenderer = ({ column }: { column: (typeof columnsData)[0] }) => {
 };
 
 export default function TrustedMarquee() {
-  // Duplicate the columns to create seamless loop (same as original)
+  // Duplicate the columns to create seamless loop
   const allColumns = [...columnsData, ...columnsData];
 
   return (
@@ -371,7 +410,7 @@ export default function TrustedMarquee() {
 
         {/* Continuous scrolling marquee with pause on hover */}
         <div
-          className="overflow-hidden w-full"
+          className="marquee-wrapper overflow-hidden w-full"
           onMouseEnter={(e) => {
             e.currentTarget
               .querySelector(".marquee-track")
@@ -384,7 +423,7 @@ export default function TrustedMarquee() {
           }}
         >
           <div
-            className="marquee-track flex flex-nowrap gap-6 animate-marquee"
+            className="marquee-track flex flex-nowrap gap-6"
             style={{ width: "max-content" }}
           >
             {allColumns.map((column, idx) => (
@@ -393,20 +432,17 @@ export default function TrustedMarquee() {
           </div>
         </div>
 
-        <style jsx>{`
-          .animate-marquee {
+        {/* Plain CSS with scoped class names */}
+        <style>{`
+          .marquee-track {
             animation: scroll 50s linear infinite;
           }
-          .animate-marquee.paused {
+          .marquee-track.paused {
             animation-play-state: paused;
           }
           @keyframes scroll {
-            0% {
-              transform: translateX(0);
-            }
-            100% {
-              transform: translateX(-50%);
-            }
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
           }
         `}</style>
       </div>

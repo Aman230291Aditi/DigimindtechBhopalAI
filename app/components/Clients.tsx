@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, Variants } from "framer-motion";
+
 type Logo = {
   src: string;
   alt: string;
@@ -107,7 +108,7 @@ const Clients: React.FC = () => {
             {rows[activeRow].map((logo, index) => (
               <motion.div
                 key={index}
-                variants={item}
+              
                 className="flex h-[60px] w-[170px] justify-center"
               >
                 <img
