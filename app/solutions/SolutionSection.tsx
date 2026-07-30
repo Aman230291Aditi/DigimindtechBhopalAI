@@ -181,7 +181,7 @@ const SolutionSection = () => {
         className="w-full relative bg-[#F5F9FF] min-h-[calc(100vh+850px)] dots-background "
         style={{ minHeight: `calc(100vh + ${SCROLL_DISTANCE})` }}
       >
-        <div className="max-w-7xl mx-auto px-5 lg:px-5 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 h-full">
+        <div className="max-w-7xl mx-auto px-8 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 h-full">
           {/* LEFT COLUMN - STICKY */}
           <div className="sticky top-0 h-screen flex flex-col justify-center items-start py-16 lg:col-span-5">
             <h2 className="text-4xl md:text-4xl font-bold text-gray-900 leading-tight mb-2">
@@ -216,7 +216,7 @@ const SolutionSection = () => {
             </h2>
             <p className="text-gray-500 text-md leading-relaxed mb-8 max-w-md">
               We always provide people a complete solution focused of any
-              business. We work with the world's leading forest products, paper.
+              business. We work with the world&apos;s leading forest products, paper.
             </p>
 
             <Button href="/" label="Get Started Now" />

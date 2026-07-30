@@ -112,7 +112,7 @@ export default function ScrollHorizontal() {
     <>
       <div ref={containerRef} className="scroll-wrap">
         <div className="sticky-stage">
-          <motion.div className="track" style={{ x }}>
+          <motion.div className="track px-8 lg:px-8 " style={{ x }}>
             {/* Left panel */}
             <div className="left-panel">
             
@@ -197,7 +197,7 @@ export default function ScrollHorizontal() {
         .track {
           display: flex;
           gap: ${GAP}px;
-          padding: 0 5vw;
+       
           will-change: transform;
           align-items: center;
           height: 100%;
