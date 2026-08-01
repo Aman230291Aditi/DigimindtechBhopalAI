@@ -94,9 +94,9 @@ console.log(canvasRef);
           With Us!
         </h1>
 
-        <h5 className="font-bold text-xl mb-2 md:text-xl italic bg-white text-neutral mb-3 px-3 py-1 rounded-sm x-3">info@digimindtechnology.com</h5>
-        <p className="text-xs text-white  mx-auto mb-5 lg:mb-2">Join founders and teams building the next generation of digital products.</p>
-      <div className="w-full max-w-md relative">
+        {/* <h5 className="font-bold text-xl mb-2 md:text-xl italic bg-white text-neutral mb-3 px-3 py-1 rounded-sm x-3">info@digimindtechnology.com</h5> */}
+        <p className="text-xs mt-5 text-white  mx-auto mb-5 lg:mb-2">Join founders and teams building the next generation of digital products.</p>
+      <div className="w-full max-w-md relative mt-2">
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center bg-gray-100/90 backdrop-blur-sm rounded-xl p-1.5 shadow-sm border border-white/40">
             {/* Email Input */}
             <div className="flex items-center flex-grow px-4 py-3">

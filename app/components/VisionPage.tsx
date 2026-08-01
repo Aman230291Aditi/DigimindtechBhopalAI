@@ -5,6 +5,7 @@ import { motion, LayoutGroup, Transition } from "framer-motion";
 import { Linkedin } from "lucide-react";
 import Image from "next/image";
 import Button from "./Button";
+import SoftBlurIn from "./About/SoftBlurInProps";
 
 // --- Types ---
 type TabData = {
@@ -132,10 +133,10 @@ export default function VisionPage() {
         <div className="relative z-20">
           {/* Header Section */}
           <div className="text-center mb-10">
-            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-              We create a culture that inspires us to <br /> work smart,
-              together
-            </h1>
+            <SoftBlurIn className="text-3xl md:text-4xl font-bold text-gray-900 mb-3 block">
+              We create a culture that inspires us to together
+            </SoftBlurIn>
+            <SoftBlurIn className="text-3xl md:text-4xl font-bold text-gray-900 mb-3 block">Work smart.</SoftBlurIn> 
           </div>
 
           {/* Custom Tab Navigation */}

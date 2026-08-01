@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import SoftBlurIn from "../components/About/SoftBlurInProps";
 // --- Data for the image accordion ---
 const accordionItems = [
   {
@@ -93,16 +94,16 @@ export function AISolution() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-12">
           {/* Left Side: Text Content */}
           <div className="w-full md:w-1/2 text-center md:text-left">
-            <h2 className="text-4xl md:text-6xl font-bold text-gray-900 leading-tight mb-0">
+            <SoftBlurIn className="text-4xl md:text-6xl font-bold text-gray-900 leading-tight mb-0 block">
               AI moves fast.
-            </h2>
-            <h2 className="text-4xl md:text-4xl font-bold text-gray-900 leading-tight mb-6">
+            </SoftBlurIn>
+            <SoftBlurIn className="text-4xl md:text-4xl font-bold text-gray-900 leading-tight mb-6 block">
               Your reputation moves faster.
-            </h2>
-            <p className="text-gray-500 text-lg leading-relaxed mb-8 max-w-md">
+            </SoftBlurIn>
+            <SoftBlurIn className="text-gray-500 text-lg leading-relaxed mb-8 max-w-md block">
               We always provide people a complete solution focused of any
               business. We work with the world's leading forest products, paper.
-            </p>
+            </SoftBlurIn>
             <Link
               href="#"
               className="inline-flex items-center px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md transition-colors"

@@ -12,6 +12,7 @@ import { Navigation, Autoplay } from "swiper/modules";
 import { Swiper as SwiperType } from "swiper";
 import { ArrowUpRight, Pause, Play, ArrowRight, ArrowLeft } from "lucide-react";
 import Button from "./Button";
+import SoftBlurIn from "./About/SoftBlurInProps";
 // 1. Define the TypeScript interface for the project data
 interface Project {
   title: string;
@@ -205,13 +206,13 @@ const NewsAndEvents: React.FC = () => {
       {/* Header Section */}
       <div className="flex flex-col md:flex-row justify-between px-8 items-start md:items-end mb-12 gap-6 ">
         <div className="max-w-2xl">
-          <h2 className="text-2xl md:text-3xl font-bold text-black mb-4 tracking-tight">
+          <SoftBlurIn className="text-2xl md:text-3xl font-bold text-black mb-4 tracking-tight block">
             Latest News & Events
-          </h2>
-          <p className="text-gray-600 text-lg leading-relaxed">
+          </SoftBlurIn>
+          <SoftBlurIn className="text-gray-600 text-lg leading-relaxed block">
             Discover recent updates, success stories, product launches, and
             events happening across our organization.
-          </p>
+          </SoftBlurIn>
         </div>
 
         {/* Custom Navigation & Timer Controls */}
