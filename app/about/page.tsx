@@ -5,8 +5,10 @@ import StaggerFromCenter from "../components/About/StaggerFromCenterProps";
 import { useRef } from "react";
 import { motion, Variants } from "framer-motion";
 import ScrollRevealParagraph from "../components/About/ScrollRevealParagraph";
-import DigimindTeam from "../components/About/DigimindTeam";
 
+import LeadershipPage from "../components/About/Leadership";
+import BusinessPage from "../components/About/Business";
+import Digimindteam from "../components/About/Digimindteam";
 
 // import {
 //   AppleHelloEnglishEffect,
@@ -257,7 +259,10 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-    <DigimindTeam/>
+
+<LeadershipPage/>
+<BusinessPage/>
+<Digimindteam/>
       {/* <div className="mt-44 w-full p-8">
         <ScrollRevealParagraph
           className="text-foreground"

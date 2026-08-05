@@ -237,7 +237,7 @@ export default function KeyStatics() {
               <p className="text-gray-500 mx-auto">
                 We give you the power to grow! Explore Our Solutions
               </p>
-              <svg
+              {/* <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
@@ -250,7 +250,7 @@ export default function KeyStatics() {
                   strokeLinejoin="round"
                   d="M8.25 4.5l7.5 7.5-7.5 7.5"
                 />
-              </svg>
+              </svg> */}
             </div>
           </motion.div>
         </div>

@@ -482,10 +482,10 @@ export default function Navbar() {
             <img
               alt="Digimind"
               title="Digimind Technology"
-              width="140"
+              width="160"
               height="auto"
-              className="hidden w-[140px] md:block"
-              src="/images/logo-white.png"
+              className="hidden w-[160px] md:block"
+              src="/images/dmt-white.svg"
             />
             <img
               alt="Digimind"
@@ -493,7 +493,7 @@ export default function Navbar() {
               width="32"
               height="32"
               className="h-8 w-8 md:hidden"
-              src="/images/Digimind_Logo6.png"
+              src="/images/dmt-white.svg"
             />
           </Link>
 
