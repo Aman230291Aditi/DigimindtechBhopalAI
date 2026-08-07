@@ -116,32 +116,7 @@ const leaders = [
   },
 ];
 
-// --- VARIANTS ---
-const textVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.2, duration: 0.8, ease: [0.25, 0.1, 0.25, 1] },
-  }),
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 },
-  hover: { y: -8, boxShadow: "0px 20px 40px rgba(0,0,0,0.15)" },
-};
-
-const iconVariants = {
-  hidden: { opacity: 0, scale: 0.6, rotate: -10 },
-  visible: { opacity: 1, scale: 1, rotate: 0 },
-};
-
-const sidebarVariants = {
-  hidden: { x: "100%", opacity: 0.5 },
-  visible: { x: 0, opacity: 1 },
-};
-
+    
 // --- LEADER CARD COMPONENT (With your exact styles & Sidebar Trigger) ---
 const LeaderCard = ({
   leader,
@@ -214,7 +189,7 @@ const LeaderCard = ({
 };
 
 // --- MAIN PAGE COMPONENT ---
-export default function Digimindteam() {
+export default function DevelopmentTeam() {
   const [selectedMember, setSelectedMember] = useState<
     (typeof leaders)[0] | null
   >(null);
