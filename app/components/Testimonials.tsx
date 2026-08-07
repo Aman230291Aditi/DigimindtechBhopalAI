@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence , Variants} from "framer-motion";
+import { motion, AnimatePresence, Variants } from "framer-motion";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
 
-const textVariants: Variants  = {
+const textVariants: Variants = {
   hidden: { opacity: 0, y: 20 },
   visible: (i: number) => ({
     opacity: 1,
@@ -25,8 +25,7 @@ const testimonials = [
     name: "CFO - Bharat Benz ",
     role: "Design Director",
     company: "Bharat Benz",
-    image:
-      "https://plus.unsplash.com/premium_photo-1689551671541-31a345ce6ae0?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8YXZhdGFyc3xlbnwwfHwwfHx8MA%3D%3D",
+    image: "./images/testimonials/bharat_benz.webp",
   },
   {
     id: 2,
@@ -35,8 +34,7 @@ const testimonials = [
     name: "Manager - Daimler",
     role: "Manager",
     company: "Daimler",
-    image:
-      "https://plus.unsplash.com/premium_photo-1689568126014-06fea9d5d341?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fGF2YXRhcnN8ZW58MHx8MHx8fDA%3D",
+    image: "./images/testimonials/daimler.webp",
   },
   {
     id: 3,
@@ -45,28 +43,25 @@ const testimonials = [
     name: "Country Head - ISS",
     role: "Country Head",
     company: "ISS",
-    image:
-      "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8YXZhdGFyc3xlbnwwfHwwfHx8MA%3D%3D",
+    image: "./images/testimonials/iss.webp",
   },
-   {
+  {
     id: 4,
     quote:
       "Digimind provided an amazing product and we are satisfied with the results.",
     name: "GM - Wurth",
     role: "General Manager",
     company: "Wurth",
-    image:
-      "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8YXZhdGFyc3xlbnwwfHwwfHx8MA%3D%3D",
+    image: "./images/testimonials/wurth.webp",
   },
-    {
+  {
     id: 5,
     quote:
       "The team is quick in responding and really cares for their client success.",
     name: "President - CII",
     role: "President",
     company: "CII",
-    image:
-      "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8YXZhdGFyc3xlbnwwfHwwfHx8MA%3D%3D",
+    image: "./images/testimonials/CII.webp",
   },
 ];
 
@@ -90,9 +85,8 @@ export function Testimonials() {
       intervalRef.current = null;
     }
 
-    // Only start auto-play if not paused and not hovering
     if (!isPaused && !isHovering) {
-      intervalRef.current = setInterval(nextTestimonial, 4000); // Change every 4 seconds
+      intervalRef.current = setInterval(nextTestimonial, 6000); 
     }
 
     // Cleanup on unmount or when dependencies change
@@ -134,8 +128,8 @@ export function Testimonials() {
       >
         <source src="/videos/V1-Draft.mp4" type="video/mp4" />
       </video>
-{/* Dark Overlay */}
-  <div className="absolute inset-0 bg-white/30 h-full"></div>
+      {/* Dark Overlay */}
+      <div className="absolute inset-0 bg-white/30 h-full"></div>
       <div className="w-full max-w-5xl mx-auto px-6 py-15">
         <div className="space-y-2 mb-10 relative z-9">
           <motion.h1

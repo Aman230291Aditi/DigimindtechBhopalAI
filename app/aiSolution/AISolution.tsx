@@ -8,7 +8,7 @@ const accordionItems = [
   {
     id: 1,
     title: "Speech To Text",
-    imageUrl: "./images/solutions/ai.png",
+    imageUrl: "./images/solutions/texttospeech.png",
   },
   {
     id: 2,
@@ -59,7 +59,7 @@ const AccordionItem = ({ item, isActive, onMouseEnter } :  {
        
       />
       {/* Dark overlay for better text readability */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/30"></div>
+      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-black/10"></div>
 
       {/* Caption Text */}
       <span

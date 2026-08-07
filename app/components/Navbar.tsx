@@ -255,7 +255,7 @@ const navItems: NavItem[] = [
         {
           items: [
             { label: "About Us", href: "/about" },
-            { label: "News & Event", href: "/careers" },
+            { label: "News & Event", href: "/events" },
           ],
         },
       ],
