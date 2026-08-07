@@ -38,7 +38,7 @@ const Button: React.FC<WorkButtonProps> = ({
                    leading-none rounded-l-xl font-bold 
                    transition-[background-color,color,margin-right,padding-right] duration-600 
                    ease-[cubic-bezier(.25,1,.5,1)]
-                   bg-[#06a5e7] text-white
+                   bg-[#2d56d7] text-white
                    group-hover:bg-[#12e408] group-hover:text-[#ffffff] 
                    group-hover:mr-3 group-hover:pr-3.5"
       >
@@ -57,7 +57,7 @@ const Button: React.FC<WorkButtonProps> = ({
             <path
               d="M0 0h5.63c7.808 0 13.536 7.337 11.642 14.91l-6.09 24.359A11.527 11.527 0 0 1 0 48V0Z"
               className="transition-colors duration-600 ease-[cubic-bezier(.25,1,.5,1)] 
-                         fill-[#06a5e7] group-hover:fill-[#12e408]"
+                         fill-[#2d56d7] group-hover:fill-[#12e408]"
             />
           </svg>
         </span>

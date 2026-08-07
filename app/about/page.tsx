@@ -4,12 +4,11 @@ import StackinCard from "../components/About/StackingCard";
 import StaggerFromCenter from "../components/About/StaggerFromCenterProps";
 import { useRef } from "react";
 import { motion, Variants } from "framer-motion";
-import ScrollRevealParagraph from "../components/About/ScrollRevealParagraph";
 
-import LeadershipPage from "../components/About/Leadership";
+import BoardofDirector from "../components/About/BoardofDirector";
 import BusinessPage from "../components/About/Business";
 import Digimindteam from "../components/About/Digimindteam";
-
+// import Awards from "../components/About/Awards";
 // import {
 //   AppleHelloEnglishEffect,
 //   AppleHelloVietnameseEffect,
@@ -87,19 +86,19 @@ export default function AboutPage() {
       <div className=" text-white min-h-screen">
         {/* Hero */}
         <section className="h-screen flex flex-col items-center justify-center text-center px-6 relative overflow-hidden">
-            <video
-    autoPlay
-    loop
-    muted
-    playsInline
-    className="absolute inset-0 w-full h-full object-cover -z-10"
-  >
-    <source src="/videos/about-video.webm" type="video/mp4" />
-    Your browser does not support the video tag.
-  </video>
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="absolute inset-0 w-full h-full object-cover -z-10"
+          >
+            <source src="/videos/about-video.webm" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
 
-  {/* Optional Overlay */}
-  <div className="absolute inset-0 bg-black/50 -z-10"></div>
+          {/* Optional Overlay */}
+          <div className="absolute inset-0 bg-black/50 -z-10"></div>
           {/* <div
             className="absolute inset-0
     bg-[linear-gradient(to_right,#ffffff14_1px,transparent_1px),linear-gradient(#ffffff14_1px,transparent_1px)]
@@ -194,14 +193,11 @@ export default function AboutPage() {
             >
               WHO WE ARE
             </motion.span>
-
-
-           
           </motion.h2>
- <StaggerFromCenter className="text-center text-sm">
-              Delivering innovative technology solutions that empower businesses
-              to grow, transform, and succeed.
-            </StaggerFromCenter>
+          <StaggerFromCenter className="text-center text-sm">
+            Delivering innovative technology solutions that empower businesses
+            to grow, transform, and succeed.
+          </StaggerFromCenter>
           {/* Container for the three cards – no drag on this parent */}
           <div className="relative flex items-center justify-center gap-8 py-4">
             {/* Left Card – independently draggable */}
@@ -249,20 +245,28 @@ export default function AboutPage() {
               dragElastic={0.1}
               dragMomentum={false}
             />
-             <div className="absolute  bottom-[-18%] -right-30 left-auto">
-              <img alt="shape" className="three" src="/images/shape/03.png"></img>
+            <div className="absolute  bottom-[-18%] -right-30 left-auto">
+              <img
+                alt="shape"
+                className="three"
+                src="/images/shape/03.png"
+              ></img>
             </div>
             <div className="absolute rotate-[110deg] bottom-[-26%] -left-30 right-auto">
-              <img alt="shape" className="three" src="/images/shape/03.png"></img>
+              <img
+                alt="shape"
+                className="three"
+                src="/images/shape/03.png"
+              ></img>
             </div>
-           
           </div>
         </div>
       </section>
 
-<LeadershipPage/>
-<BusinessPage/>
-<Digimindteam/>
+      <BoardofDirector />
+      <BusinessPage />
+      <Digimindteam />
+      {/* <Awards/> */}
       {/* <div className="mt-44 w-full p-8">
         <ScrollRevealParagraph
           className="text-foreground"

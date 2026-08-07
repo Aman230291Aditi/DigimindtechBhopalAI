@@ -4,6 +4,8 @@ import Image from "next/image";
 import { Plus, X } from "lucide-react";
 import { motion, Variants, useAnimation } from "framer-motion";
 import { useState, useEffect } from "react";
+import BottomUpLetters from "./BottomUpLetters";
+import SoftBlurIn from "./SoftBlurInProps";
 
 // --- DATA (Added Bio field for the Sidebar) ---
 const leaders = [
@@ -12,90 +14,105 @@ const leaders = [
     role: "Chief Executive Officer & Co-Founder",
     image: "/images/teams/anoop.jpg",
     bio: "Felix is driven by the conviction that biology is the ultimate engineering challenge. In his role at Integrated Bio, he leads the overall scientific vision and corporate strategy.",
+    linkedin: "www.dmt.com",
   },
   {
     name: "Max Wilson, PhD",
     role: "Chief Technology Officer & Co-Founder",
     image: "/images/teams/ashish_pyasi.jpg",
     bio: "Max is driven by the conviction that biology is the ultimate engineering challenge. In his role at Integrated Bio, Max leads high-throughput screening technology and assay development. He is an Associate Professor at UC Santa Barbara, where since 2018 he has pioneered optogenetic systems. Max holds degrees in molecular biology and biophysics from Princeton.",
+    linkedin: "www.google.com",
   },
   {
     name: "Sarah Carter",
     role: "Chief Operating Officer",
     image: "/images/teams/biren.jpg",
     bio: "Sarah is driven by building operational excellence. She manages cross-functional teams to ensure seamless integration of research and commercialization. Her expertise lies in scaling biotech startups.",
+    linkedin: "www.google.com",
   },
   {
     name: "Emily Stone",
     role: "VP, Research",
     image: "/images/teams/team3.jpg",
     bio: "Emily leads the research division with a focus on developing next-generation genetic screening tools. Her background in RNA biology and computational genomics allows the team to accelerate target discovery.",
+    linkedin: "www.google.com",
   },
   {
     name: "Emily Stone",
     role: "VP, Research",
     image: "/images/teams/team3.jpg",
     bio: "Emily leads the research division with a focus on developing next-generation genetic screening tools. Her background in RNA biology and computational genomics allows the team to accelerate target discovery.",
+    linkedin: "www.google.com",
   },
   {
     name: "Emily Stone",
     role: "VP, Research",
     image: "/images/teams/team3.jpg",
     bio: "Emily leads the research division with a focus on developing next-generation genetic screening tools. Her background in RNA biology and computational genomics allows the team to accelerate target discovery.",
+    linkedin: "www.google.com",
   },
   {
     name: "Emily Stone",
     role: "VP, Research",
     image: "/images/teams/team3.jpg",
     bio: "Emily leads the research division with a focus on developing next-generation genetic screening tools. Her background in RNA biology and computational genomics allows the team to accelerate target discovery.",
+    linkedin: "www.google.com",
   },
   {
     name: "Emily Stone",
     role: "VP, Research",
     image: "/images/teams/team3.jpg",
     bio: "Emily leads the research division with a focus on developing next-generation genetic screening tools. Her background in RNA biology and computational genomics allows the team to accelerate target discovery.",
+    linkedin: "www.google.com",
   },
   {
     name: "Emily Stone",
     role: "VP, Research",
     image: "/images/teams/team3.jpg",
     bio: "Emily leads the research division with a focus on developing next-generation genetic screening tools. Her background in RNA biology and computational genomics allows the team to accelerate target discovery.",
+    linkedin: "www.google.com",
   },
   {
     name: "Emily Stone",
     role: "VP, Research",
     image: "/images/teams/team3.jpg",
     bio: "Emily leads the research division with a focus on developing next-generation genetic screening tools. Her background in RNA biology and computational genomics allows the team to accelerate target discovery.",
+    linkedin: "www.google.com",
   },
   {
     name: "Emily Stone",
     role: "VP, Research",
     image: "/images/teams/team3.jpg",
     bio: "Emily leads the research division with a focus on developing next-generation genetic screening tools. Her background in RNA biology and computational genomics allows the team to accelerate target discovery.",
+    linkedin: "www.google.com",
   },
   {
     name: "Emily Stone",
     role: "VP, Research",
     image: "/images/teams/team3.jpg",
     bio: "Emily leads the research division with a focus on developing next-generation genetic screening tools. Her background in RNA biology and computational genomics allows the team to accelerate target discovery.",
+    linkedin: "www.google.com",
   },
   {
     name: "Emily Stone",
     role: "VP, Research",
     image: "/images/teams/team3.jpg",
     bio: "Emily leads the research division with a focus on developing next-generation genetic screening tools. Her background in RNA biology and computational genomics allows the team to accelerate target discovery.",
+    linkedin: "www.google.com",
   },
   {
     name: "Emily Stone",
     role: "VP, Research",
     image: "/images/teams/team3.jpg",
     bio: "Emily leads the research division with a focus on developing next-generation genetic screening tools. Her background in RNA biology and computational genomics allows the team to accelerate target discovery.",
+    linkedin: "www.google.com",
   },
   {
     name: "Emily Stone",
     role: "VP, Research",
     image: "/images/teams/team3.jpg",
     bio: "Emily leads the research division with a focus on developing next-generation genetic screening tools. Her background in RNA biology and computational genomics allows the team to accelerate target discovery.",
+    linkedin: "www.google.com",
   },
 ];
 
@@ -163,7 +180,7 @@ const LeaderCard = ({
 
         {/* Bottom Right LinkedIn Icon (Always visible) */}
         <a
-          href="https://linkedin.com"
+          href={leader.linkedin}
           target="_blank"
           rel="noopener noreferrer"
           className="absolute bottom-4 right-4 z-20 flex h-6 w-6 items-center justify-center rounded-sm bg-white/10 backdrop-blur-md border border-white/20 text-white hover:text-blue-600 transition-colors"
@@ -206,20 +223,39 @@ export default function Digimindteam() {
     <section className="bg-[#F6F5F2] pt-10 pb-10 relative border-t border-white">
       <div className="mx-auto  px-6">
         {/* Left Content */}
-        <div className="grid lg:grid-cols-[475px_1fr] gap-5 py-5">
+        <div className="grid lg:grid-cols-[510px_1fr] gap-5 mb-5 items-center">
           {/* Left Content */}
-          <div className="h-fit">
-            <h4 className="text-4xl md:text-4xl font-bold text-gray-900 leading-tight mb-2 py-3">
-              Development Team
-            </h4>
+          <div className="h-fit flex gap-1 items-end">
+            <div className="flex gap-1 items-start">
+              <div className="w-[50px] h-[50px]  z-10 pointer-events-none transform ">
+                <svg
+                  version="1.2"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 300 297"
+                >
+                  <g id="Digimind_fav-removebg-preview">
+                    <path
+                      id="Path 0"
+                      className="s0"
+                      d="m153.38 2.25c-1.69 1.24-15.3 14.63-30.25 29.75-14.95 15.13-27.19 27.73-27.2 28-0.01 0.27 0.56 1.05 1.28 1.71 0.98 0.93 17.89 1.29 70.29 1.5l69 0.29c0.03 9.3 0.14 40.91 0.27 76.25 0.22 60.44 0.33 64.25 1.98 64.24 0.96 0 14.9-13.17 30.98-29.25l29.22-29.24c0.05-133.27-0.14-142.69-1.45-144-1.3-1.3-10.59-1.5-71.27-1.5h-69.78z"
+                    ></path>
+                    <path
+                      id="Path 1"
+                      className="s1"
+                      d="m33.15 122.25c-22.48 22.35-29.27 29.66-28.78 31 0.59 1.64 4.85 1.75 70.13 1.75h69.5c0 107.73 0.23 139.68 0.5 140.5 0.28 0.82 1.06 1.51 1.75 1.51 0.69 0.01 14.4-13.15 30.47-29.25l29.22-29.26c0.06-142.51 0.03-143.51-1.94-144.5-1.28-0.64-27.24-1-71.72-1h-69.71z"
+                    ></path>
+                  </g>
+                </svg>
+              </div>
+              <div className="realtive pt-2">
+                <SoftBlurIn className="text-4xl md:text-4xl font-bold text-[#2D56D7]">
+                    Development Team
+                </SoftBlurIn>
+              </div>
+            </div>
+          
           </div>
-          <div className="mb-5">
-            <p className=" text-3xl font-bold  leading-[1.35]  text-[#2d56d7]">
-              Our Leadership Team embodies our mission, combining expertise in
-              synthetic biology, chemistry and AI to transform human health and
-              aging.
-            </p>
-          </div>
+         
           {/* Cards Grid */}
         </div>
 

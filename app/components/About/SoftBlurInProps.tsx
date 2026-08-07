@@ -28,7 +28,7 @@ export default function SoftBlurIn({
   children,
   className = "",
   delay = 0,
-  stagger = 25,
+  stagger = 15,
   triggerOnView = true,
 }: SoftBlurInProps) {
   const ref = useRef<HTMLSpanElement>(null);

@@ -6,6 +6,7 @@ import { motion, Variants, useAnimation } from "framer-motion";
 import { useState, useEffect } from "react";
 import StaggerFromCenter from "./StaggerFromCenterProps";
 import SoftBlurIn from "./SoftBlurInProps";
+import BottomUpLetters from "./BottomUpLetters";
 
 // --- DATA (Added Bio field for the Sidebar) ---
 const leaders = [
@@ -68,15 +69,8 @@ const iconVariants = {
   visible: { opacity: 1, scale: 1, rotate: 0 },
 };
 
-
-
 // --- LEADER CARD COMPONENT (With your exact styles & Sidebar Trigger) ---
-const LeaderCard = ({
-  leader,
-
-}: {
-  leader: (typeof leaders)[0];
-}) => {
+const LeaderCard = ({ leader }: { leader: (typeof leaders)[0] }) => {
   const controls = useAnimation();
   return (
     <div
@@ -121,8 +115,6 @@ const LeaderCard = ({
             />
           </svg>
         </a>
-
-  
       </div>
 
       {/* Text Content */}
@@ -174,18 +166,43 @@ export default function BusinessPage() {
       {/* SIDEBAR OVERLAY */}
 
       <div className="mx-auto max-w-[1600px] px-6">
-        <div className="grid lg:grid-cols-[475px_1fr] gap-5 py-5">
+        <div className="grid  gap-5 py-5">
           {/* Left Content */}
           <div className="h-fit">
-          <h4 className="text-4xl md:text-4xl font-bold text-gray-900 leading-tight mb-2 py-3">Leadership</h4>
+            <div className="flex gap-1 items-start">
+              <div className="w-[50px] h-[50px]  z-10 pointer-events-none transform ">
+                <svg
+                  version="1.2"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 300 297"
+                >
+                  <g id="Digimind_fav-removebg-preview">
+                    <path
+                      id="Path 0"
+                      className="s0"
+                      d="m153.38 2.25c-1.69 1.24-15.3 14.63-30.25 29.75-14.95 15.13-27.19 27.73-27.2 28-0.01 0.27 0.56 1.05 1.28 1.71 0.98 0.93 17.89 1.29 70.29 1.5l69 0.29c0.03 9.3 0.14 40.91 0.27 76.25 0.22 60.44 0.33 64.25 1.98 64.24 0.96 0 14.9-13.17 30.98-29.25l29.22-29.24c0.05-133.27-0.14-142.69-1.45-144-1.3-1.3-10.59-1.5-71.27-1.5h-69.78z"
+                    ></path>
+                    <path
+                      id="Path 1"
+                      className="s1"
+                      d="m33.15 122.25c-22.48 22.35-29.27 29.66-28.78 31 0.59 1.64 4.85 1.75 70.13 1.75h69.5c0 107.73 0.23 139.68 0.5 140.5 0.28 0.82 1.06 1.51 1.75 1.51 0.69 0.01 14.4-13.15 30.47-29.25l29.22-29.26c0.06-142.51 0.03-143.51-1.94-144.5-1.28-0.64-27.24-1-71.72-1h-69.71z"
+                    ></path>
+                  </g>
+                </svg>
+              </div>
+              <div className="realtive pt-2">
+                <SoftBlurIn className="text-4xl md:text-4xl font-bold text-[#2D56D7] leading-tight">
+                  Leadership Team
+                </SoftBlurIn>
+                <p className=" text-gray-500 text-md leading-relaxed  max-w-5xl">
+                  Our Leadership Team embodies our mission, combining expertise
+                  in synthetic biology, chemistry and AI to transform human
+                  health and aging.
+                </p>
+              </div>
+            </div>
           </div>
-          <div className="mb-5">
-            <p  className=" text-3xl font-bold  leading-[1.35]  text-[#2d56d7]">
-              Our Leadership Team embodies our mission, combining expertise in
-              synthetic biology, chemistry and AI to transform human health and
-              aging.
-            </p>
-          </div>
+       
           {/* Cards Grid */}
         </div>
         <div className="grid gap-4 md:grid-cols-4">
