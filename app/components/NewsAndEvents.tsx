@@ -3,6 +3,7 @@
 import React, { useRef, useState, useEffect } from "react";
 // Import Swiper React components
 import { Swiper, SwiperSlide } from "swiper/react";
+import { motion, LayoutGroup, Transition } from "framer-motion";
 // Import Swiper styles
 // import 'swiper/css';
 // import 'swiper/css/navigation';
@@ -206,10 +207,21 @@ const NewsAndEvents: React.FC = () => {
       {/* Header Section */}
       <div className="flex flex-col md:flex-row justify-between px-8 items-start md:items-end mb-12 gap-6 ">
         <div className="max-w-2xl">
-          <SoftBlurIn className="text-2xl md:text-3xl font-bold text-black mb-4 tracking-tight block">
+          <motion.span
+            animate={{
+              backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+            }}
+            transition={{
+              duration: 5,
+              repeat: Infinity,
+              ease: "linear",
+            }}
+            
+            className="text-3xl md:text-4xl   font-bold bg-[linear-gradient(90deg,#00ff88,#00a3ff,#00ff88)] text-center bg-[length:200%_100%] bg-clip-text text-transparent mb-4 tracking-tight "
+          >
             Latest News & Events
-          </SoftBlurIn>
-          <SoftBlurIn className="text-gray-600 text-lg leading-relaxed block">
+          </motion.span>
+          <SoftBlurIn className="text-gray-500 text-sm md:text-sm max-w-2xl mx-auto mt-2 block">
             Discover recent updates, success stories, product launches, and
             events happening across our organization.
           </SoftBlurIn>

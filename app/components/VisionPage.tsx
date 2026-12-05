@@ -102,7 +102,11 @@ export default function VisionPage() {
   const activeContent = TABS_CONTENT.find((tab) => tab.id === activeTabId)!;
 
   // Shared spring transition for absolute buttery smoothness
-  const springTransition :Transition = { type: "spring", stiffness: 400, damping: 30 };
+  const springTransition: Transition = {
+    type: "spring",
+    stiffness: 400,
+    damping: 30,
+  };
 
   return (
     <div className="min-h-screen p-4 md:p-10 flex items-center justify-center relative">
@@ -136,7 +140,21 @@ export default function VisionPage() {
             <SoftBlurIn className="text-3xl md:text-4xl font-bold text-gray-900 mb-3 block">
               We create a culture that inspires us to together
             </SoftBlurIn>
-            <SoftBlurIn className="text-3xl md:text-4xl font-bold text-gray-900 mb-3 block">Work smart.</SoftBlurIn> 
+
+               <motion.h5
+              className="text-3xl md:text-4xl font-bold bg-[linear-gradient(90deg,#00ff88,#00a3ff,#00ff88)] text-center bg-[length:200%_100%] bg-clip-text text-transparent block"
+              animate={{
+                backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+              }}
+              transition={{
+                duration: 5,
+                repeat: Infinity,
+                ease: "linear",
+              }}
+            >
+            Work smart.
+            </motion.h5>
+          
           </div>
 
           {/* Custom Tab Navigation */}

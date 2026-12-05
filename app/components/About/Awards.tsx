@@ -1,68 +1,135 @@
-// app/page.tsx (or pages/index.tsx)
+"use client";
+
+import { motion, Variants } from "framer-motion";
+import React from "react";
+
+/* =========================================================
+   AWARDS JSON
+========================================================= */
+
+const awards = {
+  Industry: {
+    heading: "Leader on G2",
+    badges: [
+      {
+        title: "Amarna",
+        image: "/images/awards/1.png",
+      },
+      {
+        title: "Amarsasasna",
+        image: "/images/awards/2.png",
+      },
+      {
+        title: "sasasAmarna",
+        image: "/images/awards/3.png",
+      },
+    ],
+  },
+  Local: {
+    heading: "Recognized in the industry",
+    badges: [
+      {
+        title: "Amarna",
+        image: "/images/awards/1.png",
+      },
+      {
+        title: "Amarsasasna",
+        image: "/images/awards/1.png",
+      },
+      {
+        title: "sasasAmarna",
+        image: "/images/awards/1.png",
+      },
+    ],
+  },
+};
+
+const textVariants: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { delay: i * 0.2, duration: 0.8, ease: [0.25, 0.1, 0.25, 1] },
+  }),
+};
+
 export default function Awards() {
   return (
-    <main className="min-h-screen bg-gray-50 py-16 px-4">
-      <div className="max-w-6xl mx-auto">
-        {/* Optional heading */}
-        <h2 className="text-3xl font-bold text-center text-gray-800 mb-12">
-          Security & Compliance
-        </h2>
+    <section className="w-full bg-white py-16">
+      <div className="mx-auto max-w-[1200px] px-5">
+           <motion.h2
+                   initial="hidden"
+                   animate="visible"
+                   custom={1}
+                   variants={textVariants}
+                   className="text-5xl md:text-5xl lg:text-5xl font-bold text-center text-gray-900 leading-tight tracking-tight mb-15"
+                 >
+                   Awards and {" "}
+                   <motion.span
+                     className="bg-[linear-gradient(90deg,#2d56d7,#00a3ff,#00ff88)] bg-[length:200%_100%] bg-clip-text text-transparent"
+                     animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
+                     transition={{ duration: 5, repeat: Infinity, ease: "linear" }}
+                   >
+                     Achievments
+                   </motion.span>
+                 </motion.h2>
+        <div className="grid grid-cols-1 lg:grid-cols-2">
+          {/* =========================================
+              LEFT - G2
+          ========================================= */}
+          <div className="border-b border-[#eeeeee] pb-[60px] lg:border-b-0 lg:border-r">
+            <h2 className="mb-[32px] text-center text-[21px] font-semibold text-black">
+              {awards.Industry.heading}
+            </h2>
 
-        {/* Three‑box grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Box 1 – SOC 2 Type 2 */}
-          <div className="bg-white rounded-xl shadow-lg p-6 border-t-4 border-blue-600 hover:shadow-xl transition-shadow">
-            <div className="flex items-center justify-center w-12 h-12 bg-blue-100 rounded-full mb-4">
-              <span className="text-2xl">🔒</span>
-            </div>
-            <h3 className="text-xl font-semibold text-gray-800 mb-2">
-              SOC 2 Type 2
-            </h3>
-            <p className="text-gray-600 text-sm leading-relaxed">
-              SOC 2 Type 2 compliance ensures that Vectara follows rigorous
-              standards for data security and privacy when handling customer
-              information.
-            </p>
-            <div className="mt-4 inline-block bg-blue-50 text-blue-700 text-xs font-medium px-3 py-1 rounded-full">
-              AICPA
+            <div className="flex justify-center gap-[38px]">
+              {awards.Industry.badges.map((badge, index) => (
+                <div
+                  key={index}
+                  className="flex flex-col items-center group  overflow-visible bg-white transition-all duration-300 bg-linear-to-b p-1 from-white to-white/20 border border-[#d0d0d0] relative "
+                >
+                  <div className="bg-[#CBCBCB] w-[5px] h-[5px] absolute -top-0.5 -left-0.5 z-20"></div>
+                  <div className="bg-[#CBCBCB] w-[5px] h-[5px] absolute -bottom-0.5 -left-0.5 z-20"></div>
+                  <div className="bg-[#CBCBCB] w-[5px] h-[5px] absolute -top-0.5 -right-0.5 z-20"></div>
+                  <div className="bg-[#CBCBCB] w-[5px] h-[5px] absolute -bottom-0.5 -right-0.5 z-20"></div>
+
+                  <img
+                    src={badge.image}
+                    alt={badge.title}
+                    className="h-auto w-[100px] object-contain"
+                  />
+                </div>
+              ))}
             </div>
           </div>
+          {/* Local */}
+          <div className="">
+            <h2 className="mb-8 text-center text-[21px] font-semibold text-black">
+              {awards.Local.heading}
+            </h2>
 
-          {/* Box 2 – HIPAA Compliant */}
-          <div className="bg-white rounded-xl shadow-lg p-6 border-t-4 border-green-600 hover:shadow-xl transition-shadow">
-            <div className="flex items-center justify-center w-12 h-12 bg-green-100 rounded-full mb-4">
-              <span className="text-2xl">🏥</span>
-            </div>
-            <h3 className="text-xl font-semibold text-gray-800 mb-2">
-              HIPAA Compliant
-            </h3>
-            <p className="text-gray-600 text-sm leading-relaxed">
-              HIPAA sets strict regulations to safeguard sensitive health data,
-              ensuring its privacy and security.
-            </p>
-            <div className="mt-4 inline-block bg-green-50 text-green-700 text-xs font-medium px-3 py-1 rounded-full">
-              Health Data
-            </div>
-          </div>
+            <div className="flex items-center justify-center gap-8">
+              {awards.Local.badges.map((badge, index) => (
+                <div
+                  key={index}
+                  className="flex flex-col items-center group  overflow-visible bg-white transition-all duration-300 bg-linear-to-b p-1 from-white to-white/20 border border-[#d0d0d0]  relative "
+                >
+                  <div className="bg-[#CBCBCB] w-[5px] h-[5px] absolute -top-0.5 -left-0.5 z-20"></div>
+                  <div className="bg-[#CBCBCB] w-[5px] h-[5px] absolute -bottom-0.5 -left-0.5 z-20"></div>
+                  <div className="bg-[#CBCBCB] w-[5px] h-[5px] absolute -top-0.5 -right-0.5 z-20"></div>
+                  <div className="bg-[#CBCBCB] w-[5px] h-[5px] absolute -bottom-0.5 -right-0.5 z-20"></div>
 
-          {/* Box 3 – ISO 27001 (placeholder) */}
-          <div className="bg-white rounded-xl shadow-lg p-6 border-t-4 border-purple-600 hover:shadow-xl transition-shadow">
-            <div className="flex items-center justify-center w-12 h-12 bg-purple-100 rounded-full mb-4">
-              <span className="text-2xl">🛡️</span>
-            </div>
-            <h3 className="text-xl font-semibold text-gray-800 mb-2">
-              ISO 27001
-            </h3>
-            <p className="text-gray-600 text-sm leading-relaxed">
-              ISO 27001 is an international standard for information security
-              management, demonstrating our commitment to protecting your data.
-            </p>
-            <div className="mt-4 inline-block bg-purple-50 text-purple-700 text-xs font-medium px-3 py-1 rounded-full">
-              International
+                  <img
+                    src={badge.image}
+                    alt={badge.title}
+                    className="h-auto w-[100px] object-contain"
+                  />
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </div>
-    </main>
+    </section>
   );
 }

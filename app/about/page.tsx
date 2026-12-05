@@ -8,7 +8,7 @@ import { motion, Variants } from "framer-motion";
 import BoardofDirector from "../components/About/BoardofDirector";
 import BusinessPage from "../components/About/Business";
 import DevelopmentTeam from "../components/About/DevelopmentTeam";
-// import Awards from "../components/About/Awards";
+import Awards from "../components/About/Awards";
 // import {
 //   AppleHelloEnglishEffect,
 //   AppleHelloVietnameseEffect,
@@ -267,7 +267,7 @@ export default function AboutPage() {
       <BusinessPage />
       <DevelopmentTeam />
 
-      {/* <Awards/> */}
+      <Awards/>
       {/* <div className="mt-44 w-full p-8">
         <ScrollRevealParagraph
           className="text-foreground"

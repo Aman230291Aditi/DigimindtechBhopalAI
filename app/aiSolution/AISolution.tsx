@@ -104,26 +104,7 @@ export function AISolution() {
               We always provide people a complete solution focused of any
               business. We work with the world's leading forest products, paper.
             </SoftBlurIn>
-            <Link
-              href="#"
-              className="inline-flex items-center px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md transition-colors"
-            >
-              Get Started Now
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-4 w-4 ml-2"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M14 5l7 7m0 0l-7 7m7-7H3"
-                />
-              </svg>
-            </Link>
+           
           </div>
 
           {/* Right Side: Image Accordion */}
