@@ -191,7 +191,7 @@ export default function ScrollHorizontal() {
           display: flex;
           align-items: center;
           overflow: hidden;
-          background: #0a0a0f;
+          background: #2d56d7;
         }
 
         .track {
@@ -264,7 +264,7 @@ export default function ScrollHorizontal() {
           gap: 12px;
           font-size: 13px;
           font-weight: 500;
-          color: rgba(255, 255, 255, 0.30);
+          color: rgba(255, 255, 255, 0.50);
           letter-spacing: 0.05em;
           text-transform: uppercase;
         }
@@ -276,7 +276,7 @@ export default function ScrollHorizontal() {
           justify-content: center;
           width: 28px;
           height: 44px;
-          border: 2px solid rgba(255, 255, 255, 0.20);
+          border: 2px solid rgba(255, 255, 255, 0.50);
           border-radius: 20px;
           position: relative;
         }

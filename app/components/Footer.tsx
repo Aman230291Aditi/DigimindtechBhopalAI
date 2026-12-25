@@ -15,7 +15,7 @@ const footerColumns = [
       { label: "ERP", href: "/products/erp" },
       { label: "PMIS", href: "/products/pmis" },
       { label: "FMS", href: "/products/fms" },
-      { label: "GPMS", href: "/products/gpms" },
+
       { label: "BG Management", href: "/products/bg-management" },
       { label: "HRMS", href: "/products/hrms" },
     ],
@@ -47,7 +47,10 @@ const footerColumns = [
   },
   {
     heading: { label: "Contact", href: "/contact" },
-    items: [{ label: "Contact Sales", href: "/contact/sales" }],
+    items: [
+      { label: "Contact Sales", href: "/contact" },
+      { label: "Careers", href: "/careers" },
+    ],
   },
 ];
 
@@ -57,11 +60,7 @@ const socialLinks = [
     alt: "LinkedIn",
     src: "https://cdn.sanity.io/images/rjtqmwfu/web3-prod/887d959399f6bf8e33daf171f45def4b6f639db1-20x20.svg",
   },
-  {
-    href: "https://discord.gg",
-    alt: "Discord",
-    src: "https://cdn.sanity.io/images/rjtqmwfu/web3-prod/eae6f9b2a79b5f0a3effa5a387bab3aa18b70e9f-20x20.svg",
-  },
+ 
   {
     href: "https://x.com/digimind",
     alt: "X",
@@ -79,13 +78,15 @@ const socialLinks = [
 // ----------------------------------------------------------------------
 const Footer = () => {
   return (
-    <footer  role="contentinfo" className="relative border-border border-t">
-      <section className="relative w-full px-4 lg:px-10 pt-12 md:pt-10 pb-12 md:pb-20 text-black flex min-h-[400px] flex-col bg-neutral-15 md:!pt-20   bg-[url('/images/wave-bg-03-B5LBS6kU.png')]
-      bg-cover bg-center bg-no-repeat">
-         <div className="absolute inset-0 bg-white/75"></div>
+    <footer role="contentinfo" className="relative border-border border-t">
+      <section
+        className="relative w-full px-4 lg:px-10 pt-12 md:pt-10 pb-12 md:pb-10 text-black flex min-h-[400px] flex-col bg-neutral-15 md:!pt-20   bg-[url('/images/wave-bg-03-B5LBS6kU.png')]
+      bg-cover bg-center bg-no-repeat"
+      >
+        <div className="absolute inset-0 bg-white/75"></div>
         <div className="relative z-10 mx-auto w-full max-w-web3-full-screen">
           {/* ── Top row: newsletter + nav columns ── */}
-          <div className="mb-32 flex flex-col md:mb-36 md:flex-row md:justify-between md:gap-20">
+          <div className="mb-10 flex flex-col md:mb-20 md:flex-row md:justify-between md:gap-20">
             {/* Newsletter block */}
             <div className="mb-14 md:mb-0 md:max-w-[260px]">
               <div className="mb-5">
@@ -94,19 +95,18 @@ const Footer = () => {
                   alt="Digimind"
                   width="180"
                   height="auto"
-                  className="opacity-80"
                 />
               </div>
 
-              <div className="mb-9 text-neutral-60 portable-text-breaks">
+              {/* <div className="mb-9 text-neutral-60 portable-text-breaks">
                 <p className="text-web3-11 font-body">
                   Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi
                   voluptatem inventore conse{" "}
                 </p>
-              </div>
+              </div> */}
 
               {/* Email form */}
-              <form className="flex w-full min-w-0 items-center gap-2">
+              {/* <form className="flex w-full min-w-0 items-center gap-2">
                 <div className="flex w-full min-w-0 flex-1 flex-col items-stretch gap-0">
                   <div className="flex w-full gap-2">
                     <input
@@ -147,7 +147,7 @@ const Footer = () => {
                     </button>
                   </div>
                 </div>
-              </form>
+              </form> */}
             </div>
 
             {/* ── Mobile accordion columns ── */}
@@ -191,7 +191,7 @@ const Footer = () => {
             {/* ── Desktop grid columns ── */}
             <div className="hidden flex-row flex-wrap gap-5 md:flex">
               {footerColumns.map((col) => (
-                <ul key={col.heading.label} className="min-w-[180px]">
+                <ul key={col.heading.label} className="min-w-[200px]">
                   {/* Column heading — styled as a link with arrow */}
 
                   <li>
@@ -229,26 +229,23 @@ const Footer = () => {
             </div>
           </div>
 
-        
-
           {/* Legal links */}
-           <div className="flex flex-row gap-4 md:justify-end">
-              {socialLinks.map((s) => (
-                <a key={s.alt} href={s.href} target="_blank" rel="noreferrer">
-                  <img
-                    src={s.src}
-                    width="20"
-                    height="20"
-                    alt={s.alt}
-                    loading="lazy"
-                    className="h-5 w-5 opacity-60 hover:opacity-100 transition-opacity duration-200"
-                    style={{ filter: "brightness(0) saturate(100%)" }}
-                  />
-                </a>
-              ))}
-            </div>
-          <div className="mt-6 flex flex-row flex-wrap items-center gap-x-6 gap-y-4 md:justify-end">
-            
+          <div className="flex flex-row gap-4 md:justify-end">
+            {socialLinks.map((s) => (
+              <a key={s.alt} href={s.href} target="_blank" rel="noreferrer">
+                <img
+                  src={s.src}
+                  width="20"
+                  height="20"
+                  alt={s.alt}
+                  loading="lazy"
+                  className="h-5 w-5 opacity-60 hover:opacity-100 transition-opacity duration-200"
+                  style={{ filter: "brightness(0) saturate(100%)" }}
+                />
+              </a>
+            ))}
+          </div>
+          <div className="mt-6 flex flex-row flex-wrap items-center gap-x-6 gap-y-2 md:justify-end">
             <p className="text-web3-12 font-body text-neutral-60">
               © {new Date().getFullYear()} Digimind Technology. All rights
               reserved.
@@ -269,6 +266,11 @@ const Footer = () => {
                 Manage Cookies
               </p>
             </button>
+          </div>
+          <div className="mt-2 flex flex-row flex-wrap items-center gap-x-6 gap-y-2 md:justify-end">
+            <p className="text-web3-12 font-bold text-right text-neutral-60">
+            CMMI Level 3 Organization
+            </p>
           </div>
         </div>
       </section>

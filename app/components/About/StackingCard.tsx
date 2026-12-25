@@ -14,6 +14,7 @@ interface ProjectData {
   description: string;
   link: string;
   color: string;
+  image: string;
 }
 
 interface StackinCardProps {
@@ -26,6 +27,7 @@ interface StackinCardProps {
   progress: MotionValue<number>;
   range: [number, number];
   targetScale: number;
+  image: string;
 }
 
 export const StackinCard = ({
@@ -38,6 +40,7 @@ export const StackinCard = ({
   progress,
   range,
   targetScale,
+  image,
 }: StackinCardProps) => {
   const container = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -47,7 +50,7 @@ export const StackinCard = ({
 
   const imageScale = useTransform(scrollYProgress, [0, 1], [2, 1]);
   const scale = useTransform(progress, range, [1, targetScale]);
-
+  console.log(image);
   return (
     <div
       ref={container}
@@ -55,11 +58,14 @@ export const StackinCard = ({
     >
       <motion.div
         style={{
-          backgroundColor: color,
+          backgroundImage: `url("${image}")`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
           scale,
           top: `calc(5vh + ${i * 25}px)`,
         }}
-        className="flex flex-col relative -top-[25%] h-[500px] w-full rounded-md pt-12 pr-5 pb-14 pl-[85px] origin-top"
+        className="flex flex-col relative -top-[25%] h-[580px] w-full rounded-md pt-12 pr-5 pb-14 pl-[85px] origin-top"
       >
         <div className="flex items-center h-full mt-5 gap-10">
           <div className="w-[40%] relative -top-5 ">
@@ -98,7 +104,7 @@ const Component = forwardRef<HTMLElement, ComponentRootProps>(
       target: container,
       offset: ["start start", "end end"],
     });
-
+    console.log(projects);
     return (
       <div>
         <main ref={container}>
@@ -122,6 +128,7 @@ const Component = forwardRef<HTMLElement, ComponentRootProps>(
                   key={`p_${i}`}
                   i={i}
                   url={project.link}
+                  image={project.image}
                   year={project.year}
                   title={project.title}
                   color={project.color}

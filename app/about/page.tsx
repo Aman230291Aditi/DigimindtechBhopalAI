@@ -9,6 +9,7 @@ import BoardofDirector from "../components/About/BoardofDirector";
 import BusinessPage from "../components/About/Business";
 import DevelopmentTeam from "../components/About/DevelopmentTeam";
 import Awards from "../components/About/Awards";
+import TrustedSection from "../components/TrustedSection";
 // import {
 //   AppleHelloEnglishEffect,
 //   AppleHelloVietnameseEffect,
@@ -36,45 +37,50 @@ const longParagraph = `Lorem ipsum dolor sit amet,
 
 const aboutData = [
   {
-    year: "2010",
+    year: "2014",
     title: "Foundation",
     description:
-      "DIGIMIND, established in 2010, is a fast-growing enterprise solutions company delivering multi-tenant cloud and mobile-based enterprise software.\n\nDIGIMIND Technology offers a comprehensive range of IT services, including business process solutions, next-generation mobility solutions, consulting solutions, managed services, and e-commerce solutions. We serve clients across Manufacturing, Supply Chain, Healthcare, Automotive, Education, Hospitality, Financial Services, and Telecommunications.",
+      "Digimind Technology Services Pvt. Ltd. is a team of experienced, energetic, and skilled IT professionals committed to delivering customized technology solutions that enhance productivity and give businesses a competitive edge in today’s evolving digital landscape.\n \n With expertise in software development, project management, and diverse business domains, we leverage moderntechnologies to address complex business challenges and streamline operations. Our capabilities span enterprise applications, web and mobile development, AI and machine learning, cloud solutions, automation, and IT consulting.\n \n Our focus is on understanding business requirements and delivering reliable, scalable, and innovative solutions that simplify operations, improve efficiency, and support long-term growth.\n \n DIGIMIND Technology can bring you the benefits of working with a partner having software skills, project management experience and domain knowledge in every aspect of Information Technology",
 
     link: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=500&auto=format&fit=crop",
     color: "#5196fd",
+    image: "/images/banner/st1.webp",
   },
   {
-    year: "2011 – 2018",
-    title: "WE VALUE OUR PEOPLE",
+    year: "",
+    title: "Vision, ",
     description:
-      "EVERYONE, EVERYWHERE, EVERY DAY Acting with integrity – honouring our commitments, upholding this Code, obeying the law and acting responsibly and in good faith.\n\nShowing respect – valuing the diversity of thought and opinions, encouraging open and frank dialogue, and considering the impact of our decisions on stakeholders.\n\nBuilding trust – seeking fair resolutions, making decisions based on the merits, dealing fairly and honestly with all stakeholders and maintaining the appropriate level of transparency in our decision making.",
+      "To emerge as a leader in the Indian “Information Technology” industry - through total customer satisfaction & employee motivation. To provide the industry with a broad interconnected variety of software tools that help them reach a high-quality standard. \n\n",
     link: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=500&auto=format&fit=crop",
     color: "#8f89ff",
+    image: "/images/banner/st2.webp",
   },
   {
-    year: "2020",
-    title: "WE VALUE OUR CUSTOMER",
+    year: "",
+    title: "Mission",
     description:
-      "We are passionate about our business, our brands and our technology. Our company’s vision – To emerge as a leader in the Indian “Information Technology” industry - through total customer satisfaction & employee motivation. To provide the industry with a broad interconnected variety of software tools that help them reach a top quality standard.",
+      "Helping our customers achieve their business objectives through best-in-class consulting, products and services. We also maintain highly professional, employee friendly, and creative work environment, which respects diversity, creative ideas, and hard work.",
     link: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=500&auto=format&fit=crop",
     color: "#13006c",
+    image: "/images/banner/st3.webp",
   },
   {
-    year: "2022",
-    title: "WE VALUE OUR INVESTORS",
+    year: "",
+    title: "Values and Beliefs",
     description:
-      "Every day, we take the steps that show the way, with a vision for tomorrow and a plan to get there – together. Along the way, our investors put their trust in us to strive to deliver sustainable performance and create long-term value. We maintain that trust by always being honest, open, direct and reliable.",
+      "Integrity, Innovation, Customer Focus, Accountability, Collaboration, Continuous Learning",
     link: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=500&auto=format&fit=crop",
     color: "#ed649e",
+    image: "/images/banner/st4.webp",
   },
   {
     year: "2025 – present",
     title: "Digimind AI for the enterprise",
     description:
-      "In 2025, we launched North, our turnkey AI platform for workplace productivity.\n\nSTT agentic AI and advanced retrieval allow teams to automate routine tasks, accelerate complex workflows, and surface insights securely grounded in enterprise data.",
+      "In 2025, we launched DIGIMIND AI, an intelligent platform that transforms data into actionable insights and automates complex processes. Our expertise spans AI/ML, Computer Vision, Document Intelligence, and Speech Technologies. We also deliver SCADA solutions, Water Treatment Plant Automation, and Industrial Hardware Integration. By combining intelligent software with advanced hardware, we help businesses improve operational efficiency, optimize resources, and drive innovation.",
     link: "https://images.unsplash.com/photo-1506792006437-256b665541e2?w=500&auto=format&fit=crop",
-    color: "#fd521a",
+    color: "#cf491d",
+    image: "/images/banner/st5.webp",
   },
 ];
 
@@ -168,7 +174,7 @@ export default function AboutPage() {
       </div>
       <StackinCard projects={aboutData} />
 
-      <section
+      {/* <section
         ref={sectionRef}
         className="bg-gradient-to-b text-center from-[#f9f6ef] via-[#f6f0e3] via-[#f1e8d7] to-[#ebe0ca] py-20 overflow-hidden"
       >
@@ -198,9 +204,9 @@ export default function AboutPage() {
             Delivering innovative technology solutions that empower businesses
             to grow, transform, and succeed.
           </StaggerFromCenter>
-          {/* Container for the three cards – no drag on this parent */}
+        
           <div className="relative flex items-center justify-center gap-8 py-4">
-            {/* Left Card – independently draggable */}
+           
             <motion.img
               src="/images/444.png"
               alt="Left"
@@ -209,15 +215,14 @@ export default function AboutPage() {
               whileInView={{ x: 0, opacity: 1 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.8 }}
-              // 👇 Drag props for this card
+           
               drag
-              dragConstraints={sectionRef} // bound to the section
-              dragElastic={0.1} // slight bounce at edges
-              dragMomentum={false} // stop instantly (or set to true for fling)
+              dragConstraints={sectionRef} 
+              dragElastic={0.1}
+              dragMomentum={false} 
             />
 
-            {/* Center Card – independently draggable */}
-            <motion.img
+                     <motion.img
               src="/images/333.png"
               alt="Center"
               className="w-90 object-contain cursor-grab active:cursor-grabbing"
@@ -231,7 +236,6 @@ export default function AboutPage() {
               dragMomentum={false}
             />
 
-            {/* Right Card – independently draggable */}
             <motion.img
               src="/images/555.png"
               alt="Right"
@@ -261,13 +265,14 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       <BoardofDirector />
       <BusinessPage />
       <DevelopmentTeam />
 
-      <Awards/>
+      <TrustedSection />
+      <Awards />
       {/* <div className="mt-44 w-full p-8">
         <ScrollRevealParagraph
           className="text-foreground"

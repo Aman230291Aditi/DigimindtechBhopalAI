@@ -57,7 +57,7 @@ const columnsData = [
     width: "445px",
     content: {
       logoUrl:
-        "https://www.rws.com/media/images/16-cocacola_v1_tcm228-286929.webp",
+        "../images/clients/112.png",
       logoAlt: "Coca-Cola Europacific Partners (CCEP)",
       title: "Coca-Cola Europacific Partners (CCEP)",
       description:
@@ -79,31 +79,126 @@ const columnsData = [
     items: [
       {
         logoUrl:
-          "https://www.rws.com/media/images/1-uber-eats_v1_tcm228-286911.webp",
+          "../images/clients/Anushka_power.png",
         alt: "Uber Eats",
         link: "https://www.rws.com/smallworldstudio/uber-eats-case-study/",
       },
       {
         logoUrl:
-          "https://www.rws.com/media/images/2-microchip_v1_tcm228-286912.webp",
-        alt: "Microchip",
-        link: "https://www.rws.com/content-management/tridion/resources/microchip/",
+          "../images/clients/Apicom.png",
+        alt: "Uber Eats",
+        link: "https://www.rws.com/smallworldstudio/uber-eats-case-study/",
       },
     ],
   },
+   {
+    type: "small-group" as const,
+    width: "220px",
+    items: [
+      {
+        logoUrl:
+          "../images/clients/BBC.png",
+        alt: "Uber Eats",
+        link: "https://www.rws.com/smallworldstudio/uber-eats-case-study/",
+      },
+     {
+        logoUrl:
+          "../images/clients/Aurionpro.png",
+        alt: "Uber Eats",
+        link: "https://www.rws.com/smallworldstudio/uber-eats-case-study/",
+      },
+    ],
+  },
+   {
+    type: "large" as const,
+    width: "445px",
+    content: {
+      logoUrl:
+        "../images/clients/BMC.png",
+      logoAlt: "Coca-Cola Europacific Partners (CCEP)",
+      title: "Coca-Cola Europacific Partners (CCEP)",
+      description:
+        "Coca-Cola Europacific Partners (CCEP) find a more efficient and cost-effective way to meet increasing translation demand.",
+      link: "https://www.rws.com/localization/services/resources/coca-cola-case-study/",
+      solutions: [
+        {
+          label: "Language platforms",
+          href: "/localization/language-platforms/",
+          iconUrl:
+            "https://www.rws.com/media/images/solution-icons_language-platforms_tcm228-287506.svg",
+        },
+      ],
+    },
+  },
+
+    {
+    type: "small-group" as const,
+    width: "220px",
+    items: [
+     {
+        logoUrl: "../images/clients/Biodiversity.jpg",
+        alt: "MP Madhyam",
+        link: "#",
+      },
+      {
+        logoUrl: "../images/clients/BSNL.png",
+        alt: "AIIMS",
+        link: "#",
+      }
+    
+    
+    ],
+  },
+   {
+    type: "small-group" as const,
+    width: "220px",
+    items: [
+     {
+        logoUrl: "../images/clients/MP_Madhyam.jpg",
+        alt: "MP Madhyam",
+        link: "#",
+      },
+      {
+        logoUrl: "../images/clients/IPE.png",
+        alt: "AIIMS",
+        link: "#",
+      },
+    
+    
+    ],
+  },
+      {
+    type: "small-group" as const,
+    width: "220px",
+    items: [
+     {
+        logoUrl: "../images/clients/INDIANBANK.png",
+        alt: "MP Madhyam",
+        link: "#",
+      },
+      {
+        logoUrl: "../images/clients/directorateoflocalfundaudit.png.png",
+        alt: "AIIMS",
+        link: "#",
+      }
+    
+    
+    ],
+  },
+
   {
     type: "small-group" as const,
     width: "220px",
     items: [
       {
         logoUrl:
-          "https://www.rws.com/media/images/3-kingfisher_v1_tcm228-286914.webp",
+         "../images/clients/CII.png",
         alt: "Kingfisher",
         link: "https://www.rws.com/localization/services/resources/kingfisher-case-study/",
       },
       {
         logoUrl:
-          "https://www.rws.com/media/images/4-zoho_v1_tcm228-286915.webp",
+           "../images/clients/MP_EOW.png",
         alt: "Zoho",
         link: "https://www.rws.com/localization/services/resources/zoho-case-study/",
       },
@@ -114,7 +209,7 @@ const columnsData = [
     width: "445px",
     content: {
       logoUrl:
-        "https://www.rws.com/media/images/16-cocacola_v1_tcm228-286929.webp",
+        "../images/clients/Daimler.png",
       logoAlt: "Coca-Cola Europacific Partners (CCEP)",
       title: "Coca-Cola Europacific Partners (CCEP)",
       description:
@@ -136,24 +231,64 @@ const columnsData = [
     items: [
       {
         logoUrl:
-          "https://www.rws.com/media/images/5-coachhub_v1_tcm228-286917.webp",
+          "../images/clients/MP_Police_Housing.png",
         alt: "Coachhub",
         link: "https://www.rws.com/localization/services/resources/coachhub-case-study/",
       },
       {
         logoUrl:
-          "https://www.rws.com/media/images/6-chinaairlines_v1_tcm228-286918.webp",
+           "../images/clients/MP_Police.jpg",
         alt: "china airlines",
         link: "https://www.rws.com/content-management/tridion/resources/china-airlines-case-study/",
       },
     ],
   },
+
   {
     type: "large" as const,
     width: "445px",
     content: {
       logoUrl:
-        "https://www.rws.com/media/images/16-cocacola_v1_tcm228-286929.webp",
+          "../images/clients/MPT.png",
+      logoAlt: "Coca-Cola Europacific Partners (CCEP)",
+      title: "Coca-Cola Europacific Partners (CCEP)",
+      description:
+        "Coca-Cola Europacific Partners (CCEP) find a more efficient and cost-effective way to meet increasing translation demand.",
+      link: "https://www.rws.com/localization/services/resources/coca-cola-case-study/",
+      solutions: [
+        {
+          label: "Language platforms",
+          href: "/localization/language-platforms/",
+          iconUrl:
+           "../images/clients/MP_PWD.png",
+        },
+      ],
+    },
+  },
+  {
+    type: "small-group" as const,
+    width: "220px",
+    items: [
+      {
+        logoUrl:
+           "../images/clients/MSL.png",
+        alt: "Raddison",
+        link: "https://www.rws.com/content-management/tridion/resources/radisson-hotel-group-case-study/",
+      },
+      {
+        logoUrl:
+            "../images/clients/Nokia.png",
+        alt: "Intralox",
+        link: "https://www.rws.com/content-management/tridion/resources/intralox-case-study/",
+      },
+    ],
+  },
+   {
+    type: "large" as const,
+    width: "445px",
+    content: {
+      logoUrl:
+        "../images/clients/Bharart_benz.png",
       logoAlt: "Coca-Cola Europacific Partners (CCEP)",
       title: "Coca-Cola Europacific Partners (CCEP)",
       description:
@@ -175,31 +310,13 @@ const columnsData = [
     items: [
       {
         logoUrl:
-          "https://www.rws.com/media/images/7-radissonhotels_v1_tcm228-286921.webp",
-        alt: "Raddison",
-        link: "https://www.rws.com/content-management/tridion/resources/radisson-hotel-group-case-study/",
-      },
-      {
-        logoUrl:
-          "https://www.rws.com/media/images/8-intralox_v1_tcm228-286922.webp",
-        alt: "Intralox",
-        link: "https://www.rws.com/content-management/tridion/resources/intralox-case-study/",
-      },
-    ],
-  },
-  {
-    type: "small-group" as const,
-    width: "220px",
-    items: [
-      {
-        logoUrl:
-          "https://www.rws.com/media/images/9-horiba_v1_tcm228-286923.webp",
+            "../images/clients/Novartis.png",
         alt: "Horiba",
         link: "https://www.rws.com/content-management/tridion/resources/horiba-medical-case-study/",
       },
       {
         logoUrl:
-          "https://www.rws.com/media/images/11-rscomponents_v1_tcm228-286925.webp",
+           "../images/clients/Dompe.png",
         alt: "RS components",
         link: "https://www.rws.com/language-weaver/resources/rs-components/",
       },
@@ -210,7 +327,7 @@ const columnsData = [
     width: "445px",
     content: {
       logoUrl:
-        "https://www.rws.com/media/images/14-netgear_v1_tcm228-286926.webp",
+          "../images/clients/People_link.png",
       logoAlt: "NETGEAR",
       title: "NETGEAR",
       description:
@@ -221,13 +338,13 @@ const columnsData = [
           label: "Language expert services",
           href: "/localization/language-expert-services/",
           iconUrl:
-            "https://www.rws.com/media/images/solution-icons_language-services_tcm228-287507.svg",
+            "../images/clients/Primus.png",
         },
         {
           label: "Language platforms",
           href: "/localization/language-platforms/",
           iconUrl:
-            "https://www.rws.com/media/images/solution-icons_language-platforms_tcm228-287506.svg",
+               "../images/clients/Rewa_MC.png",
         },
       ],
     },
@@ -238,13 +355,13 @@ const columnsData = [
     items: [
       {
         logoUrl:
-          "https://www.rws.com/media/images/10-bestbuy_v1_tcm228-286924.webp",
+            "../images/clients/WCD.jpg",
         alt: "Best Buy",
         link: "https://www.rws.com/language-weaver/resources/best-buy-canada/",
       },
       {
         logoUrl:
-          "https://www.rws.com/media/images/12-panasonic_v1_tcm228-286932.webp",
+             "../images/clients/Wurth.png",
         alt: "Panasonics",
         link: "https://www.rws.com/content-management/tridion/resources/panasonic-case-study/",
       },
@@ -262,8 +379,8 @@ const ColumnRenderer = ({ column }: { column: Column }) => {
         style={{ width: column.width }}
       >
         <div className="mq-column-group">
-          <div className="bg-white border rounded-md py-6">
-            <div className="grid_cards__card border-b px-6 py-5 pb-3">
+          <div className="bg-white border rounded-md ">
+            <div className="grid_cards__card border-b px-6 py-6 pb-7">
               <div className="grid_cards__card_content">
                 <a
                   href={content.link}
@@ -435,7 +552,7 @@ export default function TrustedMarquee() {
         {/* Plain CSS with scoped class names */}
         <style>{`
           .marquee-track {
-            animation: scroll 50s linear infinite;
+            animation: scroll 80s linear infinite;
           }
           .marquee-track.paused {
             animation-play-state: paused;

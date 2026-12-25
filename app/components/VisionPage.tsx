@@ -29,10 +29,16 @@ type TeamMember = {
 // --- Data (Tabs) ---
 const TABS_CONTENT: TabData[] = [
   {
+    id: "how-we-work",
+    label: "How Digimind work for you",
+    videoSrc: "uG3Cz5c665E",
+    type: "content",
+    
+  }, {
     id: "who-we-are",
     label: "Who we are",
     quote:
-      "Empowered by 9+ years of experience, our pioneering vision of reshaping businesses for the digital era is now making a mark in IT industry. We provide services in cloud based custom software development, SAAS based products and mobile application development. We design and deliver the best in class solutions and stand on our commitments by going one extra mile to meet our client needs",
+      "Digimind Technology Services Pvt. Ltd. is a team of experienced, energetic, and skilled IT professionals committed to delivering customized technology solutions that enhance productivity and give businesses a competitive edge in today’s evolving digital landscape.\n \n With expertise in software development, project management, and diverse business domains, we leverage moderntechnologies to address complex business challenges and streamline operations. Our capabilities span enterprise applications, web and mobile development, AI and machine learning, cloud solutions, automation, and IT consulting.",
     imageSrc:
       "https://images.unsplash.com/photo-1599566150163-29194dcaad36?q=80&w=400&auto=format&fit=crop",
     type: "content",
@@ -41,17 +47,12 @@ const TABS_CONTENT: TabData[] = [
     id: "what-we-do",
     label: "What we Do",
     quote:
-      "We make IT, possible for all your business needs! DIGIMIND has been helping companies across various industries to optimize business processes through end-to-end IT Solutions. With our specialized team of IT professionals, we serve customers worldwide and help them transform their businesses with cloud-native custom software solutions. With our lean product development approach, we build scalable software applications that solve complex business problems.",
+      "Our focus is on understanding business requirements and delivering reliable, scalable, and innovative solutions thatsimplify operations, improve efficiency, and support long-term growth.\n \n DIGIMIND Technology can bring you the benefits of working with a partner having software skills, project management experience and domain knowledge in every aspect of Information Technology",
     imageSrc:
       "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=400&auto=format&fit=crop",
     type: "content",
   },
-  {
-    id: "how-we-work",
-    label: "How Digimind work for you",
-    videoSrc: "https://www.digimindtechnology.com/assets/document/BUILDESK.mp4",
-    type: "content",
-  },
+ 
   {
     id: "our-expert",
     label: "Our Expert",
@@ -65,8 +66,7 @@ const teamData: TeamMember[] = [
     id: 1,
     name: "Anoop Upadhyay",
     role: "Founder & CEO",
-    image:
-      "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=2671&auto=format&fit=crop",
+    image: "/images/teams/Anoop_Upadhyay.png",
     bio: "Anoop Upadhyay is Digiminid’s Chief executive officer (CEO), leading the company’s global ridesharing strategy, operations & corporate development. Over 15+ years of extensive experience in IT consulting, having developed several customized enterprise software for prestigious corporations across the globe. With a strong and influencing personality, thought-leading Entrepreneur and Strategic Advisory, he has been instrumental in effectuating various technologies like cloud, mobility, big data and analytics, to provide powerful solutions and products for clients in a wide range of industries. Digimind Technology Services Pvt. Ltd. established in 2010 with an aim to revolutionize global IT solutions. He believes that with strategy and innovation every technological challenge can be addressed effectively. Digimind is the fastest growing and globally recognized IT consulting and services company, with multiple delivery centres all over the globe. Digimind is awarded by various reputed organizations for excellently delivering and providing Enterprise Software Solutions, IT consulting and Services across the globe for the past years. Anoop leads a team of over 60+ professionals in 5+ global locations helping forward-looking enterprises re–imagine and transform their businesses. Known for his hands-on approach, motivational content, diligence and deep connect with his teams and clients, Anoop’s leadership style is commendable and recognized by everyone.",
     linkedin: "https://linkedin.com/in/anoopupadhyay",
   },
@@ -74,24 +74,14 @@ const teamData: TeamMember[] = [
     id: 2,
     name: "Ashish Pyasi",
     role: "Chief Operations Officer",
-    image:
-      "https://images.unsplash.com/photo-1531123897727-8f129e1668d4?q=80&w=2487&auto=format&fit=crop",
+    image: "/images/teams/Ashish_Pyasi.png",
     bio: "Ashish Pyasi is Digiminid’s Founder and Director, leading the company’s global ridesharing strategy, designing and implementing production operations, corporate development, software development and writing, internal audit and treasury functions. Over 15+ years of extensive experience in software coding, writing IT solutions, designing, factoring, writing & re-writing solutions, producing low-latency, more responsive and scalable several customized enterprise software’s for prestigious corporations across the globe. With a strong and authoritative personality, thought-leading Entrepreneur and Strategic Advisory, he has been instrumental in effectuating various technologies like cloud, mobility, big data, Javascript, Ajax, jQuery, XML, ASP.NET MVC, C#, Server Architecture, and analytics, to provide powerful solutions and products for clients in a wide range of industries including: e-Commerce, finance, automobile, retail, logistics, energy, manufacturing, healthcare, telecommunications, media & entertainment, and travel. Digimind established in 2010 with an aim to revolutionize global IT solutions. He believes that with strategy and innovation every technological challenge can be addressed effectively. Digimind is the fastest growing and globally recognized IT consulting and services company based in Bhopal with multiple delivery centres all over the globe. Digimind is awarded by various reputed organizations for excellently delivering and providing Enterprise Software Solutions, IT consulting and Services across the globe for the past years. Ashish is known for his expertise in technical skills, technical guidance to the team, diligence and deep connect with his clients, Ashish’s leadership style is commendable and recognized by everyone.",
     linkedin: "https://linkedin.com/in/ashishpyasi",
-  },
-  {
-    id: 3,
-    name: "Abhinav Mandora",
-    role: "Manager Product Development",
-    image:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=2487&auto=format&fit=crop",
-    bio: "Abhinav Mandora is the Manager of Product Development at Digimind, where he oversees the end-to-end lifecycle of innovative software products. With a sharp focus on bridging the gap between business goals and technical execution, Abhinav leads cross-functional agile teams to deliver high-quality, scalable solutions. He possesses deep expertise in product strategy, UX/UI principles, and modern development frameworks, ensuring that every product not only meets market demands but also exceeds user expectations. An advocate for continuous improvement and digital transformation, he has successfully launched multiple enterprise-grade platforms that have driven significant growth for clients. Known for his proactive problem-solving, collaborative spirit, and ability to adapt to rapidly changing technologies, Abhinav plays a crucial role in maintaining Digimind's reputation for excellence in product engineering and timely delivery.",
-    linkedin: "https://linkedin.com/in/abhinavmandora",
   },
 ];
 
 export default function VisionPage() {
-  const [activeTabId, setActiveTabId] = useState<string>("who-we-are");
+  const [activeTabId, setActiveTabId] = useState<string>("how-we-work");
   const [isCardHovered, setIsCardHovered] = useState<boolean>(false);
   const [expandedBioId, setExpandedBioId] = useState<number | null>(null);
 
@@ -141,7 +131,7 @@ export default function VisionPage() {
               We create a culture that inspires us to together
             </SoftBlurIn>
 
-               <motion.h5
+            <motion.h5
               className="text-3xl md:text-4xl font-bold bg-[linear-gradient(90deg,#00ff88,#00a3ff,#00ff88)] text-center bg-[length:200%_100%] bg-clip-text text-transparent block"
               animate={{
                 backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
@@ -152,9 +142,8 @@ export default function VisionPage() {
                 ease: "linear",
               }}
             >
-            Work smart.
+              Work smart.
             </motion.h5>
-          
           </div>
 
           {/* Custom Tab Navigation */}
@@ -213,15 +202,17 @@ export default function VisionPage() {
               {activeTabId === "our-expert" ? (
                 <>
                   {/* TEAM GRID LAYOUT */}
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl w-full">
-                    {teamData.map((member) => {
+                  <div className="grid grid-cols-8 gap-6">
+                    {teamData.map((member, index) => {
                       const isExpanded = expandedBioId === member.id;
                       return (
                         <motion.div
                           layout
                           key={member.id}
                           transition={springTransition}
-                          className="bg-white rounded-sm border border-gray overflow-hidden hover:shadow-sm relative"
+                          className={`col-span-3 ${
+                            index === 0 ? "col-start-2" : ""
+                          } bg-white rounded-sm border border-gray overflow-hidden hover:shadow-sm relative`}
                         >
                           {/* Container that shrinks the large image */}
                           <motion.div
@@ -310,7 +301,7 @@ export default function VisionPage() {
                                 }}
                                 className="overflow-hidden pt-3"
                               >
-                                <div className="max-h-[200px] overflow-y-auto pr-2 text-gray-700 text-sm leading-relaxed border-t border-gray-100 pt-3">
+                                <div className="max-h-[250px] overflow-y-auto pr-2 text-gray-700 text-sm leading-relaxed border-t border-gray-100 pt-3">
                                   {member.bio}
                                 </div>
                               </motion.div>
@@ -322,21 +313,20 @@ export default function VisionPage() {
                   </div>
 
                   <div className="flex justify-center my-10">
-                    <Button href="/ourTeam" label="Our Team" />
+                    <Button href="/about" label="Our Team" />
                   </div>
                 </>
               ) : /* --- CONTENT SECTION --- */
               activeTabId === "how-we-work" ? (
                 <div className="w-full">
                   <div className="relative h-[350px] md:h-[500px] rounded-lg overflow-hidden bg-gray-100 w-full">
-                    <video
-                      src={activeContent.videoSrc}
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      controls
-                      className="w-full h-full object-cover"
+                    <iframe
+                      src={`https://www.youtube.com/embed/${activeContent.videoSrc}`}
+                      title="YouTube video player"
+                      className="w-full h-full"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      allowFullScreen
                     />
                   </div>
                 </div>

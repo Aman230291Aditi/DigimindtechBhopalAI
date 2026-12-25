@@ -13,31 +13,32 @@ const accordionItems = [
   {
     id: 2,
     title: "Video Analysts",
-    imageUrl:
-      "https://images.unsplash.com/photo-1677756119517-756a188d2d94?q=80&w=2070&auto=format&fit=crop",
+    imageUrl: "./images/solutions/VIDEO_ANALYTICS.png",
   },
+
   {
     id: 3,
-    title: "Web Scada (IOT)",
-    imageUrl:
-      "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1974&auto=format&fit=crop",
+    title: "ERP Software",
+    imageUrl: "./images/solutions/ERP.png",
   },
   {
     id: 4,
-    title: "ERP",
-    imageUrl:
-      "https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?q=80&w=2090&auto=format&fit=crop",
+    title: "Fund Management System",
+    imageUrl: "./images/solutions/FMS.png",
   },
-  {
+    {
     id: 5,
-    title: "Fleet Management",
-    imageUrl:
-      "https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?q=80&w=2070&auto=format&fit=crop",
+    title: "Web Scada (IOT)",
+    imageUrl: "./images/solutions/Web_scada.png",
   },
 ];
 
 // --- Accordion Item Component ---
-const AccordionItem = ({ item, isActive, onMouseEnter } :  {
+const AccordionItem = ({
+  item,
+  isActive,
+  onMouseEnter,
+}: {
   item: any;
   isActive: boolean;
   onMouseEnter: () => void;
@@ -56,10 +57,9 @@ const AccordionItem = ({ item, isActive, onMouseEnter } :  {
         src={item.imageUrl}
         alt={item.title}
         className="absolute inset-0 w-full h-full object-cover"
-       
       />
       {/* Dark overlay for better text readability */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-black/10"></div>
+      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/30 to-black/20"></div>
 
       {/* Caption Text */}
       <span
@@ -84,7 +84,7 @@ const AccordionItem = ({ item, isActive, onMouseEnter } :  {
 export function AISolution() {
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const handleItemHover = (index : number) => {
+  const handleItemHover = (index: number) => {
     setActiveIndex(index);
   };
 
@@ -104,7 +104,6 @@ export function AISolution() {
               We always provide people a complete solution focused of any
               business. We work with the world's leading forest products, paper.
             </SoftBlurIn>
-           
           </div>
 
           {/* Right Side: Image Accordion */}

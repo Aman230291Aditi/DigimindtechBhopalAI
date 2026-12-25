@@ -10,113 +10,121 @@ import SoftBlurIn from "./SoftBlurInProps";
 // --- DATA (Added Bio field for the Sidebar) ---
 const leaders = [
   {
-    name: "Felix Wong, PhD",
-    role: "Chief Executive Officer & Co-Founder",
-    image: "/images/teams/anoop.jpg",
+    name: "Surendra Sahu",
+    role: "Technical Lead",
+    image: "/images/teams/Surendra_Sahu.jpeg",
     bio: "Felix is driven by the conviction that biology is the ultimate engineering challenge. In his role at Integrated Bio, he leads the overall scientific vision and corporate strategy.",
     linkedin: "www.dmt.com",
   },
   {
-    name: "Max Wilson, PhD",
-    role: "Chief Technology Officer & Co-Founder",
-    image: "/images/teams/ashish_pyasi.jpg",
+    name: "Aman Goswami",
+    role: "Team Lead",
+    image: "/images/teams/Aman_Goswami.png",
     bio: "Max is driven by the conviction that biology is the ultimate engineering challenge. In his role at Integrated Bio, Max leads high-throughput screening technology and assay development. He is an Associate Professor at UC Santa Barbara, where since 2018 he has pioneered optogenetic systems. Max holds degrees in molecular biology and biophysics from Princeton.",
     linkedin: "www.google.com",
   },
   {
-    name: "Sarah Carter",
-    role: "Chief Operating Officer",
-    image: "/images/teams/biren.jpg",
+    name: "Ranjeet Singh",
+    role: "Software Engineer",
+    image: "/images/teams/Ranjeet_Singh.jpeg",
     bio: "Sarah is driven by building operational excellence. She manages cross-functional teams to ensure seamless integration of research and commercialization. Her expertise lies in scaling biotech startups.",
     linkedin: "www.google.com",
   },
   {
-    name: "Emily Stone",
-    role: "VP, Research",
-    image: "/images/teams/team3.jpg",
+    name: "Amit Patel",
+    role: "Software Engineer",
+    image: "/images/teams/Amit_Patel.png",
     bio: "Emily leads the research division with a focus on developing next-generation genetic screening tools. Her background in RNA biology and computational genomics allows the team to accelerate target discovery.",
     linkedin: "www.google.com",
   },
   {
-    name: "Emily Stone",
-    role: "VP, Research",
-    image: "/images/teams/team3.jpg",
+    name: "Ankush Taras",
+   role: "Software Engineer",
+    image: "/images/teams/Ankush_Taras.jpeg",
     bio: "Emily leads the research division with a focus on developing next-generation genetic screening tools. Her background in RNA biology and computational genomics allows the team to accelerate target discovery.",
     linkedin: "www.google.com",
   },
   {
-    name: "Emily Stone",
-    role: "VP, Research",
-    image: "/images/teams/team3.jpg",
+    name: "Ankur Dubey",
+    role: "Software Engineer",
+    image: "/images/teams/Ankur_Dubey.jpg",
     bio: "Emily leads the research division with a focus on developing next-generation genetic screening tools. Her background in RNA biology and computational genomics allows the team to accelerate target discovery.",
     linkedin: "www.google.com",
   },
   {
-    name: "Emily Stone",
-    role: "VP, Research",
-    image: "/images/teams/team3.jpg",
+    name: "Vishwas Dwivedi",
+   role: "Software Engineer",
+    image: "/images/teams/Vishwas_Dwivedi.jpeg",
     bio: "Emily leads the research division with a focus on developing next-generation genetic screening tools. Her background in RNA biology and computational genomics allows the team to accelerate target discovery.",
     linkedin: "www.google.com",
   },
   {
-    name: "Emily Stone",
-    role: "VP, Research",
-    image: "/images/teams/team3.jpg",
+    name: "Vaibhav Malviya",
+   role: "Software Engineer",
+    image: "/images/teams/Vaibhav_Malviya.png",
     bio: "Emily leads the research division with a focus on developing next-generation genetic screening tools. Her background in RNA biology and computational genomics allows the team to accelerate target discovery.",
     linkedin: "www.google.com",
   },
   {
-    name: "Emily Stone",
-    role: "VP, Research",
-    image: "/images/teams/team3.jpg",
+    name: "Atul Tiwari",
+  role: "Software Engineer",
+    image: "/images/teams/Atul.jpeg",
     bio: "Emily leads the research division with a focus on developing next-generation genetic screening tools. Her background in RNA biology and computational genomics allows the team to accelerate target discovery.",
     linkedin: "www.google.com",
   },
   {
-    name: "Emily Stone",
-    role: "VP, Research",
-    image: "/images/teams/team3.jpg",
+    name: "Shivam Rai",
+   role: "Software Engineer",
+    image: "/images/teams/Shivam_Rai.png",
     bio: "Emily leads the research division with a focus on developing next-generation genetic screening tools. Her background in RNA biology and computational genomics allows the team to accelerate target discovery.",
     linkedin: "www.google.com",
   },
   {
-    name: "Emily Stone",
-    role: "VP, Research",
-    image: "/images/teams/team3.jpg",
+    name: "Atul Sahu",
+  role: "Software Engineer",
+    image: "/images/teams/Atul_Sahu.jpeg",
     bio: "Emily leads the research division with a focus on developing next-generation genetic screening tools. Her background in RNA biology and computational genomics allows the team to accelerate target discovery.",
     linkedin: "www.google.com",
   },
   {
-    name: "Emily Stone",
-    role: "VP, Research",
-    image: "/images/teams/team3.jpg",
+    name: "Gaurav Gupta",
+ role: "Software Engineer",
+    image: "/images/teams/Gaurav_Gupta.JPEG",
     bio: "Emily leads the research division with a focus on developing next-generation genetic screening tools. Her background in RNA biology and computational genomics allows the team to accelerate target discovery.",
     linkedin: "www.google.com",
   },
   {
-    name: "Emily Stone",
-    role: "VP, Research",
-    image: "/images/teams/team3.jpg",
+    name: "Anjali Prajapati",
+    role: "Software Engineer",
+    image: "/images/teams/Anjali_Prajapati.png",
     bio: "Emily leads the research division with a focus on developing next-generation genetic screening tools. Her background in RNA biology and computational genomics allows the team to accelerate target discovery.",
     linkedin: "www.google.com",
   },
   {
-    name: "Emily Stone",
-    role: "VP, Research",
-    image: "/images/teams/team3.jpg",
+    name: "Khyati Kirtania",
+   role: "Software Engineer",
+    image: "/images/teams/Khayati_Kirtania.jpg",
     bio: "Emily leads the research division with a focus on developing next-generation genetic screening tools. Her background in RNA biology and computational genomics allows the team to accelerate target discovery.",
     linkedin: "www.google.com",
   },
   {
-    name: "Emily Stone",
-    role: "VP, Research",
-    image: "/images/teams/team3.jpg",
+    name: "Ritik Shrivastava",
+   role: "Software Engineer",
+    image: "/images/teams/Ritik_Shrivastava.png",
+    bio: "Emily leads the research division with a focus on developing next-generation genetic screening tools. Her background in RNA biology and computational genomics allows the team to accelerate target discovery.",
+    linkedin: "www.google.com",
+  },
+  {
+    name: "Shivam Sahu",
+   role: "Software Engineer",
+    image: "/images/teams/Shivam_Sahu.png",
     bio: "Emily leads the research division with a focus on developing next-generation genetic screening tools. Her background in RNA biology and computational genomics allows the team to accelerate target discovery.",
     linkedin: "www.google.com",
   },
 ];
 
-    
+
+
 // --- LEADER CARD COMPONENT (With your exact styles & Sidebar Trigger) ---
 const LeaderCard = ({
   leader,
@@ -154,7 +162,7 @@ const LeaderCard = ({
         </button>
 
         {/* Bottom Right LinkedIn Icon (Always visible) */}
-        <a
+        {/* <a
           href={leader.linkedin}
           target="_blank"
           rel="noopener noreferrer"
@@ -174,7 +182,7 @@ const LeaderCard = ({
               fill="currentColor"
             />
           </svg>
-        </a>
+        </a> */}
       </div>
 
       {/* Text Content */}
@@ -224,13 +232,12 @@ export default function DevelopmentTeam() {
               </div>
               <div className="realtive pt-2">
                 <SoftBlurIn className="text-4xl md:text-4xl font-bold text-[#2D56D7]">
-                    Development Team
+                  Development Team
                 </SoftBlurIn>
               </div>
             </div>
-          
           </div>
-         
+
           {/* Cards Grid */}
         </div>
 

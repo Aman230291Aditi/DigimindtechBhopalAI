@@ -1,165 +1,166 @@
 "use client";
 
+import React, { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { useState, useRef, useEffect } from "react";
+import { ArrowUpRight } from "lucide-react";
 
-// ----- Your event data (exactly as provided) -----
-const events = [
-  {
-    id: 1,
-    date: "23rd–27th October 2019",
-    title: "Diwali Celebration 2019",
-    description:
-      "Diwali celebrations start with decorating the home. People often get their houses deep-cleaned in order to make it more aesthetic and pleasing.",
-    images: [
-      "https://picsum.photos/seed/diwali1/800/600",
-      "https://picsum.photos/seed/diwali2/800/600",
-      "https://picsum.photos/seed/diwali3/800/600",
-    ],
-  },
-  {
-    id: 2,
-    date: "25 Sep 2019",
-    title: "Nokia Innovation Day 2019",
-    description:
-      "Nokia has hosted an annual event - Bangalore Innovation Day - showcasing how the 5G technology can transform the way people live and work as well as enhance the industrial productivity in India.",
-    images: [
-      "https://picsum.photos/seed/nokia1/800/600",
-      "https://picsum.photos/seed/nokia2/800/600",
-      "https://picsum.photos/seed/nokia3/800/600",
-    ],
-  },
-  {
-    id: 3,
-    date: "22–23rd August 2019",
-    title: "FICCI Smart Policing Awards 2019",
-    description: "FICCI Smart Policing Awards 2019 for IVDS",
-    images: [
-      "https://picsum.photos/seed/police1/800/600",
-      "https://picsum.photos/seed/police2/800/600",
-      "https://picsum.photos/seed/police3/800/600",
-    ],
-  },
-];
+import { projects } from "../data/projects";
+import type { Project } from "../newsandevent/ProjectShowcase";
+import SoftBlurIn from "../components/About/SoftBlurInProps";
+import Button from "../components/Button";
+import SocialText from "../components/SocialText";
 
-// ----- Image Slider (auto‑plays on hover) -----
-function ImageSlider({ images }: { images: string[] }) {
-  const [currentIndex, setCurrentIndex] = useState(0);
+
+
+/* =========================================================
+   PROJECT CARD
+========================================================= */
+
+const TiltCard: React.FC<{
+  project: Project;
+  onOpen: () => void;
+}> = ({ project, onOpen }) => {
+  const [imageIndex, setImageIndex] = useState(0);
   const [isHovering, setIsHovering] = useState(false);
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
-    if (isHovering) {
-      intervalRef.current = setInterval(() => {
-        setCurrentIndex((prev) => (prev + 1) % images.length);
-      }, 1500);
-    } else {
-      if (intervalRef.current) clearInterval(intervalRef.current);
-      setCurrentIndex(0);
-    }
-    return () => {
-      if (intervalRef.current) clearInterval(intervalRef.current);
-    };
-  }, [isHovering, images.length]);
+    if (!isHovering || project.images.length <= 1) return;
+
+    const id = setInterval(() => {
+      setImageIndex(
+        (prev) => (prev + 1) % project.images.length
+      );
+    }, 1200);
+
+    return () => clearInterval(id);
+  }, [isHovering, project.images.length]);
+
+  const hover = (value: boolean) => {
+    setIsHovering(value);
+    setImageIndex(0);
+  };
 
   return (
     <div
-      className="relative w-full h-full overflow-hidden"
-      onMouseEnter={() => setIsHovering(true)}
-      onMouseLeave={() => setIsHovering(false)}
+      role="button"
+      tabIndex={0}
+      aria-label={`Read more: ${project.title}`}
+      onClick={onOpen}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onOpen();
+        }
+      }}
+      onMouseEnter={() => hover(true)}
+      onMouseLeave={() => hover(false)}
+      className="h-[400px] md:h-[450px] relative rounded-sm overflow-hidden group cursor-pointer"
     >
+      {/* BACKGROUND IMAGE */}
       <div
-        className="flex h-full transition-transform duration-700 ease-in-out"
-        style={{ transform: `translateX(-${currentIndex * 100}%)` }}
-      >
-        {images.map((src, idx) => (
-          <img
-            key={idx}
-            src={src}
-            alt="Event"
-            className="w-full h-full object-cover flex-shrink-0"
-          />
-        ))}
-      </div>
-      {/* Dots indicator */}
-      {images.length > 1 && (
-        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5">
-          {images.map((_, idx) => (
-            <span
-              key={idx}
-              className={`w-2 h-2 rounded-full transition-all ${
-                idx === currentIndex ? "bg-white w-4" : "bg-white/50"
-              }`}
-            />
-          ))}
+        className="absolute inset-0 bg-cover bg-center transition-all duration-700 ease-in-out"
+        style={{
+          backgroundImage: `url(${project.images[imageIndex]})`,
+        }}
+      />
+
+      {/* GRADIENT OVERLAY */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-80 group-hover:opacity-95 transition-opacity z-10" />
+
+      {/* CARD CONTENT */}
+      <div className="absolute inset-0 p-6 flex flex-col justify-end z-20">
+        <h3 className="text-xl font-bold text-white mb-2 leading-tight group-hover:-translate-y-1.5 transition-transform">
+          {project.title}
+        </h3>
+
+        <p className="text-gray-300 text-sm mb-6 line-clamp-2">
+          {project.description}
+        </p>
+
+        <div className="flex items-center text-white text-sm font-medium group-hover:text-blue-200 transition-colors">
+          <span>Read more</span>
+          <ArrowUpRight size={16} className="ml-1" />
         </div>
-      )}
+      </div>
     </div>
   );
-}
+};
 
-// ----- Main Page -----
-export default function Page() {
+/* =========================================================
+   MAIN EVENT PAGE
+========================================================= */
+
+export default function EventPage() {
+  const router = useRouter();
+
+  const show = (project: Project) => {
+    router.push(`/events/${project.id}`);
+  };
+
   return (
-    <main className="min-h-screen p-8 bg-gray-50">
-      <div className="max-w-6xl mx-auto">
-        <h1 className="text-4xl font-bold text-gray-800 mb-10 text-center">
-          Event Timeline
-        </h1>
+    <>
+     <div className="relative isolate overflow-hidden">
+            <img
+              src="/images/banner/bg_event.png"
+              alt=""
+              className="absolute inset-0 w-full h-full object-cover -z-20"
+            />
+            <section className="mx-auto px-8 py-12 md:py-20">
+              <div className="absolute inset-0 bg-black/60 -z-10" />
+              <div className="container mx-auto px-8 py-12 md:py-24 relative z-10">
+                <div className="w-full md:w-3/4 text-center md:text-left">
+                  <SoftBlurIn className="text-4xl md:text-6xl font-bold text-white leading-tight mb-0 block">
+                    Latest News & Events
+                  </SoftBlurIn>
+                  <SoftBlurIn className="text-white text-lg leading-relaxed mb-8 block">
+                    Discover the latest news, events, achievements, and exciting
+                    milestones at Digimind Technology. From industry insights and
+                    company announcements to team celebrations and innovations,
+                    explore what's happening across our organization. We believe
+                    every milestone tells a story of growth, collaboration, and
+                    progress.
+                  </SoftBlurIn>
+                </div>
+                <SocialText/>
+              </div>
+            </section>
+          </div>
+        <section className="w-full max-w-7xl mx-auto py-16 bg-[#F5F9FF]">
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {events.map((event, index) => {
-            // Alternate layout: even -> bottom text, odd -> right text
-            const isBottom = index % 2 === 0;
+      {/* SECTION HEADER */}
+   
 
-            return (
-              <motion.div
-                key={event.id}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow"
-              >
-                {isBottom ? (
-                  // -------- 40% text at bottom --------
-                  <div className="relative aspect-[4/3] group">
-                    <ImageSlider images={event.images} />
-                    <div className="absolute bottom-0 left-0 right-0 h-[40%] bg-gradient-to-t from-black/80 via-black/40 to-transparent p-5 flex flex-col justify-end text-white">
-                      <div className="text-sm font-medium text-indigo-300">
-                        {event.date}
-                      </div>
-                      <h3 className="text-xl font-bold leading-tight mt-1">
-                        {event.title}
-                      </h3>
-                      <p className="text-sm text-gray-200 line-clamp-2 mt-1">
-                        {event.description}
-                      </p>
-                    </div>
-                  </div>
-                ) : (
-                  // -------- 60% text on right --------
-                  <div className="flex flex-col sm:flex-row aspect-[4/3] sm:aspect-auto">
-                    <div className="sm:w-[40%] h-48 sm:h-auto relative group">
-                      <ImageSlider images={event.images} />
-                    </div>
-                    <div className="sm:w-[60%] p-5 flex flex-col justify-center bg-white">
-                      <div className="text-sm font-medium text-indigo-600">
-                        {event.date}
-                      </div>
-                      <h3 className="text-xl font-bold text-gray-800 mt-1">
-                        {event.title}
-                      </h3>
-                      <p className="text-gray-600 text-sm mt-2 leading-relaxed line-clamp-3">
-                        {event.description}
-                      </p>
-                    </div>
-                  </div>
-                )}
-              </motion.div>
-            );
-          })}
-        </div>
+      {/* PROJECT CARD GRID */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-6 md:px-8">
+
+        {projects.map((project, index) => (
+          <motion.div
+            key={project.id}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{
+              duration: 0.5,
+              delay: index * 0.1,
+            }}
+          >
+            <TiltCard
+              project={project}
+              onOpen={() => show(project)}
+            />
+          </motion.div>
+        ))}
+
       </div>
-    </main>
+
+      {/* VIEW MORE BUTTON */}
+      <div className="flex justify-center my-10">
+        <Button label="View More" />
+      </div>
+
+    </section>
+    </>
+
   );
 }

@@ -92,24 +92,24 @@ const navItems: NavItem[] = [
               description: "Facility management solutions",
               iconColor: "bg-quartz-500",
             },
-            {
-              label: "Sports & Event Management System",
-              href: "/products/SportManagment",
-              description:
-                "Manages sports events, registrations, schedules, and Payment.",
-              iconColor: "bg-quartz-500",
-            },
+            // {
+            //   label: "Sports & Event Management System",
+            //   href: "/products/SportManagment",
+            //   description:
+            //     "Manages sports events, registrations, schedules, and Payment.",
+            //   iconColor: "bg-quartz-500",
+            // },
           ],
         },
         {
           title: "Management",
           items: [
-            {
-              label: "GPMS",
-              href: "/products/gpms",
-              description: "Multimodal search and retrieval tool",
-              iconColor: "bg-coral-500",
-            },
+            // {
+            //   label: "GPMS",
+            //   href: "/products/gpms",
+            //   description: "Multimodal search and retrieval tool",
+            //   iconColor: "bg-coral-500",
+            // },
             {
               label: "BG Management",
               href: "/products/bg-management",
@@ -122,13 +122,13 @@ const navItems: NavItem[] = [
               description: "Human resource management system",
               iconColor: "bg-coral-500",
             },
-            {
-              label: "Fleet Management Solution",
-              href: "/products/fleetManagment",
-              description:
-                "Tracks vehicles, drivers, fuel usage, and fleet performance.",
-              iconColor: "bg-quartz-500",
-            },
+            // {
+            //   label: "Fleet Management Solution",
+            //   href: "/products/fleetManagment",
+            //   description:
+            //     "Tracks vehicles, drivers, fuel usage, and fleet performance.",
+            //   iconColor: "bg-quartz-500",
+            // },
           ],
         },
       ],
@@ -216,37 +216,37 @@ const navItems: NavItem[] = [
             },
           ],
         },
-        {
-          items: [],
-          image: {
-            src: "https://cdn.sanity.io/images/rjtqmwfu/web3-prod/c0c46b9c5008a6c82db0cf1c2acf23bf7dab0044-576x576.png?auto=format&fit=max&q=100&w=288",
-            alt: "Digimind Labs",
-            href: "/research",
-            title: "Digimind Labs",
-            description:
-              "Our research lab that seeks to solve complex ML problems",
-          },
-        },
+        // {
+        //   items: [],
+        //   image: {
+        //     src: "https://cdn.sanity.io/images/rjtqmwfu/web3-prod/c0c46b9c5008a6c82db0cf1c2acf23bf7dab0044-576x576.png?auto=format&fit=max&q=100&w=288",
+        //     alt: "Digimind Labs",
+        //     href: "/research",
+        //     title: "Digimind Labs",
+        //     description:
+        //       "Our research lab that seeks to solve complex ML problems",
+        //   },
+        // },
       ],
     },
   },
 
-  {
-    label: "Case Studies",
-    href: "/caseStudy",
-    dropdown: {
-      sections: [
-        {
-          items: [
-            { label: "Speech To Text", href: "/about" },
-            { label: "Web SCADA", href: "/careers" },
-            { label: "Fund Management", href: "/newsroom" },
-            { label: "PMIS", href: "/partners" },
-          ],
-        },
-      ],
-    },
-  },
+  // {
+  //   label: "Case Studies",
+  //   href: "/caseStudy",
+  //   dropdown: {
+  //     sections: [
+  //       {
+  //         items: [
+  //           { label: "Speech To Text", href: "/about" },
+  //           { label: "Web SCADA", href: "/careers" },
+  //           { label: "Fund Management", href: "/newsroom" },
+  //           { label: "PMIS", href: "/partners" },
+  //         ],
+  //       },
+  //     ],
+  //   },
+  // },
   {
     label: "Company",
     href: "/company",
@@ -264,27 +264,27 @@ const navItems: NavItem[] = [
   {
     label: "Contact",
     href: "/contact",
-    dropdown: {
-      sections: [
-        {
-          items: [{ label: "Contact Sales", href: "/contact/sales" }],
-        },
-      ],
-    },
+    // dropdown: {
+    //   sections: [
+    //     {
+    //       items: [{ label: "Contact Sales", href: "/contact/sales" }],
+    //     },
+    //   ],
+    // },
   },
   {
     label: "Careers",
     href: "/careers",
-    dropdown: {
-      sections: [
-        {
-          items: [
-            { label: "Open Positions", href: "/careers/jobs" },
-            { label: "Internships", href: "/careers/internships" },
-          ],
-        },
-      ],
-    },
+    // dropdown: {
+    //   sections: [
+    //     {
+    //       items: [
+    //         { label: "Open Positions", href: "/careers/jobs" },
+    //         { label: "Internships", href: "/careers/internships" },
+    //       ],
+    //     },
+    //   ],
+    // },
   },
 ];
 

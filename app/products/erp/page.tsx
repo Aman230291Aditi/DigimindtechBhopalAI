@@ -1,124 +1,140 @@
 "use client";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { url } from "inspector";
-import Clients from "@/app/components/Clients";
-import CardImages from "@/app/components/CardImages";
 
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+
+import SoftBlurIn from "@/app/components/About/SoftBlurInProps";
+import Button from "@/app/components/Button";
+import ErpModuleTabs from "@/app/components/ERP/ErpModuleTabs";
+import EnterpriseDataSection from "@/app/components/ERP/EnterpriseDataSection";
+import TrustedSection from "@/app/components/TrustedSection";
+import ERPCardImages from "@/app/components/ERP/ERPCardImages";
+import ErpAccessSection from "@/app/components/ERP/ErpAccessSection";
+import PaymentWorkflowSection from "@/app/components/ERP/PaymentWorkflowSection";
 export default function ERPPage() {
-  const containerRef = useRef(null);
-  const videoRef = useRef(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
+  // Track scrolling inside the video section
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"],
+  });
 
-    const el = containerRef.current;
-    const video = videoRef.current;
+  // Video expansion animation
+  const videoWidth = useTransform(
+    scrollYProgress,
+    [0, 0.015],
+    ["83.333%", "83.333%"],
+  );
+  console.log(videoWidth);
+  const videoScale = useTransform(scrollYProgress, [0.11, 2.5], [1.2, 1]);
 
-    gsap.fromTo(
-      video,
-      {
-        scale: 0.95,
-        borderRadius: "20px",
-      },
-      {
-        scale: 1.1,
-        borderRadius: "20px",
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: el,
-          start: "top-=80 top",
-          end: "+=80", // 👈 control duration
-          scrub: 1,
-          pin: true,
-          pinSpacing: true, // 👈 IMPORTANT
-        },
-      },
-    );
-  }, []);
+  const videoRadius = useTransform(scrollYProgress, [0, 1.5], [4, 0]);
 
   return (
     <>
       <div className="relative overflow-hidden">
-        <section className="relative w-full px-4 lg:px-10 pt-28 md:pt-40 pb-10 md:pb-20 text-pureWhite flex bg-[#062c22] h-[60vh] items-center md:h-[35vh] lg:h-[60vh] md:[&>*]:grid md:[&>*]:grid-cols-12 gap-4">
-          <div className="relative z-content mx-auto w-full max-w-web3-full-screen">
-            <div className="mb-7 h-12 w-12 md:col-span-1 md:mb-0 md:h-24 md:w-24">
-              <div className="[&>;*]:w-full"></div>
-            </div>
-            <div className="flex flex-col gap-7 md:col-span-8 md:col-start-3 md:gap-9">
-              <h1 className="text-white lg:text-web3-72 font-body-web2">
-                AI for business that turns complexity into clarity
-              </h1>
+        
+        <section className="relative erp_bg w-full px-4 pt-28 md:pt-40 pb-10 md:pb-20">
+          {/* HERO CONTENT */}
+          <div className="z-20 w-full items-end justify-end md:grid md:grid-cols-12">
+            <div className="px-4 md:col-span-8 md:col-start-3">
+              <div className="flex flex-col items-center justify-center gap-8 text-center">
+                <div className="text-center">
+                  {/* LOGO */}
+                  <span className="flex items-center justify-center">
+                    <svg
+                      version="1.2"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 300 297"
+                      className="w-20 h-20"
+                    >
+                      <g id="Digimind_fav-removebg-preview">
+                        <path
+                          id="Path 0"
+                          className="s0"
+                          d="m153.38 2.25c-1.69 1.24-15.3 14.63-30.25 29.75-14.95 15.13-27.19 27.73-27.2 28-0.01 0.27 0.56 1.05 1.28 1.71 0.98 0.93 17.89 1.29 70.29 1.5l69 0.29c0.03 9.3 0.14 40.91 0.27 76.25 0.22 60.44 0.33 64.25 1.98 64.24 0.96 0 14.9-13.17 30.98-29.25l29.22-29.24c0.05-133.27-0.14-142.69-1.45-144-1.3-1.3-10.59-1.5-71.27-1.5h-69.78z"
+                        />
+                        <path
+                          id="Path 1"
+                          className="s1"
+                          d="m33.15 122.25c-22.48 22.35-29.27 29.66-28.78 31 0.59 1.64 4.85 1.75 70.13 1.75h69.5c0 107.73 0.23 139.68 0.5 140.5 0.28 0.82 1.06 1.51 1.75 1.51 0.69 0.01 14.4-13.15 30.47-29.25l29.22-29.26c0.06-142.51 0.03-143.51-1.94-144.5-1.28-0.64-27.24-1-71.72-1h-69.71z"
+                        />
+                      </g>
+                    </svg>
+                  </span>
+
+                  {/* HEADING */}
+                  <h2 className="text-web3-32 lg:text-web3-60 font-body bottom-words text-white">
+                    <div>
+                      <SoftBlurIn className="text-white text-web3-32 lg:text-web3-60 font-body">
+                        A New era of ERP software
+                      </SoftBlurIn>
+                    </div>
+
+                    <div>
+                      <SoftBlurIn className="text-white text-web3-32 lg:text-web3-60 font-body">
+                        from Digimind Technology
+                      </SoftBlurIn>
+                    </div>
+                  </h2>
+
+                  <p className="mt-2 mb-4 text-lg leading-[1.5] text-white">
+                    Transform the way you manage your business with intelligent
+                    workflows, real-time insights, automated processes, and
+                    centralized control. Empower your teams to work smarter,
+                    faster, and more efficiently.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
-        </section>
-        <section className="relative">
-          <div className="h-10 md:h-[10vh] lg:h-[20vh] bg-[#062c22]"></div>
-          <div
-            style={{
-              backgroundImage:
-                "url('https://cdn.sanity.io/images/rjtqmwfu/web3-prod/08b781b4707e07794d63a49dd015d9c1476d6aef-2880x3120.jpg')",
-              backgroundAttachment: "fixed",
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-            }}
-            className="relative h-[650px] w-full bg-cover bg-center bg-no-repeat md:h-[80vh] lg:h-[1200px] xl:h-[1400px] 2xl:h-[1600px] 3xl:h-[2100px] "
-          ></div>
-          <div
-            ref={containerRef}
-            className="absolute left-0 top-0 z-10 flex flex-col gap-20 md:h-[100vh] md:gap-[20vh] lg:h-[150vh] lg:gap-[30vh]"
-          >
-            <div className="relative z-10 mx-auto grid w-full max-w-web3-full-screen grid-cols-12 px-4 md:top-0 md:px-4 lg:px-10">
-              {/* <video
-              className="aspect-video rounded-lg border-8 border-white border-opacity-20 object-cover col-span-12 w-full md:col-span-8 md:col-start-3"
-              poster="../cdn.sanity.io/images/rjtqmwfu/web3-prod/0aaad9f899c913ca1d3cab55b011e97c1ad6599b-1800x1016.png"
-              playsInline=""
-              muted=""
-              controls=""
-              crossorigin="anonymous"
-            ></video> */}
 
-              <video
-                ref={videoRef}
-                autoPlay
-                muted
-                controls
-                loop
-                playsInline
-                className="aspect-video rounded-lg border-8 border border-white/20 object-cover col-span-12 w-full md:col-span-10 md:col-start-2"
-              >
-                <source
-                  src="https://stream.mux.com/SYOXWByVeant56oCgrWP5OMQH97s6qdFXSshJCWiZgE.m3u8?max_resolution=1080p"
-                  type="video/mp4"
-                />
-              </video>
-            </div>
-            <div className="z-20 w-full items-end justify-end md:grid md:grid-cols-12">
-              <div className="px-4 md:col-span-8 md:col-start-3">
-                <div className="flex flex-col items-center justify-center gap-8 text-center">
-                  <div className="text-center">
-                    <h2 className="text-web3-32 lg:text-web3-60 font-body bottom-words text-white">
-                      <div>
-                        Empower your workforce with AI agents that operate in
-                        lockstep with your people, data, and tools.
-                      </div>
-                    </h2>
-                  </div>
-                  <div className="flex flex-col items-center justify-center gap-4 md:flex-row">
-                    <div className="group relative z-10 inline-block">
-                      <div className="absolute inset-0 -z-10 -m-0.5 rounded-full bg-gradient-to-r from-coral-500 to-quartz-500 opacity-0 transition-opacity duration-300 group-focus-within:opacity-100"></div>
-                      <a
-                        target="_self"
-                        aria-disabled="false"
-                        className="relative flex w-fit items-center justify-center transition-all duration-300 ease-button-gradient cursor-pointer bg-pureWhite text-neutral-15 web3-primary-solid-btn rounded-full py-3 px-6 [&amp;&gt;*]:text-web3-18 outline-none focus:outline-none"
-                        href="#north-contact"
-                      >
-                        <span className="text-web3-16 lg:text-web3-18 font-body">
-                          Request a demo
-                        </span>
-                      </a>
+          {/* VIDEO SECTION */}
+          <div ref={containerRef} className="relative w-full ">
+            {/* VIDEO BACKGROUND */}
+            <div className="relative w-full bg-cover bg-center bg-no-repeat " />
+
+            {/* STICKY VIDEO AND CONTENT */}
+            <div className="sticky top-0 z-10 flex min-h-screen flex-col justify-around gap-10 py-10 md:gap-[10vh]">
+              {/* YOUTUBE VIDEO */}
+              <div className="relative z-10 mx-auto grid w-full max-w-web3-full-screen grid-cols-12 px-4 md:px-4 lg:px-10">
+                <motion.div
+                  style={{
+                    width: videoWidth,
+                    scale: videoScale,
+                    borderRadius: videoRadius,
+                    gridColumn: "2 / span 10",
+                    margin: "0 auto",
+                  }}
+                  className="overflow-hidden"
+                >
+                  <iframe
+                    src="https://www.youtube.com/embed/nC0x-rK7tNk?si=UQaq8TY8YsLrEANR"
+                    title="YouTube video player"
+                    className="aspect-video w-full rounded-lg border-8 border border-white/20 object-cover"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                  />
+                </motion.div>
+              </div>
+
+              {/* BOTTOM CONTENT */}
+              <div className="z-20 w-full items-end justify-end md:grid md:grid-cols-12">
+                <div className="px-4 md:col-span-8 md:col-start-3">
+                  <div className="flex flex-col items-center justify-center gap-8 text-center">
+                    <div className="text-center">
+                      <h2 className="text-web3-32 lg:text-web3-60 font-body bottom-words text-white">
+                        <div>
+                          All your business on one ERP platform. Simple,
+                          efficient, yet affordable!
+                        </div>
+                      </h2>
                     </div>
+
+                    <Button href="/" label="Click to Download PDF" />
                   </div>
                 </div>
               </div>
@@ -126,12 +142,20 @@ export default function ERPPage() {
           </div>
         </section>
       </div>
-      <div className="py-4">
-        <Clients />
+
+      <div className="realtive">
+        <EnterpriseDataSection />
+        <ErpModuleTabs defaultId="inventory" />
       </div>
+
       <div>
-        <CardImages/>
+        <PaymentWorkflowSection />
+        {/* <ERPCardImages /> */}
       </div>
+      <div className="relative">
+        <TrustedSection />
+      </div>
+      <ErpAccessSection />
     </>
   );
 }

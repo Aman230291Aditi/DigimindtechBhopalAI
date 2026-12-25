@@ -49,7 +49,7 @@ export default function Home() {
         {/* <ExpertDetails/>  Details page of CEO     */}
           {/* <Solutionss /> */}
         <NewsAndEvents />
-        <Testimonials />
+        {/* <Testimonials /> */}
         <TrustedSection />
         <WorkTogether />
       {/* <Banner/> */}
