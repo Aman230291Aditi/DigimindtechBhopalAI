@@ -16,9 +16,11 @@ export interface Project {
   images: string[];
   subtitle?: string; // e.g. "Photography by Teo Mori"
   category?: string; // e.g. "Fragrance"
+  onBack: () => void;
 }
 
 interface ProjectDetailsProps {
+  
   project: Project;
   onBack: () => void;
   interval?: number;
@@ -260,7 +262,6 @@ const Gallery: React.FC<{
 
 export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
   project,
-  onBack,
   interval = 4000,
   shareUrl,
 }) => {
@@ -283,12 +284,12 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
                 Discover the latest news, events, achievements, and exciting
                 milestones at Digimind Technology. From industry insights and
                 company announcements to team celebrations and innovations,
-                explore what's happening across our organization. We believe
+                explore what&apos;s happening across our organization. We believe
                 every milestone tells a story of growth, collaboration, and
                 progress.
               </SoftBlurIn>
             </div>
-            <SocialText/>
+            <SocialText />
           </div>
         </section>
       </div>
@@ -311,10 +312,9 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
           </div>
         </div>
       </section>
-      <hr/>
-         <NewsAndEvents />
+      <hr />
+      <NewsAndEvents />
       <TrustedMarquee />
-   
     </>
   );
 };

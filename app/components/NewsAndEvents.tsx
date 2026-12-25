@@ -10,18 +10,22 @@ import type { Swiper as SwiperType } from "swiper";
 import { ArrowUpRight, Pause, Play, ArrowRight, ArrowLeft } from "lucide-react";
 import Button from "./Button";
 import SoftBlurIn from "./About/SoftBlurInProps";
-import {  ProjectDetails, type Project } from "../newsandevent/ProjectShowcase";
+import { ProjectDetails, type Project } from "../newsandevent/ProjectShowcase";
 import { projects } from "../data/projects";
 
-
-
-const TiltCard: React.FC<{ project: Project; onOpen: () => void }> = ({ project, onOpen }) => {
+const TiltCard: React.FC<{ project: Project; onOpen: () => void }> = ({
+  project,
+  onOpen,
+}) => {
   const [imageIndex, setImageIndex] = useState(0);
   const [isHovering, setIsHovering] = useState(false);
 
   useEffect(() => {
     if (!isHovering) return;
-    const id = setInterval(() => setImageIndex((i) => (i + 1) % project.images.length), 1200);
+    const id = setInterval(
+      () => setImageIndex((i) => (i + 1) % project.images.length),
+      1200,
+    );
     return () => clearInterval(id);
   }, [isHovering, project.images.length]);
 
@@ -55,7 +59,9 @@ const TiltCard: React.FC<{ project: Project; onOpen: () => void }> = ({ project,
         <h3 className="text-xl font-bold text-white mb-2 leading-tight group-hover:-translate-y-1.5 transition-transform">
           {project.title}
         </h3>
-        <p className="text-gray-300 text-sm mb-6 line-clamp-2">{project.description}</p>
+        <p className="text-gray-300 text-sm mb-6 line-clamp-2">
+          {project.description}
+        </p>
         <div className="flex items-center text-white text-sm font-medium group-hover:text-blue-200">
           <span>Read more</span>
           <ArrowUpRight size={16} className="ml-1" />
@@ -72,15 +78,13 @@ const NewsAndEvents: React.FC = () => {
   const [selected, setSelected] = useState<Project | null>(null);
   const router = useRouter();
 
-   const show = (project: Project) => {
-    sessionStorage.setItem("selectedProject", JSON.stringify(project));
+  const show = (project: Project) => {
+    setSelected(project);
 
-    // Stop autoplay before navigation
     swiperRef.current?.autoplay.stop();
 
     router.push(`/events/${project.id}`);
   };
-
 
   const toggleAutoplay = () => {
     const autoplay = swiperRef.current?.autoplay;
@@ -94,15 +98,24 @@ const NewsAndEvents: React.FC = () => {
     "p-2 rounded-full border border-gray-200 hover:bg-gray-100 transition-colors text-gray-700 cursor-pointer";
 
   return (
-    <section ref={sectionRef} className="w-full max-w-7xl mx-auto py-16 bg-[#F5F9FF]">
+    <section
+      ref={sectionRef}
+      className="w-full max-w-7xl mx-auto py-16 bg-[#F5F9FF]"
+    >
       {selected ? (
-        <ProjectDetails project={selected} onBack={() => show(null)} interval={4000} />
+        <ProjectDetails
+          project={selected}
+          onBack={() => setSelected(null)}
+          interval={4000}
+        />
       ) : (
         <>
           <div className="flex flex-col md:flex-row justify-between px-8 items-start md:items-end mb-12 gap-6">
             <div className="max-w-2xl">
               <motion.span
-                animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
+                animate={{
+                  backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+                }}
                 transition={{ duration: 5, repeat: Infinity, ease: "linear" }}
                 className="text-3xl md:text-4xl font-bold bg-[linear-gradient(90deg,#00ff88,#00a3ff,#00ff88)] bg-[length:200%_100%] bg-clip-text text-transparent mb-4 tracking-tight"
               >
@@ -115,13 +128,30 @@ const NewsAndEvents: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-2 relative z-20">
-              <button type="button" onClick={toggleAutoplay} className={control} aria-label={isPlaying ? "Pause autoplay" : "Start autoplay"}>
-                {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+              <button
+                type="button"
+                onClick={toggleAutoplay}
+                className={control}
+                aria-label={isPlaying ? "Pause autoplay" : "Start autoplay"}
+              >
+                {isPlaying ? (
+                  <Pause className="w-4 h-4" />
+                ) : (
+                  <Play className="w-4 h-4" />
+                )}
               </button>
-              <button type="button" className={`prev-el ${control}`} aria-label="Scroll left">
+              <button
+                type="button"
+                className={`prev-el ${control}`}
+                aria-label="Scroll left"
+              >
                 <ArrowLeft className="w-4 h-4" />
               </button>
-              <button type="button" className={`next-el ${control}`} aria-label="Scroll right">
+              <button
+                type="button"
+                className={`next-el ${control}`}
+                aria-label="Scroll right"
+              >
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -135,9 +165,16 @@ const NewsAndEvents: React.FC = () => {
               modules={[Navigation, Autoplay]}
               spaceBetween={24}
               slidesPerView={1.2}
-              breakpoints={{ 640: { slidesPerView: 2.2 }, 1024: { slidesPerView: 3.2 } }}
+              breakpoints={{
+                640: { slidesPerView: 2.2 },
+                1024: { slidesPerView: 3.2 },
+              }}
               loop
-              autoplay={{ delay: 1500, disableOnInteraction: false, pauseOnMouseEnter: true }}
+              autoplay={{
+                delay: 1500,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+              }}
               navigation={{ nextEl: ".next-el", prevEl: ".prev-el" }}
               className="projects-swiper pb-4"
             >
@@ -149,7 +186,7 @@ const NewsAndEvents: React.FC = () => {
             </Swiper>
           </div>
           <div className="flex justify-center my-7">
-            <Button href="/events"  label="View More" />
+            <Button href="/events" label="View More" />
           </div>
         </>
       )}

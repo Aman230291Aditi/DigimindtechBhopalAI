@@ -176,14 +176,11 @@ export default function Page({ imageSrc, onSubmit }: Props) {
   );
 }
 
-const css = `/* Hallmark · design: from user screenshot (by request) · no theme dealt */
-/* critique: fidelity to the reference comes first */
-/* waive 9: uppercase labels and eyebrow are part of the reference */
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap");
+const css = `
 :root {
   --cp-ink: #050505; --cp-text: #1c1c2b; --cp-muted: #74736f; --cp-paper: #ffffff;
   --cp-soft: #f9f8f6; --cp-line: #e8e6e2; --cp-accent: #6a0dff; --cp-lilac: #dcd4ff;
-  --cp-photo: #8a6f57; --cp-font: "Instrument Sans", system-ui, sans-serif;
+  --cp-photo: #8a6f57; 
 }
 html, body { margin: 0; overflow-x: clip; }
 .cp { font-family: var(--cp-font); color: var(--cp-text); background: var(--cp-paper); line-height: 1.5; }
