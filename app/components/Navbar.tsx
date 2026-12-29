@@ -42,7 +42,7 @@ type NavItem = {
 const navItems: NavItem[] = [
   {
     label: "Solutions",
-    href: "/solutions",
+    href: "#",
     dropdown: {
       sections: [
         {
@@ -136,7 +136,7 @@ const navItems: NavItem[] = [
   },
   {
     label: "Services",
-    href: "/services",
+    href: "#",
     dropdown: {
       sections: [
         {
@@ -180,7 +180,7 @@ const navItems: NavItem[] = [
   },
   {
     label: "Industries",
-    href: "/industries",
+    href: "#",
     dropdown: {
       sections: [
         {
@@ -249,7 +249,7 @@ const navItems: NavItem[] = [
   // },
   {
     label: "Company",
-    href: "/company",
+    href: "#",
     dropdown: {
       sections: [
         {
