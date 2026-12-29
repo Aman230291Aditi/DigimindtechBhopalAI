@@ -269,8 +269,8 @@ export default function Page() {
                 </SoftBlurIn> */}
 
                 <SoftBlurIn className="text-white text-lg leading-relaxed mb-8 block">
-                  We're a smart, talented, and determined team. Determined to
-                  innovate and make a difference. We're not just about results
+                  We&apos;re a smart, talented, and determined team. Determined to
+                  innovate and make a difference. We&apos;re not just about results
                   for our clients, but also results for our employees – making
                   sure every person who joins us grows, learns, and enjoys
                   coming into work every day.

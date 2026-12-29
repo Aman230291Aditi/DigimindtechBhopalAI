@@ -9,27 +9,32 @@ const accordionItems = [
     id: 1,
     title: "Speech To Text",
     imageUrl: "./images/solutions/texttospeech.png",
+    url: "/products/speech-to-text",
   },
   {
     id: 2,
     title: "Video Analysts",
     imageUrl: "./images/solutions/VIDEO_ANALYTICS.png",
+    url: "/products/video-analytics",
   },
 
   {
     id: 3,
     title: "ERP Software",
     imageUrl: "./images/solutions/ERP.png",
+    url: "/products/ERP",
   },
   {
     id: 4,
     title: "Fund Management System",
     imageUrl: "./images/solutions/FMS.png",
+    url: "/products/fms",
   },
-    {
+  {
     id: 5,
     title: "Web Scada (IOT)",
     imageUrl: "./images/solutions/Web_scada.png",
+    url: "/products/web-scada",
   },
 ];
 
@@ -44,7 +49,8 @@ const AccordionItem = ({
   onMouseEnter: () => void;
 }) => {
   return (
-    <div
+    <Link
+      href={item.url}
       className={`
         relative h-[450px] rounded-sm overflow-hidden cursor-pointer
         transition-all duration-700 ease-in-out
@@ -76,7 +82,7 @@ const AccordionItem = ({
       >
         {item.title}
       </span>
-    </div>
+    </Link>
   );
 };
 

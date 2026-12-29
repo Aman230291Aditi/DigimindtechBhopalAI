@@ -1,4 +1,3 @@
-
 import HeroSlider from "./components/HeroSlider";
 import SolutionSection from "./solutions/SolutionSection";
 import { AISolution } from "./aiSolution/AISolution";
@@ -14,6 +13,8 @@ import TrustedSection from "./components/TrustedSection";
 // import ServicesSlider from "./components/ServicesSlider";
 import Solutionss from "./solutions/Solutionss";
 import ScrollHorizontal from "./components/ScrollHorizontal";
+import Clients from "./components/Clients/Clients";
+import IndustriesMarquee from "./components/IndustriesMarquee/IndustriesMarquee";
 // import Test from "./components/Test";
 // import ExpertDetails from "./components/ExpertDetails";
 // import PortfolioPage from "./solutions/PortfolioPage";
@@ -30,29 +31,40 @@ export default function Home() {
   return (
     <div className="h-full">
       <main>
-      
         <HeroSlider />
         <AISolution />
         <SolutionSection />
-        <ScrollHorizontal/>
-   
+        <ScrollHorizontal />
+
         {/* <Solut/> */}
-    
+
         {/* <ServicesSlider /> */}
         <KeyStatics />
+        <IndustriesMarquee
+          items={[
+            "E-Governance",
+            "Sport and Welfare",
+            "Public Safety & Emergency Services",
+            "Irrigation and Water Supply",
+            "Manufacturing",
+            "Construction and Infrastructures",
+            "Fintech",
+          ]}
+        />
         {/* <LiquidChrome/> */}
         {/* <SplashCursor/> */}
         <VisionPage />
         {/* <PortfolioPage /> */}
         {/* <Clients /> */}
-        
+
         {/* <ExpertDetails/>  Details page of CEO     */}
-          {/* <Solutionss /> */}
+        {/* <Solutionss /> */}
         <NewsAndEvents />
         {/* <Testimonials /> */}
         <TrustedSection />
+        {/* <Clients/> */}
         <WorkTogether />
-      {/* <Banner/> */}
+        {/* <Banner/> */}
       </main>
     </div>
   );

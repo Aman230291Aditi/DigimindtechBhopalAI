@@ -10,6 +10,7 @@ import {
 import { ChevronLeft, ChevronRight, Play, Pause } from "lucide-react";
 import Image from "next/image";
 import { slides, SlideType } from "../lib/slider-data";
+import Link from "next/link";
 
 // ... variants
 
@@ -82,6 +83,7 @@ export default function HeroSlider() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [paginate]);
+  const MotionLink = motion.create(Link);
 
   return (
     <section
@@ -162,8 +164,9 @@ export default function HeroSlider() {
                   >
                     {currentSlide.description}
                   </motion.p>
-                 
-                  <motion.button
+
+                  <MotionLink
+                    href={currentSlide.url}
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.8, duration: 0.8 }}
@@ -176,7 +179,7 @@ export default function HeroSlider() {
                   >
                     Know More
                     <ChevronRight size={18} />
-                  </motion.button>
+                  </MotionLink>
                 </motion.div>
               </div>
             </div>

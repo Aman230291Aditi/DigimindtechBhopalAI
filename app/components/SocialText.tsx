@@ -24,34 +24,35 @@ const LinkedInIcon = () => (
     />
   </svg>
 );
+
 const socialLinks = [
-  {
+{
     name: "Instagram",
-    href: "https://instagram.com/",
+    href: "https://www.instagram.com/digimindtechnology/",
     icon: Instagram,
   },
   {
     name: "LinkedIn",
-    href: "https://linkedin.com/",
+    href: "https://www.linkedin.com/company/digimind-technology-services-pvt-ltd/posts/",
     icon: LinkedInIcon,
   },
   {
     name: "YouTube",
-    href: "https://youtube.com/",
+    href: "https://www.youtube.com/@DigimindTechnology",
     icon: Youtube,
   },
   {
     name: "Facebook",
-    href: "https://facebook.com/",
+    href: "https://www.facebook.com/DigiMind.Technology/",
     icon: Facebook,
   },
   {
     name: "X (Twitter)",
-    href: "https://x.com/",
+    href: "https://x.com/dmtservices",
     icon: Twitter,
   },
- 
 ];
+
 
 export default function SocialText() {
   return (

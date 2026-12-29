@@ -1,281 +1,315 @@
 "use client";
 
 import Link from "next/link";
+import {
+  Instagram,
+  Linkedin,
+  Youtube,
+  Facebook,
+  Github,
+  Twitter,
+  Music2,
+} from "lucide-react";
+const LinkedInIcon = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 25 24"
+    fill="none"
+    className="h-5 w-5"
+  >
+    <path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M5.33301 3.24268C4.50458 3.24268 3.83301 3.91425 3.83301 4.74268V19.7427C3.83301 20.5711 4.50458 21.2427 5.33301 21.2427H20.333C21.1614 21.2427 21.833 20.5711 21.833 19.7427V4.74268C21.833 3.91425 21.1614 3.24268 20.333 3.24268H5.33301ZM9.35377 7.2454C9.3594 8.20165 8.64362 8.79087 7.79424 8.78665C6.99408 8.78243 6.29658 8.1454 6.3008 7.24681C6.30502 6.40165 6.97299 5.72243 7.84065 5.74212C8.72096 5.76181 9.3594 6.40728 9.35377 7.2454ZM13.1127 10.0044H10.5927H10.5913V18.5643H13.2547V18.3646C13.2547 17.9847 13.2544 17.6047 13.2541 17.2246C13.2533 16.2108 13.2524 15.1959 13.2576 14.1824C13.259 13.9363 13.2702 13.6804 13.3335 13.4455C13.5711 12.568 14.3601 12.0013 15.2404 12.1406C15.8057 12.2291 16.1797 12.5568 16.3372 13.0898C16.4343 13.423 16.4779 13.7816 16.4821 14.129C16.4935 15.1766 16.4919 16.2242 16.4903 17.2719C16.4897 17.6417 16.4891 18.0117 16.4891 18.3815V18.5629H19.161V18.3576C19.161 17.9056 19.1608 17.4537 19.1605 17.0018C19.1605 15.8723 19.1594 14.7428 19.1624 13.6129C19.1638 13.1024 19.109 12.599 18.9838 12.1054C18.7968 11.3713 18.4101 10.7638 17.7815 10.3251C17.3357 10.0129 16.8463 9.81178 16.2993 9.78928C15.8314 9.76477 15.5471 9.74941 15.2797 9.80334C14.5147 9.95662 13.8426 10.3068 13.3349 10.9241C13.2759 10.9949 13.2182 11.0668 13.1321 11.1741L13.1127 11.1984V10.0044ZM6.51465 18.5671H9.16543V10.01H6.51465V18.5671Z"
+      fill="currentColor"
+    />
+  </svg>
+);
+const cols = [
+  [
+    "Solutions",
+    "/solutions",
+    "/products/",
+    [
+      ["Speech To Text", "speech-to-text"],
+      ["Video Analytics", "video-analytics"],
+      ["Web SCADA (IoT)", "web-scada"],
+      ["ERP", "erp"],
+      ["PMIS", "pmis"],
+      ["FMS", "fms"],
+      ["BG Management", "bg-management"],
+      ["HRMS", "hrms"],
+    ],
+  ],
+  [
+    "Services",
+    "/services",
+    "/services/",
+    [
+      ["AI Software Development", "ai-development"],
+      ["LLM Development", "llm-development"],
+      ["AI Consulting", "ai-consulting"],
+      ["Video Analytics", "video-analytics"],
+      ["Software Consulting", "software-consulting"],
+      ["Data Engineering", "data-engineering"],
+      ["Product Engineering", "product-engineering"],
+      ["Cloud Management", "cloud-management"],
+    ],
+  ],
+  [
+    "Industries",
+    "/industries",
+    "/industries/",
+    [
+      ["Manufacturing", "manufacturing"],
+      ["Healthcare", "healthcare"],
+      ["Financial Services", "financial-services"],
+      ["Energy & Utilities", "energy"],
+      ["Retail", "retail"],
+      ["Telecommunications", "telecom"],
+      ["Public Sector", "public-sector"],
+    ],
+  ],
+  [
+    "Company",
+    "/contact",
+    "/",
+    [
+      ["Contact Sales", "contact"],
+      ["Careers", "careers"],
+    ],
+  ],
+];
 
-// ----------------------------------------------------------------------
-// Footer link data — mirrors the Navbar structure
-// ----------------------------------------------------------------------
-const footerColumns = [
-  {
-    heading: { label: "Solutions", href: "/solutions" },
-    items: [
-      { label: "Speech To Text", href: "/products/speech-to-text" },
-      { label: "Video Analytics", href: "/products/video-analytics" },
-      { label: "Web SCADA (IoT)", href: "/products/web-scada" },
-      { label: "ERP", href: "/products/erp" },
-      { label: "PMIS", href: "/products/pmis" },
-      { label: "FMS", href: "/products/fms" },
+const certs = ["CMMI Level 3", "ISO 9001:2015", "ISO/IEC 27001:2022 Certified"];
 
-      { label: "BG Management", href: "/products/bg-management" },
-      { label: "HRMS", href: "/products/hrms" },
-    ],
+const cdn = "https://cdn.sanity.io/images/rjtqmwfu/web3-prod/";
+const socials = [
+{
+    name: "Instagram",
+    href: "https://www.instagram.com/digimindtechnology/",
+    icon: Instagram,
   },
   {
-    heading: { label: "Services", href: "/services" },
-    items: [
-      { label: "AI Software Development", href: "/services/ai-development" },
-      { label: "LLM Development", href: "/services/llm-development" },
-      { label: "AI Consulting", href: "/services/ai-consulting" },
-      { label: "Video Analytics", href: "/services/video-analytics" },
-      { label: "Software Consulting", href: "/services/software-consulting" },
-      { label: "Data Engineering", href: "/services/data-engineering" },
-      { label: "Product Engineering", href: "/services/product-engineering" },
-      { label: "Cloud Management", href: "/services/cloud-management" },
-    ],
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/company/digimind-technology-services-pvt-ltd/posts/",
+    icon: LinkedInIcon,
   },
   {
-    heading: { label: "Industries", href: "/industries" },
-    items: [
-      { label: "Manufacturing", href: "/industries/manufacturing" },
-      { label: "Healthcare", href: "/industries/healthcare" },
-      { label: "Financial Services", href: "/industries/financial-services" },
-      { label: "Energy & Utilities", href: "/industries/energy" },
-      { label: "Retail", href: "/industries/retail" },
-      { label: "Telecommunications", href: "/industries/telecom" },
-      { label: "Public Sector", href: "/industries/public-sector" },
-    ],
+    name: "YouTube",
+    href: "https://www.youtube.com/@DigimindTechnology",
+    icon: Youtube,
   },
   {
-    heading: { label: "Contact", href: "/contact" },
-    items: [
-      { label: "Contact Sales", href: "/contact" },
-      { label: "Careers", href: "/careers" },
-    ],
+    name: "Facebook",
+    href: "https://www.facebook.com/DigiMind.Technology/",
+    icon: Facebook,
+  },
+  {
+    name: "X (Twitter)",
+    href: "https://x.com/dmtservices",
+    icon: Twitter,
   },
 ];
 
-const socialLinks = [
-  {
-    href: "https://www.linkedin.com/company/digimind/",
-    alt: "LinkedIn",
-    src: "https://cdn.sanity.io/images/rjtqmwfu/web3-prod/887d959399f6bf8e33daf171f45def4b6f639db1-20x20.svg",
-  },
- 
-  {
-    href: "https://x.com/digimind",
-    alt: "X",
-    src: "https://cdn.sanity.io/images/rjtqmwfu/web3-prod/783361226e7933d923e8efe155fd777c45af9575-20x20.svg",
-  },
-  {
-    href: "mailto:support@digimind.com",
-    alt: "Support",
-    src: "https://cdn.sanity.io/images/rjtqmwfu/web3-prod/d49dca3b830efca8ab6f3b8c35ebd7db55bc7cfa-20x20.svg",
-  },
-];
+const Icon = ({ d }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="mt-0.5 h-4 w-4 flex-shrink-0"
+  >
+    <path d={d} />
+  </svg>
+);
 
-// ----------------------------------------------------------------------
-// Footer Component
-// ----------------------------------------------------------------------
-const Footer = () => {
-  return (
-    <footer role="contentinfo" className="relative border-border border-t">
-      <section
-        className="relative w-full px-4 lg:px-10 pt-12 md:pt-10 pb-12 md:pb-10 text-black flex min-h-[400px] flex-col bg-neutral-15 md:!pt-20   bg-[url('/images/wave-bg-03-B5LBS6kU.png')]
-      bg-cover bg-center bg-no-repeat"
-      >
-        <div className="absolute inset-0 bg-white/75"></div>
-        <div className="relative z-10 mx-auto w-full max-w-web3-full-screen">
-          {/* ── Top row: newsletter + nav columns ── */}
-          <div className="mb-10 flex flex-col md:mb-20 md:flex-row md:justify-between md:gap-20">
-            {/* Newsletter block */}
-            <div className="mb-14 md:mb-0 md:max-w-[260px]">
-              <div className="mb-5">
-                <img
-                  src="/images/Digimind_Logo6.png"
-                  alt="Digimind"
-                  width="180"
-                  height="auto"
-                />
-              </div>
+const pin =
+  "M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z";
+const phone =
+  "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z";
+const mail = "M3 6h18v12H3zM3 7l9 7 9-7";
+const globe =
+  "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18";
 
-              {/* <div className="mb-9 text-neutral-60 portable-text-breaks">
-                <p className="text-web3-11 font-body">
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi
-                  voluptatem inventore conse{" "}
-                </p>
-              </div> */}
+const link =
+  "rounded-sm hover:text-black hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-coral-500";
 
-              {/* Email form */}
-              {/* <form className="flex w-full min-w-0 items-center gap-2">
-                <div className="flex w-full min-w-0 flex-1 flex-col items-stretch gap-0">
-                  <div className="flex w-full gap-2">
-                    <input
-                      type="email"
-                      autoComplete="email"
-                      placeholder="Enter your email"
-                      className="min-w-0 flex-1 bg-transparent border-b border-neutral-60 text-left text-pureWhite placeholder:text-neutral-400 focus:outline-none focus:border-white pb-1 text-web3-14 font-body"
-                    />
-                    <button
-                      type="button"
-                      className="flex flex-shrink-0 items-center justify-center disabled:opacity-60"
-                      aria-label="Subscribe"
-                    >
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="16"
-                        height="17"
-                        viewBox="0 0 16 17"
-                        fill="none"
-                      >
-                        <path
-                          d="M13.8445 8.84773C13.6493 9.04299 13.3327 9.04299 13.1374 8.84773L7.81515 3.52547C7.61989 3.3302 7.61989 3.01362 7.81515 2.81836L8.16871 2.46481C8.36397 2.26954 8.68055 2.26954 8.87581 2.46481L14.1981 7.78707C14.3933 7.98233 14.3933 8.29892 14.1981 8.49418L13.8445 8.84773Z"
-                          fill="#B3B3B3"
-                        />
-                        <path
-                          d="M13.8445 7.43191C13.6493 7.23665 13.3327 7.23665 13.1374 7.43191L7.81515 12.7542C7.61989 12.9494 7.61989 13.266 7.81515 13.4613L8.16871 13.8148C8.36397 14.0101 8.68055 14.0101 8.87581 13.8148L14.1981 8.49257C14.3933 8.29731 14.3933 7.98073 14.1981 7.78547L13.8445 7.43191Z"
-                          fill="#B3B3B3"
-                        />
-                        <path
-                          d="M12.475 7.87639C12.475 7.60025 12.2511 7.3764 11.975 7.3764H8.7158C8.54862 7.3764 8.3925 7.45995 8.29977 7.59906L7.96645 8.09906C7.74493 8.43133 7.98313 8.8764 8.38247 8.8764H11.975C12.2512 8.8764 12.475 8.65254 12.475 8.37639L12.475 7.87639Z"
-                          fill="#B3B3B3"
-                        />
-                        <path
-                          d="M1.44825 8.37641C1.44826 8.65255 1.67211 8.8764 1.94825 8.8764H6.20746C6.37464 8.8764 6.53076 8.79285 6.62349 8.65374L6.95681 8.15375C7.17832 7.82147 6.94013 7.3764 6.54078 7.3764H1.94824C1.6721 7.3764 1.44824 7.60026 1.44824 7.87641L1.44825 8.37641Z"
-                          fill="#B3B3B3"
-                        />
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-              </form> */}
-            </div>
+const Links = ({ base, items }) => (
+  <ul className="space-y-3">
+    {items.map(([label, slug]) => (
+      <li key={slug}>
+        <Link href={base + slug} className={link}>
+          {label}
+        </Link>
+      </li>
+    ))}
+  </ul>
+);
 
-            {/* ── Mobile accordion columns ── */}
-            <ul className="w-full block md:hidden">
-              {footerColumns.map((col) => (
-                <li
-                  key={col.heading.label}
-                  className="w-full border-b border-white/10 py-4 text-white"
-                >
-                  <details className="group w-full">
-                    <summary className="flex w-full cursor-pointer list-none items-center justify-between">
-                      <p className="text-web3-16 lg:text-web3-18 font-body">
-                        {col.heading.label}
-                      </p>
-                      <i className="icon-default icon-arrow-down text-[20px] transition duration-300 ease-in-out group-open:rotate-180" />
-                    </summary>
-                    <div className="mt-5 w-full motion-safe:animate-[fadeInDown_0.2s]">
-                      {col.items.map((item) => (
-                        <div
-                          key={item.label}
-                          className="mb-3 flex flex-col text-white"
-                        >
-                          <Link
-                            href={item.href}
-                            {...("external" in item && item.external
-                              ? { target: "_blank", rel: "noopener noreferrer" }
-                              : {})}
-                          >
-                            <p className="text-web3-16 lg:text-web3-18 font-body text-white">
-                              {item.label}
-                            </p>
-                          </Link>
-                        </div>
-                      ))}
-                    </div>
-                  </details>
-                </li>
-              ))}
-            </ul>
-
-            {/* ── Desktop grid columns ── */}
-            <div className="hidden flex-row flex-wrap gap-5 md:flex">
-              {footerColumns.map((col) => (
-                <ul key={col.heading.label} className="min-w-[200px]">
-                  {/* Column heading — styled as a link with arrow */}
-
-                  <li>
-                    <Link
-                      href={col.heading.href}
-                      className="group max-w-full focus-visible:outline-1 focus-visible:outline focus-visible:outline-coral-500 rounded-sm mb-4 flex lg:mb-7"
-                    >
-                      <span className="flex items-center text-pureWhite visited:text-coral-700">
-                        <span className="text-web3-16 lg:text-web3-18 font-body">
-                          {col.heading.label}
-                        </span>
-                        <span className="ml-1 mr-2 flex items-center transition-all duration-300 ease-in-out group-hover:ml-2 group-hover:mr-1">
-                          <i className="icon-default icon-arrow-right text-pureWhite visited:text-coral-700" />
-                        </span>
-                      </span>
-                    </Link>
-                  </li>
-                  {/* Column links */}
-                  {col.items.map((item) => (
-                    <li key={item.label} className="mb-3 text-nowrap">
-                      <Link
-                        href={item.href}
-                        {...("external" in item && item.external
-                          ? { target: "_blank", rel: "noopener noreferrer" }
-                          : {})}
-                      >
-                        <p className="text-web3-14 font-body hover:text-neutral-300 transition-colors duration-200">
-                          {item.label}
-                        </p>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              ))}
-            </div>
-          </div>
-
-          {/* Legal links */}
-          <div className="flex flex-row gap-4 md:justify-end">
-            {socialLinks.map((s) => (
-              <a key={s.alt} href={s.href} target="_blank" rel="noreferrer">
-                <img
-                  src={s.src}
-                  width="20"
-                  height="20"
-                  alt={s.alt}
-                  loading="lazy"
-                  className="h-5 w-5 opacity-60 hover:opacity-100 transition-opacity duration-200"
-                  style={{ filter: "brightness(0) saturate(100%)" }}
-                />
-              </a>
+const Footer = () => (
+  <footer
+    role="contentinfo"
+    className="relative border-t border-border bg-neutral-15 bg-[url('/images/wave-bg-03-B5LBS6kU.png')] bg-cover bg-center bg-no-repeat font-body text-web3-14 text-neutral-60"
+  >
+    <div className="absolute inset-0 bg-white/80"></div>
+    <div className="relative z-10 mx-auto max-w-web3-full-screen px-4 py-12 lg:px-10 md:py-16">
+      <div className="grid gap-12 lg:grid-cols-[300px_1fr]">
+        <div>
+          <img src="/images/Digimind_Logo6.png" alt="Digimind" width="180" />
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {certs.map((c) => (
+              <li
+                key={c}
+                className="rounded border border-black/15 bg-white px-2 py-1 text-web3-12 font-bold text-black"
+              >
+                {c}
+              </li>
             ))}
-          </div>
-          <div className="mt-6 flex flex-row flex-wrap items-center gap-x-6 gap-y-2 md:justify-end">
-            <p className="text-web3-12 font-body text-neutral-60">
-              © {new Date().getFullYear()} Digimind Technology. All rights
-              reserved.
-            </p>
-            <Link href="/privacy-policy">
-              <p className="text-web3-12 font-body hover:text-neutral-300 transition-colors duration-200">
-                Privacy
-              </p>
-            </Link>
-            <Link href="/terms-of-use">
-              <p className="text-web3-12 font-body hover:text-neutral-300 transition-colors duration-200">
-                Terms of Use
-              </p>
-            </Link>
+          </ul>
 
-            <button className="cky-banner-element">
-              <p className="text-web3-12 font-body hover:text-neutral-300 transition-colors duration-200">
-                Manage Cookies
-              </p>
-            </button>
-          </div>
-          <div className="mt-2 flex flex-row flex-wrap items-center gap-x-6 gap-y-2 md:justify-end">
-            <p className="text-web3-12 font-bold text-right text-neutral-60">
-            CMMI Level 3 Organization
+          <address className="mt-6 space-y-2 not-italic">
+            <p className="flex gap-3">
+              <Icon d={pin} />
+              <span>
+                E-4, 271, Arera Colony,
+                <br />
+                Bhopal, Madhya Pradesh 462016
+              </span>
             </p>
-          </div>
+            <p className="flex gap-3">
+              <Icon d={phone} />
+              <a href="tel:+919232996491" className={link}>
+                +91 92329 96491
+              </a>
+            </p>
+            <p className="flex gap-3">
+              <Icon d={mail} />
+              <a
+                href="mailto:corporate@digimindtechnology.com"
+                className={`${link} break-all`}
+              >
+                corporate@digimindtechnology.com
+              </a>
+            </p>
+          </address>
         </div>
-      </section>
-    </footer>
-  );
-};
+
+        {/* Desktop and tablet columns */}
+        <nav
+          aria-label="Footer"
+          className="hidden grid-cols-2 gap-8 md:grid xl:grid-cols-4"
+        >
+          {cols.map(([title, href, base, items]) => (
+            <div key={title}>
+              <Link
+                href={href}
+                className={`${link} mb-5 block text-web3-16 font-bold text-black`}
+              >
+                {title}
+              </Link>
+              <Links base={base} items={items} />
+            </div>
+          ))}
+        </nav>
+
+        {/* Mobile accordion */}
+        <nav aria-label="Footer" className="md:hidden">
+          {cols.map(([title, , base, items]) => (
+            <details key={title} className="group border-b border-black/10">
+              <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-web3-16 font-bold text-black">
+                {title}
+                <span className="transition-transform group-open:rotate-180">
+                  <Icon d="M6 9l6 6 6-6" />
+                </span>
+              </summary>
+              <div className="pb-5">
+                <Links base={base} items={items} />
+              </div>
+            </details>
+          ))}
+        </nav>
+      </div>
+
+      <div className="mt-12 flex flex-row gap-4 md:justify-end">
+         {socials.map((social) => {
+        const Icon = social.icon;
+
+        return (
+          <a
+            key={social.name}
+            href={social.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={social.name}
+            title={social.name}
+         className="h-5 w-5"
+          >
+            <Icon
+              size={20}
+              strokeWidth={1.8}
+              className="transition-transform duration-300 group-hover:scale-110"
+            />
+          </a>
+        );
+      })}
+        {/* {socials.map(([name, href, id]) => (
+          <a key={name} href={href} target="_blank" rel="noreferrer">
+            <img
+              src={`${cdn}${id}-20x20.svg`}
+              alt={name}
+              width="20"
+              height="20"
+              loading="lazy"
+              className="h-5 w-5 opacity-60 hover:opacity-100 transition-opacity duration-200"
+              style={{ filter: "brightness(0) saturate(100%)" }}
+            />
+          </a>
+        ))} */}
+      </div>
+      <div className="mt-6 flex flex-row flex-wrap items-center gap-x-6 gap-y-2 md:justify-end">
+        <p className="text-web3-12 font-body text-neutral-60">
+          © {new Date().getFullYear()} Digimind Technology. All rights reserved.
+        </p>
+        <Link href="/privacy-policy">
+          <p className="text-web3-12 font-body text-black hover:text-neutral-300 transition-colors duration-200">
+            Privacy
+          </p>
+        </Link>
+        <Link href="/terms-of-use">
+          <p className="text-web3-12 font-body text-black hover:text-neutral-300 transition-colors duration-200">
+            Terms of Use
+          </p>
+        </Link>
+        <button className="cky-banner-element">
+          <p className="text-web3-12 font-body text-black hover:text-neutral-300 transition-colors duration-200">
+            Manage Cookies
+          </p>
+        </button>
+      </div>
+      <p className="flex mt-3 justify-end text-xs">
+        <span>
+          Global:{" "}
+          <a
+            href="https://www.digimindtechnology.com/contact.php"
+            className={link}
+          >
+            USA
+          </a>
+          {" | "}
+          <a
+            href="https://www.digimindtechnology.com/#contact.php"
+            className={link}
+          >
+            India
+          </a>
+        </span>
+      </p>
+    </div>
+  </footer>
+);
 
 export default Footer;

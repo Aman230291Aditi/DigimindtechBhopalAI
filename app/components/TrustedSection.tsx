@@ -1,40 +1,24 @@
 "use client";
 import { motion, Variants } from "framer-motion";
-import React from "react";
+import React, { useEffect, useRef } from "react";
 
-type Solution = {
-  label: string;
-  href: string;
-  iconUrl: string;
-};
-
-type LargeContent = {
-  logoUrl: string;
-  logoAlt: string;
-  title: string;
-  description: string;
-  link: string;
-  solutions: Solution[];
-};
+type Solution = { label: string; href: string; iconUrl?: string };
 
 type LargeColumn = {
   type: "large";
   width: string;
-  content: LargeContent;
+  content: {
+    logoUrl: string;
+    logoAlt: string;
+    title: string;
+    description: string;
+    link: string;
+    solutions: Solution[];
+  };
 };
 
-type SmallItem = {
-  logoUrl: string;
-  alt: string;
-  link: string;
-};
-
-type SmallGroupColumn = {
-  type: "small-group";
-  width: string;
-  items: SmallItem[];
-};
-
+type SmallItem = { logoUrl: string; alt: string; link: string };
+type SmallGroupColumn = { type: "small-group"; width: string; items: SmallItem[] };
 type Column = LargeColumn | SmallGroupColumn;
 
 const textVariants: Variants = {
@@ -42,342 +26,114 @@ const textVariants: Variants = {
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: {
-      delay: i * 0.2,
-      duration: 0.8,
-      ease: [0.25, 0.1, 0.25, 1],
-    },
+    transition: { delay: i * 0.2, duration: 0.8, ease: [0.25, 0.1, 0.25, 1] },
   }),
 };
 
-// JSON data structure for all columns
-const columnsData = [
-  {
-   type: "large" as const,
-    width: "445px",
-    content: {
-      logoUrl:
-        "../images/clients/112.png",
-      logoAlt: "Coca-Cola Europacific Partners (CCEP)",
-      title: "Coca-Cola Europacific Partners (CCEP)",
-      description:
-        "Coca-Cola Europacific Partners (CCEP) find a more efficient and cost-effective way to meet increasing translation demand.",
-      link: "https://www.rws.com/localization/services/resources/coca-cola-case-study/",
-      solutions: [
-        {
-          label: "Language platforms",
-          href: "/localization/language-platforms/",
-          iconUrl:
-            "https://www.rws.com/media/images/solution-icons_language-platforms_tcm228-287506.svg",
-        },
-      ],
-    },
-  },
-  {
-    type: "small-group" as const,
-    width: "220px",
-    items: [
-      {
-        logoUrl:
-          "../images/clients/Anushka_power.png",
-        alt: "Uber Eats",
-        link: "https://www.rws.com/smallworldstudio/uber-eats-case-study/",
-      },
-      {
-        logoUrl:
-          "../images/clients/Apicom.png",
-        alt: "Uber Eats",
-        link: "https://www.rws.com/smallworldstudio/uber-eats-case-study/",
-      },
-    ],
-  },
-   {
-    type: "small-group" as const,
-    width: "220px",
-    items: [
-      {
-        logoUrl:
-          "../images/clients/BBC.png",
-        alt: "Uber Eats",
-        link: "https://www.rws.com/smallworldstudio/uber-eats-case-study/",
-      },
-     {
-        logoUrl:
-          "../images/clients/Aurionpro.png",
-        alt: "Uber Eats",
-        link: "https://www.rws.com/smallworldstudio/uber-eats-case-study/",
-      },
-    ],
-  },
-   {
-    type: "large" as const,
-    width: "445px",
-    content: {
-      logoUrl:
-        "../images/clients/BMC.png",
-      logoAlt: "Coca-Cola Europacific Partners (CCEP)",
-      title: "Coca-Cola Europacific Partners (CCEP)",
-      description:
-        "Coca-Cola Europacific Partners (CCEP) find a more efficient and cost-effective way to meet increasing translation demand.",
-      link: "https://www.rws.com/localization/services/resources/coca-cola-case-study/",
-      solutions: [
-        {
-          label: "Language platforms",
-          href: "/localization/language-platforms/",
-          iconUrl:
-            "https://www.rws.com/media/images/solution-icons_language-platforms_tcm228-287506.svg",
-        },
-      ],
-    },
-  },
+// ---------- Data ----------
+const IMG = "../images/clients/";
+const RWS = "https://www.rws.com";
+const CASE = `${RWS}/localization/services/resources/`;
+const TRIDION = `${RWS}/content-management/tridion/resources/`;
+const UBER = `${RWS}/smallworldstudio/uber-eats-case-study/`;
+const PLATFORM_ICON = `${RWS}/media/images/solution-icons_language-platforms_tcm228-287506.svg`;
 
-    {
-    type: "small-group" as const,
-    width: "220px",
-    items: [
-     {
-        logoUrl: "../images/clients/Biodiversity.jpg",
-        alt: "MP Madhyam",
-        link: "#",
-      },
-      {
-        logoUrl: "../images/clients/BSNL.png",
-        alt: "AIIMS",
-        link: "#",
-      }
-    
-    
-    ],
-  },
-   {
-    type: "small-group" as const,
-    width: "220px",
-    items: [
-     {
-        logoUrl: "../images/clients/MP_Madhyam.jpg",
-        alt: "MP Madhyam",
-        link: "#",
-      },
-      {
-        logoUrl: "../images/clients/IPE.png",
-        alt: "AIIMS",
-        link: "#",
-      },
-    
-    
-    ],
-  },
-      {
-    type: "small-group" as const,
-    width: "220px",
-    items: [
-     {
-        logoUrl: "../images/clients/INDIANBANK.png",
-        alt: "MP Madhyam",
-        link: "#",
-      },
-      {
-        logoUrl: "../images/clients/directorateoflocalfundaudit.png.png",
-        alt: "AIIMS",
-        link: "#",
-      }
-    
-    
-    ],
-  },
+// [file, alt, link]
+const small = (...items: [string, string, string][]): SmallGroupColumn => ({
+  type: "small-group",
+  width: "220px",
+  items: items.map(([file, alt, link]) => ({ logoUrl: IMG + file, alt, link })),
+});
 
-  {
-    type: "small-group" as const,
-    width: "220px",
-    items: [
-      {
-        logoUrl:
-         "../images/clients/CII.png",
-        alt: "Kingfisher",
-        link: "https://www.rws.com/localization/services/resources/kingfisher-case-study/",
-      },
-      {
-        logoUrl:
-           "../images/clients/MP_EOW.png",
-        alt: "Zoho",
-        link: "https://www.rws.com/localization/services/resources/zoho-case-study/",
-      },
-    ],
-  },
-  {
-    type: "large" as const,
-    width: "445px",
-    content: {
-      logoUrl:
-        "../images/clients/Daimler.png",
-      logoAlt: "Coca-Cola Europacific Partners (CCEP)",
-      title: "Coca-Cola Europacific Partners (CCEP)",
-      description:
-        "Coca-Cola Europacific Partners (CCEP) find a more efficient and cost-effective way to meet increasing translation demand.",
-      link: "https://www.rws.com/localization/services/resources/coca-cola-case-study/",
-      solutions: [
-        {
-          label: "Language platforms",
-          href: "/localization/language-platforms/",
-          iconUrl:
-            "https://www.rws.com/media/images/solution-icons_language-platforms_tcm228-287506.svg",
-        },
-      ],
-    },
-  },
-  {
-    type: "small-group" as const,
-    width: "220px",
-    items: [
-      {
-        logoUrl:
-          "../images/clients/MP_Police_Housing.png",
-        alt: "Coachhub",
-        link: "https://www.rws.com/localization/services/resources/coachhub-case-study/",
-      },
-      {
-        logoUrl:
-           "../images/clients/MP_Police.jpg",
-        alt: "china airlines",
-        link: "https://www.rws.com/content-management/tridion/resources/china-airlines-case-study/",
-      },
-    ],
-  },
+const large = (
+  file: string,
+  title: string,
+  description: string,
+  link: string,
+  solutions: Solution[]
+): LargeColumn => ({
+  type: "large",
+  width: "445px",
+  content: { logoUrl: IMG + file, logoAlt: title, title, description, link, solutions },
+});
 
-  {
-    type: "large" as const,
-    width: "445px",
-    content: {
-      logoUrl:
-          "../images/clients/MPT.png",
-      logoAlt: "Coca-Cola Europacific Partners (CCEP)",
-      title: "Coca-Cola Europacific Partners (CCEP)",
-      description:
-        "Coca-Cola Europacific Partners (CCEP) find a more efficient and cost-effective way to meet increasing translation demand.",
-      link: "https://www.rws.com/localization/services/resources/coca-cola-case-study/",
-      solutions: [
-        {
-          label: "Language platforms",
-          href: "/localization/language-platforms/",
-          iconUrl:
-           "../images/clients/MP_PWD.png",
-        },
-      ],
-    },
-  },
-  {
-    type: "small-group" as const,
-    width: "220px",
-    items: [
+const platforms = (iconUrl: string): Solution => ({
+  label: "Language platforms",
+  href: "/localization/language-platforms/",
+  iconUrl,
+});
+
+const coke = (file: string, iconUrl: string = PLATFORM_ICON) =>
+  large(
+    file,
+    "Coca-Cola Europacific Partners (CCEP)",
+    "Coca-Cola Europacific Partners (CCEP) find a more efficient and cost-effective way to meet increasing translation demand.",
+    `${CASE}coca-cola-case-study/`,
+    [platforms(iconUrl)]
+  );
+
+const columnsData: Column[] = [
+  large(
+    "112.png",
+    "Dial 112",
+    "Dial 112 is India's integrated Emergency Response Support System, providing citizens with a single helpline for police & emergency services.",
+    "#",
+    [{ label: "Ai Solution", href: "/services/ai-development" }]
+  ),
+  small(["Anushka_power.png", "Uber Eats", UBER], ["Apicom.png", "Uber Eats", UBER]),
+  small(["BBC.png", "Uber Eats", UBER], ["Aurionpro.png", "Uber Eats", UBER]),
+  coke("BMC.png"),
+  small(["Biodiversity.jpg", "MP Madhyam", "#"], ["BSNL.png", "BSNL", "#"]),
+  small(["MP_Madhyam.jpg", "MP Madhyam", "#"], ["IPE.png", "IPE", "#"]),
+  small(
+    ["INDIANBANK.png", "MP Madhyam", "#"],
+    ["directorateoflocalfundaudit.png.png", "AIIMS", "#"]
+  ),
+  small(
+    ["CII.png", "Kingfisher", `${CASE}kingfisher-case-study/`],
+    ["MP_EOW.png", "Zoho", `${CASE}zoho-case-study/`]
+  ),
+  coke("Daimler.png"),
+  small(
+    ["MP_Police_Housing.png", "Coachhub", `${CASE}coachhub-case-study/`],
+    ["MP_Police.jpg", "china airlines", `${TRIDION}china-airlines-case-study/`]
+  ),
+  coke("MPT.png", IMG + "MP_PWD.png"),
+  small(
+    ["MSL.png", "Raddison", `${TRIDION}radisson-hotel-group-case-study/`],
+    ["Nokia.png", "Intralox", `${TRIDION}intralox-case-study/`]
+  ),
+  coke("Bharart_benz.png"),
+  small(
+    ["Novartis.png", "Horiba", `${TRIDION}horiba-medical-case-study/`],
+    ["Dompe.png", "RS components", `${RWS}/language-weaver/resources/rs-components/`]
+  ),
+  large(
+    "People_link.png",
+    "NETGEAR",
+    "NETGEAR achieves global growth with localization services and technology",
+    `${CASE}netgear-study/`,
+    [
       {
-        logoUrl:
-           "../images/clients/MSL.png",
-        alt: "Raddison",
-        link: "https://www.rws.com/content-management/tridion/resources/radisson-hotel-group-case-study/",
+        label: "Language expert services",
+        href: "/localization/language-expert-services/",
+        iconUrl: IMG + "Primus.png",
       },
-      {
-        logoUrl:
-            "../images/clients/Nokia.png",
-        alt: "Intralox",
-        link: "https://www.rws.com/content-management/tridion/resources/intralox-case-study/",
-      },
-    ],
-  },
-   {
-    type: "large" as const,
-    width: "445px",
-    content: {
-      logoUrl:
-        "../images/clients/Bharart_benz.png",
-      logoAlt: "Coca-Cola Europacific Partners (CCEP)",
-      title: "Coca-Cola Europacific Partners (CCEP)",
-      description:
-        "Coca-Cola Europacific Partners (CCEP) find a more efficient and cost-effective way to meet increasing translation demand.",
-      link: "https://www.rws.com/localization/services/resources/coca-cola-case-study/",
-      solutions: [
-        {
-          label: "Language platforms",
-          href: "/localization/language-platforms/",
-          iconUrl:
-            "https://www.rws.com/media/images/solution-icons_language-platforms_tcm228-287506.svg",
-        },
-      ],
-    },
-  },
-  {
-    type: "small-group" as const,
-    width: "220px",
-    items: [
-      {
-        logoUrl:
-            "../images/clients/Novartis.png",
-        alt: "Horiba",
-        link: "https://www.rws.com/content-management/tridion/resources/horiba-medical-case-study/",
-      },
-      {
-        logoUrl:
-           "../images/clients/Dompe.png",
-        alt: "RS components",
-        link: "https://www.rws.com/language-weaver/resources/rs-components/",
-      },
-    ],
-  },
-  {
-    type: "large" as const,
-    width: "445px",
-    content: {
-      logoUrl:
-          "../images/clients/People_link.png",
-      logoAlt: "NETGEAR",
-      title: "NETGEAR",
-      description:
-        "NETGEAR achieves global growth with localization services and technology",
-      link: "https://www.rws.com/localization/services/resources/netgear-study/",
-      solutions: [
-        {
-          label: "Language expert services",
-          href: "/localization/language-expert-services/",
-          iconUrl:
-            "../images/clients/Primus.png",
-        },
-        {
-          label: "Language platforms",
-          href: "/localization/language-platforms/",
-          iconUrl:
-               "../images/clients/Rewa_MC.png",
-        },
-      ],
-    },
-  },
-  {
-    type: "small-group" as const,
-    width: "220px",
-    items: [
-      {
-        logoUrl:
-            "../images/clients/WCD.jpg",
-        alt: "Best Buy",
-        link: "https://www.rws.com/language-weaver/resources/best-buy-canada/",
-      },
-      {
-        logoUrl:
-             "../images/clients/Wurth.png",
-        alt: "Panasonics",
-        link: "https://www.rws.com/content-management/tridion/resources/panasonic-case-study/",
-      },
-    ],
-  },
+      platforms(IMG + "Rewa_MC.png"),
+    ]
+  ),
+  small(
+    ["WCD.jpg", "Best Buy", `${RWS}/language-weaver/resources/best-buy-canada/`],
+    ["Wurth.png", "Panasonics", `${TRIDION}panasonic-case-study/`]
+  ),
 ];
 
-// Component to render a single column based on type
+// ---------- Column ----------
 const ColumnRenderer = ({ column }: { column: Column }) => {
   if (column.type === "large") {
     const { content } = column;
     return (
-      <div
-        className="mq-column large flex-shrink-0"
-        style={{ width: column.width }}
-      >
+      <div className="mq-column large flex-shrink-0" style={{ width: "100%" }}>
         <div className="mq-column-group">
           <div className="bg-white border rounded-md ">
             <div className="grid_cards__card border-b px-6 py-6 pb-7">
@@ -439,12 +195,8 @@ const ColumnRenderer = ({ column }: { column: Column }) => {
     );
   }
 
-  // small-group type
   return (
-    <div
-      className="mq-column flex-shrink-0"
-      style={{ width: column.width }}
-    >
+    <div className="mq-column flex-shrink-0" style={{ width: "100%" }}>
       <div className="mq-column-group flex flex-col gap-4">
         {column.items.map((item, idx) => (
           <a
@@ -473,9 +225,41 @@ const ColumnRenderer = ({ column }: { column: Column }) => {
   );
 };
 
+// ---------- Slider ----------
+const PX_PER_SECOND = 65; // higher = faster
 export default function TrustedMarquee() {
-  // Duplicate the columns to create seamless loop
   const allColumns = [...columnsData, ...columnsData];
+  const trackRef = useRef<HTMLDivElement>(null);
+  const offset = useRef(0);
+  const hovering = useRef(false);
+  const drag = useRef({ active: false, moved: false, startX: 0, lastX: 0 });
+
+  // Move the track, wrapping after one full set so the loop is endless
+  const move = (dx: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const copy = track.children[columnsData.length] as HTMLElement;
+    const setWidth = copy.offsetLeft - (track.children[0] as HTMLElement).offsetLeft;
+    if (!setWidth) return;
+    offset.current = (offset.current + dx) % setWidth;
+    if (offset.current > 0) offset.current -= setWidth;
+    track.style.transform = `translate3d(${offset.current}px, 0, 0)`;
+  };
+
+  useEffect(() => {
+    let frame = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      const seconds = Math.min(Math.max(now - last, 0) / 1000, 0.05);
+      last = now;
+      if (!hovering.current && !drag.current.active) move(-PX_PER_SECOND * seconds);
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  const endDrag = () => (drag.current.active = false);
 
   return (
     <section className="min-h-screen bg-center bg-no-repeat bg-contain">
@@ -500,14 +284,8 @@ export default function TrustedMarquee() {
           >
             <motion.span
               className="bg-[linear-gradient(90deg,#00ff88,#00a3ff,#00ff88)] text-center bg-[length:200%_100%] bg-clip-text text-transparent"
-              animate={{
-                backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
-              }}
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                ease: "linear",
-              }}
+              animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "linear" }}
             >
               Featured partners
             </motion.span>
@@ -520,48 +298,63 @@ export default function TrustedMarquee() {
             variants={textVariants}
             className="text-gray-500 text-sm md:text-sm max-w-2xl mx-auto mt-2 text-center"
           >
-            We offer innovative consulting to help your business excel in a
-            dynamic world
+            We offer innovative consulting to help your business excel in a dynamic world
           </motion.p>
         </div>
 
-        {/* Continuous scrolling marquee with pause on hover */}
         <div
-          className="marquee-wrapper overflow-hidden w-full"
-          onMouseEnter={(e) => {
-            e.currentTarget
-              .querySelector(".marquee-track")
-              ?.classList.add("paused");
+          className="marquee-wrapper overflow-hidden w-full cursor-grab active:cursor-grabbing select-none"
+          style={{ touchAction: "pan-y" }}
+          onPointerEnter={(e) => {
+            if (e.pointerType === "mouse") hovering.current = true;
           }}
-          onMouseLeave={(e) => {
-            e.currentTarget
-              .querySelector(".marquee-track")
-              ?.classList.remove("paused");
+          onPointerLeave={(e) => {
+            hovering.current = false;
+            if (!e.currentTarget.hasPointerCapture(e.pointerId)) endDrag();
+          }}
+          onPointerDown={(e) => {
+            if (e.button !== 0) return;
+            drag.current = { active: true, moved: false, startX: e.clientX, lastX: e.clientX };
+          }}
+          onPointerMove={(e) => {
+            const d = drag.current;
+            if (!d.active) return;
+            if (!d.moved && Math.abs(e.clientX - d.startX) > 5) {
+              d.moved = true;
+              e.currentTarget.setPointerCapture(e.pointerId);
+            }
+            if (d.moved) {
+              move(e.clientX - d.lastX);
+              d.lastX = e.clientX;
+            }
+          }}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onDragStart={(e) => e.preventDefault()}
+          onClickCapture={(e) => {
+            // A drag should not open the card's link
+            if (drag.current.moved) e.preventDefault();
+            drag.current.moved = false;
           }}
         >
           <div
-            className="marquee-track flex flex-nowrap gap-6"
+            ref={trackRef}
+            className="marquee-track flex flex-nowrap gap-4 sm:gap-6 will-change-transform"
             style={{ width: "max-content" }}
           >
             {allColumns.map((column, idx) => (
-              <ColumnRenderer key={idx} column={column} />
+              <div
+                key={idx}
+                className="flex-shrink-0"
+                style={{
+                  width: `min(${column.width}, ${column.type === "large" ? "85vw" : "42vw"})`,
+                }}
+              >
+                <ColumnRenderer column={column} />
+              </div>
             ))}
           </div>
         </div>
-
-        {/* Plain CSS with scoped class names */}
-        <style>{`
-          .marquee-track {
-            animation: scroll 80s linear infinite;
-          }
-          .marquee-track.paused {
-            animation-play-state: paused;
-          }
-          @keyframes scroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-          }
-        `}</style>
       </div>
     </section>
   );

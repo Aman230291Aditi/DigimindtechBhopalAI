@@ -3,7 +3,8 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import Image from "next/image";
-
+import WebThreads from "@/components/WebThreads";
+import MicroSlats from "@/components/MicroSlats";
 // ------------------------------------------------------------
 // Card data
 // ------------------------------------------------------------
@@ -111,11 +112,42 @@ export default function ScrollHorizontal() {
   return (
     <>
       <div ref={containerRef} className="scroll-wrap">
+        <div className="absolute inset-0 z-0">
+          <MicroSlats
+            preset="storm"
+            color="#0a0a0f"
+            glintColor="#2d56d7"
+            backgroundColor="#0a0a0f"
+            slatWidth={3}
+            slatHeight={3}
+            gap={10}
+            roundness={1}
+            interactive
+            cursorStrength={2}
+            cursorSize={100}
+         
+            glint={1.5}
+            swirl={10}
+            trail={1.4}
+            lean={0}
+            intro
+            scale={1.5}
+            speed={0.6}
+            direction={250}
+            chop={0.55}
+            stretch={0}
+    
+            contrast={1.25}
+            perspective={0.55}
+            // fog={0.55}
+            introDuration={1.5}
+            paused={false}
+          />
+        </div>
         <div className="sticky-stage">
           <motion.div className="track px-8 lg:px-8 " style={{ x }}>
             {/* Left panel */}
             <div className="left-panel">
-            
               <h2>
                 Powering progress <br />
                 across <span className="gradient-text">Industries</span>
@@ -191,7 +223,7 @@ export default function ScrollHorizontal() {
           display: flex;
           align-items: center;
           overflow: hidden;
-          background: #2d56d7;
+          // background: #2d56d7;
         }
 
         .track {

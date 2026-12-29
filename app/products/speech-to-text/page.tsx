@@ -1,14 +1,6 @@
 "use client";
 
-/**
- * Digimind Technology — Text to Speech product page (v2)
- * Next.js App Router + Tailwind CSS. Save as app/products/text-to-speech/page.tsx
- * No navbar or footer here: the page relies on your site layout for both.
- * Palette (only these three, plus white/slate neutrals):
- *   --color-main: #2d56d7  --color-primary-blue: #06a5e7  --color-primary-green: #12e408
- * Hex values are inlined in classes so opacity modifiers like /10 work without config.
- * No extra packages: icons and illustrations are inline SVG.
- */
+
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";

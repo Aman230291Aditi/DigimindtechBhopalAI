@@ -1,248 +1,468 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
+import Button from "../components/Button";
+import {
+  Instagram,
+  Linkedin,
+  Youtube,
+  Facebook,
+  Github,
+  Twitter,
+  Music2,
+} from "lucide-react";
+import HoverCanvas from "../hook/HoverCanvas";
+/* Hallmark · contact page · dark hero + light form · signature: hover-lit canvas */
+const tokens = `
 
-type Props = {
-  /** Your office photo (wide, about 1542 x 461). */
-  imageSrc?: string;
-  /** Send the form to your API. Throw an error if it fails. */
-  onSubmit?: (data: Record<string, string>) => Promise<void>;
-};
+.contact-page{--main:#2d56d7;--focus:#06a5e7;--cta:#12e408;--night:#0a1230;--ink:#1f2023;--muted:#5c6068;--soft:#f3f6fe;--line:#d5ddf2;--white:#ffffff;}
+.contact-page{}
+.contact-page :is(h1,h2,h3)
+html,body{overflow-x:clip}
+.contact-page :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+`;
 
-const projects = [
-  "Automating internal workflows across CRM, support, and operations",
-  "Integrating systems such as Salesforce, HubSpot, Slack, or internal tools",
-  "Building internal AI assistants or operational agents",
-  "Creating data pipelines and automated reporting",
+
+
+const field =
+  "mt-2 w-full  rounded-[4px] border border-[var(--line)] bg-[var(--white)] px-4 py-3 text-base text-[var(--ink)] placeholder:text-[var(--muted)]";
+
+const inputs = [
+  {
+    name: "firstName",
+    label: "First Name",
+    hint: "First Name",
+    type: "text",
+    auto: "given-name",
+  },
+  {
+    name: "lastName",
+    label: "Last Name",
+    hint: "Last Name",
+    type: "text",
+    auto: "family-name",
+  },
+  {
+    name: "email",
+    label: "Email",
+    hint: "Your Email",
+    type: "email",
+    auto: "email",
+    wide: true,
+  },
+  {
+    name: "phone",
+    label: "Phone Number",
+    hint: "Your Number",
+    type: "tel",
+    auto: "tel",
+  },
+  {
+    name: "country",
+    label: "Country",
+    hint: "Your Country",
+    type: "text",
+    auto: "country-name",
+  },
 ];
-const callSteps = [
-  "Identify automation opportunities",
-  "Review the current tool stack",
-  "Discuss a possible implementation approach",
-];
-// The options are hidden in the screenshot. Replace with your own.
-const subjects = ["Workflow automation", "System integration", "AI assistants", "Data and reporting"];
 
-// Replace every [bracketed] value with your real details.
-const offices = [
-  { country: "India", address: "[Office address, city, state, PIN code]", phone: "[+91 phone number]", email: "[India email]" },
-  { country: "Dubai", address: "[Office address, area, Dubai, UAE]", phone: "[+971 phone number]", email: "[Dubai email]" },
+const stats = [
+  { value: "12+", unit: "Years", label: "Field Experience" },
+  { value: "345+", unit: "Projects", label: "Done Around World" },
+  { value: "60+", unit: "Team", label: "Around World" },
+  { value: "99%", unit: "", label: "Client Satisfaction" },
+  { value: "2014", unit: "Year", label: "Established On" },
+  { value: "2", unit: "Mins", label: "Response Time" },
 ];
 
-// Placeholders stay as plain text; real values become clickable links.
-function ContactLink({ scheme, value }: { scheme: "tel" | "mailto"; value: string }) {
-  if (value.startsWith("[")) return <span>{value}</span>;
-  return <a href={`${scheme}:${scheme === "tel" ? value.replace(/[^+\d]/g, "") : value}`}>{value}</a>;
+const figures = [
+  ["2014", "We Established On", "Our company have a great history."],
+  ["60+", "Team", "Our teams are from many countries."],
+  ["345+", "Activated Projects", "We are spread around the world."],
+  ["120+", "Client Satisfaction", "Our clients a happy with our service."],
+];
+
+function Checks({ items, className }: { items: string[]; className: string }) {
+  return (
+    <ul className={`flex flex-wrap justify-between gap-5 ${className}`}>
+      {items.map((t) => (
+        <li key={t} className="flex items-center gap-4">
+          <span
+            aria-hidden="true"
+            className="grid h-5 w-5 place-items-center  rounded-[4px] bg-[var(--cta)] text-xs font-bold text-white"
+          >
+            ✓
+          </span>
+          {t}
+        </li>
+      ))}
+    </ul>
+  );
 }
 
-function CheckList({ title, items }: { title: string; items: string[] }) {
-  return (
-    <div className="cp-list">
-      <h2>{title}</h2>
-      <ul>
-        {items.map((item) => (
-          <li key={item}>
-            <svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6l4.5 4.5L15 1" /></svg>
-            {item}
-          </li>
-        ))}
-      </ul>
+function Photo({
+  src,
+  alt,
+  className,
+}: {
+  src?: string;
+  alt: string;
+  className: string;
+}) {
+  return src ? (
+    <img
+      src={src}
+      alt={alt}
+      className={`w-full   rounded-[4px] object-cover ${className}`}
+    />
+  ) : (
+    <div
+      role="img"
+      aria-label={alt}
+      className={`grid w-full place-items-center   rounded-[4px] bg-[var(--line)] text-[var(--ink)] ${className}`}
+    >
+      {alt}
     </div>
   );
 }
 
-function Field({ label, name, type = "text", required = false }: { label: string; name: string; type?: string; required?: boolean }) {
+const LinkedInIcon = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 25 24"
+    fill="none"
+    className="h-5 w-5 text-[var(--main)]"
+  >
+    <path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M5.33301 3.24268C4.50458 3.24268 3.83301 3.91425 3.83301 4.74268V19.7427C3.83301 20.5711 4.50458 21.2427 5.33301 21.2427H20.333C21.1614 21.2427 21.833 20.5711 21.833 19.7427V4.74268C21.833 3.91425 21.1614 3.24268 20.333 3.24268H5.33301ZM9.35377 7.2454C9.3594 8.20165 8.64362 8.79087 7.79424 8.78665C6.99408 8.78243 6.29658 8.1454 6.3008 7.24681C6.30502 6.40165 6.97299 5.72243 7.84065 5.74212C8.72096 5.76181 9.3594 6.40728 9.35377 7.2454ZM13.1127 10.0044H10.5927H10.5913V18.5643H13.2547V18.3646C13.2547 17.9847 13.2544 17.6047 13.2541 17.2246C13.2533 16.2108 13.2524 15.1959 13.2576 14.1824C13.259 13.9363 13.2702 13.6804 13.3335 13.4455C13.5711 12.568 14.3601 12.0013 15.2404 12.1406C15.8057 12.2291 16.1797 12.5568 16.3372 13.0898C16.4343 13.423 16.4779 13.7816 16.4821 14.129C16.4935 15.1766 16.4919 16.2242 16.4903 17.2719C16.4897 17.6417 16.4891 18.0117 16.4891 18.3815V18.5629H19.161V18.3576C19.161 17.9056 19.1608 17.4537 19.1605 17.0018C19.1605 15.8723 19.1594 14.7428 19.1624 13.6129C19.1638 13.1024 19.109 12.599 18.9838 12.1054C18.7968 11.3713 18.4101 10.7638 17.7815 10.3251C17.3357 10.0129 16.8463 9.81178 16.2993 9.78928C15.8314 9.76477 15.5471 9.74941 15.2797 9.80334C14.5147 9.95662 13.8426 10.3068 13.3349 10.9241C13.2759 10.9949 13.2182 11.0668 13.1321 11.1741L13.1127 11.1984V10.0044ZM6.51465 18.5671H9.16543V10.01H6.51465V18.5671Z"
+      fill="currentColor"
+    />
+  </svg>
+);
+
+const socials = [
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/digimindtechnology/",
+    icon: Instagram,
+  },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/company/digimind-technology-services-pvt-ltd/posts/",
+    icon: LinkedInIcon,
+  },
+  {
+    name: "YouTube",
+    href: "https://www.youtube.com/@DigimindTechnology",
+    icon: Youtube,
+  },
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/DigiMind.Technology/",
+    icon: Facebook,
+  },
+  {
+    name: "X (Twitter)",
+    href: "https://x.com/dmtservices",
+    icon: Twitter,
+  },
+];
+
+function Icon({ d, size = "h-5 w-5" }: { d: string; size?: string }) {
   return (
-    <label className="cp-field">
-      <span>{label}</span>
-      <input name={name} type={type} required={required} />
-    </label>
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className={`${size} shrink-0 fill-none stroke-[var(--main)] stroke-[1.6]`}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={d} />
+    </svg>
   );
 }
 
-export default function Page({ imageSrc, onSubmit }: Props) {
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error" | "unwired">("idle");
+type Props = {
+  onSubmit?: (data: FormData) => Promise<void>;
+  buildingImage?: string;
+  officeImage?: string;
+};
 
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+export default function ContactPage({
+  onSubmit,
+  buildingImage,
+  officeImage,
+}: Props) {
+  const [status, setStatus] = useState("");
+  const [sending, setSending] = useState(false);
+
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!onSubmit) return setStatus("unwired");
     const form = e.currentTarget;
-    setStatus("sending");
+    if (!onSubmit) {
+      setStatus(
+        "This form isn’t connected yet. Please email corporate@digimindtechnology.com.",
+      );
+      return;
+    }
+    setSending(true);
+    setStatus("");
     try {
-      await onSubmit(Object.fromEntries(new FormData(form)) as Record<string, string>);
+      await onSubmit(new FormData(form));
       form.reset();
-      setStatus("sent");
+      setStatus("Message sent.");
     } catch {
-      setStatus("error");
+      setStatus(
+        "Your message didn’t send. Try again or email corporate@digimindtechnology.com.",
+      );
+    } finally {
+      setSending(false);
     }
   }
 
-  const messages = {
-    idle: "",
-    sending: "",
-    sent: "Your message has been sent.",
-    error: "Your message was not sent. Please try again.",
-    unwired: "This form is not connected yet. Please email us instead.",
-  };
+  const cta =
+    "rounded-full bg-[var(--cta)] px-7 py-3.5 font-bold text-[var(--night)] hover:brightness-95 active:translate-y-px disabled:opacity-60";
 
   return (
-    <main className="cp">
-      <style>{css}</style>
+    <main className="contact-page bg-[var(--white)] text-[var(--ink)]">
+      <style>{tokens}</style>
 
-      <header className="cp-hero cp-wrap">
-        <h1>Contact</h1>
-        <p className="cp-lead">We help teams automate operational workflows and integrate core systems.</p>
-        <p>Tell us about your environment and what you’re trying to improve. We’ll review the details and suggest the most practical next step.</p>
-      </header>
+      <section className="relative isolate bg-[var(--night)] text-center text-[var(--white)]">
+       <HoverCanvas/>
+        <div className="relative mx-auto max-w-5xl px-6 pb-44 pt-24">
+          <h1 className="mx-auto mt-6 min-w-0 max-w-3xl break-words text-5xl font-bold leading-none md:text-6xl">
+            Our company provide a best horizon tech solutions
+          </h1>
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 opacity-80">
+            Experience the transformative power of innovation and seamless
+            solutions with dynamics. Our journey doesn’t end with the delivery
+            of a solution.
+          </p>
+        </div>
+      </section>
 
-      <svg width="0" height="0" aria-hidden="true">
-        <clipPath id="cp-shape" clipPathUnits="objectBoundingBox">
-          <path transform="scale(0.0006485 0.002169)" d="M0 0C0 27 22 47 55 47H240C268 47 285 60 300 75L325 100C340 118 352 126 375 126H1542V461H375C350 461 340 452 325 440L295 410C280 393 262 383 235 383H55C22 383 0 362 0 330Z" />
-        </clipPath>
-      </svg>
-      <div className="cp-photo">
-        {imageSrc && <img src={imageSrc} alt="Two colleagues talking in an office lounge" />}
+      <div className="relative mx-auto -mt-20 max-w-6xl px-6">
+        <ul className="grid gap-6 border-b border-[var(--line)] pb-24 sm:grid-cols-2 lg:grid-cols-4">
+          {figures.map(([value, title, text]) => (
+            <li
+              key={title}
+              className="  rounded-[4px] bg-[var(--white)] px-12 py-12 shadow-xl"
+            >
+              <p className="text-4xl font-bold text-[var(--main)]">{value}</p>
+              <h3 className="mt-3 text-lg font-bold">{title}</h3>
+              <p className="mt-3 text-sm text-[var(--muted)]">{text}</p>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      <section className="cp-body cp-wrap">
-        <div className="cp-info">
-          <CheckList title="Typical projects we work on:" items={projects} />
-          <hr />
-          <CheckList title="During the call we usually:" items={callSteps} />
-          <div className="cp-contacts">
-            <a href="tel:18003568933"><span>Call us at:</span>1-800-356-8933</a>
-            <a href="mailto:hello@aifusuinx.com"><span>Email us:</span>hello@aifusuinx.com</a>
+      <section className="mx-auto max-w-6xl px-6 py-12">
+        <div className="  rounded-[4px] bg-[var(--soft)] p-6 sm:p-12">
+          <div className="flex flex-wrap items-center justify-between gap-6">
+            <div>
+              <p className="text-xs uppercase tracking-[0.35em] text-[var(--main)]">
+                Our company
+              </p>
+              <h2 className="mt-2 text-4xl font-bold">
+                Why our company is too popular?
+              </h2>
+              <p className="mt-2">Contact us today to begin your journey!</p>
+            </div>
+            {/* <a href="#form" className={cta}>Contact Us</a> */}
+          </div>
+          <Photo
+            src={buildingImage}
+            alt="Office building"
+            className="mt-12 h-72"
+          />
+          <div className="px-2 sm:px-10">
+            <p className="mt-10 border-b border-[var(--line)] pb-8 leading-8">
+              Our team is a collective force of top talents, pros, experts, and
+              visionaries from diverse fields. With a passion for excellence,
+              our professionals bring a wealth of experience and knowledge to
+              every project. We are committed to delivering nothing short of
+              excellence. From concept to implementation, we maintain the
+              highest standards of quality and craftsmanship, leaving no room
+              for compromise.
+            </p>
+            <Checks
+              className="py-8"
+              items={[
+                "Managed Services and Products",
+                "Flexibility and Adaptability",
+                "Competitive Advantage",
+              ]}
+            />
           </div>
         </div>
-
-        <form className="cp-card" onSubmit={handleSubmit}>
-          <svg className="cp-phone" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 3h3l2 5-2.5 1.5a11 11 0 005 5L14 12l5 2v3a3 3 0 01-3 3C9 20 2 13 2 6a3 3 0 013-3zM14 3a7 7 0 017 7M14 6.5a3.5 3.5 0 013.5 3.5" />
-          </svg>
-          <h2>Schedule a discovery call</h2>
-          <p className="cp-intro">Tell us a bit about your systems and goals.<br />We’ll follow up with the next steps.</p>
-
-          <div className="cp-grid">
-            <div className="cp-full"><Field label="Name" name="name" required /></div>
-            <Field label="Phone" name="phone" type="tel" />
-            <Field label="Business email" name="email" type="email" required />
-            <Field label="Company name" name="company" />
-            <label className="cp-field">
-              <span>Subject</span>
-              <select name="subject" defaultValue="">
-                <option value="">Select</option>
-                {subjects.map((s) => <option key={s}>{s}</option>)}
-              </select>
-            </label>
-            <label className="cp-field cp-full">
-              <span>Message</span>
-              <textarea name="message" rows={6} required placeholder="Tell us about the workflow or systems you’re looking to improve." />
-            </label>
-          </div>
-
-          <p className="cp-note">We’ll only use your info to respond to your inquiry.</p>
-          <button type="submit" disabled={status === "sending"}>
-            {status === "sending" ? "Sending" : "Send message"}
-            <svg viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15M10 1l6 6-6 6" /></svg>
-          </button>
-          <p className="cp-status" role="status">{messages[status]}</p>
-        </form>
       </section>
 
-      <section className="cp-offices cp-wrap">
-        <h2>Our offices</h2>
-        <div>
-          {offices.map((o) => (
-            <address key={o.country}>
-              <h3>{o.country}</h3>
-              <p>{o.address}</p>
-              <p>Phone: <ContactLink scheme="tel" value={o.phone} /></p>
-              <p>Email: <ContactLink scheme="mailto" value={o.email} /></p>
-            </address>
+      <section className="mt-12 bg-[var(--ink)] text-[var(--white)]">
+        <div className="mx-auto grid max-w-6xl items-center gap-16 px-6 py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]">
+          <Photo src={officeImage} alt="Meeting room" className="h-80" />
+          <div>
+            <h2 className="text-4xl font-bold">
+              Why our services are better than others?
+            </h2>
+            <p className="mt-6 leading-8">
+              We don’t believe in a one-size-fit-all approach. Our services are
+              carefully customized to suit your specific need, ensuring you to
+              achieve your goals.
+            </p>
+            <p className="mt-6 leading-8">
+              We believe in delivering value that extends your beyond the
+              immediate project. Our services are designed to provide a
+              long-term benefits.
+            </p>
+            <Checks
+              className="mt-8 !justify-start gap-x-12"
+              items={["PPD Development", "Quick Response"]}
+            />
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="form"
+        className="mx-auto grid max-w-6xl gap-6 px-4 py-24 sm:px-6 lg:grid-cols-[minmax(0,1.83fr)_minmax(0,1.07fr)_minmax(0,1fr)]"
+      >
+        <div className="  rounded-[4px] bg-[var(--soft)] p-6 sm:p-14">
+          <p className="text-xs uppercase tracking-[0.35em] text-[var(--main)]">
+            Contact
+          </p>
+          <h2 className="mt-3 text-4xl font-bold">Lets get in touch</h2>
+          <p className="mt-4 border-b border-[var(--line)] pb-8">
+            You can reach us anytime via{" "}
+            <a
+              href="mailto:corporate@digimindtechnology.com"
+              className="font-bold text-[var(--main)]"
+            >
+              corporate@digimindtechnology.com
+            </a>
+          </p>
+          <form
+            onSubmit={submit}
+            className="mt-6 grid gap-5 sm:grid-cols-2 sm:gap-x-9"
+          >
+            {inputs.map((f) => (
+              <label
+                key={f.name}
+                className={`text-sm ${f.wide ? "sm:col-span-2" : ""}`}
+              >
+                {f.label}
+                <input
+                  name={f.name}
+                  type={f.type}
+                  autoComplete={f.auto}
+                  placeholder={f.hint}
+                  required
+                  className={field}
+                />
+              </label>
+            ))}
+            <label className="text-sm sm:col-span-2">
+              Message
+              <textarea
+                name="message"
+                rows={4}
+                placeholder="Leave us a message...."
+                required
+                className={field}
+              />
+            </label>
+            <label className="flex items-center gap-3 text-sm sm:col-span-2">
+              <input
+                type="checkbox"
+                name="terms"
+                required
+                className="h-5 w-5 accent-[var(--cta)]"
+              />
+              <span>
+                You agree to our{" "}
+                <a href="/terms" className="underline">
+                  terms and conditions.
+                </a>
+              </span>
+            </label>
+            <div className="sm:col-span-2">
+              <Button href="/" label="Get Started" />
+              {/* <button type="submit" disabled={sending} className={`${cta} w-full !rounded-lg`}>
+                {sending ? "Sending…" : "Get Started"}
+              </button>
+              <p role="status" className="mt-3 text-sm text-[var(--muted)]">{status}</p> */}
+            </div>
+          </form>
+        </div>
+
+        <ul className="divide-y divide-[var(--line)]   rounded-[4px] bg-[var(--soft)] px-10 py-14">
+          {stats.map((s) => (
+            <li key={s.label} className="py-8">
+              <p>
+                <span className="text-3xl font-medium">{s.value}</span>{" "}
+                <span className="ml-1">{s.unit}</span>
+              </p>
+              <p className="text-[var(--main)]">{s.label}</p>
+            </li>
           ))}
-        </div>
-      </section>
+        </ul>
 
-      <svg className="cp-wave" viewBox="0 0 1542 134" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 0C0 32 22 56 55 56H240C268 56 285 68 300 85L325 110C340 128 352 133 375 133H1542V134H0Z" />
-      </svg>
-      <section className="cp-next">
-        <div className="cp-wrap">
-          <p>After you reach out</p>
-          <h2>What happens next</h2>
-        </div>
+        <aside className="  rounded-[4px] bg-[var(--soft)] px-10 py-20">
+          <Icon
+            size="h-8 w-8"
+            d="M4 14v-3a8 8 0 0116 0v3M4 13h3v5H4zM17 13h3v5h-3zM19 18c0 2-2 3-6 3"
+          />
+          <h2 className="mt-5 text-lg font-bold">Contact Info</h2>
+          <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
+            <a href="tel:+14551482236">+91 92329 96491</a>
+            <br />
+            <a href="mailto:corporate@digimindtechnology.com">
+              corporate@digimindtechnology.com
+            </a>
+          </p>
+          <div className="my-8 border-t border-[var(--line)]" />
+          <Icon
+            size="h-8 w-8"
+            d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"
+          />
+          <h2 className="mt-5 text-lg font-bold">Visit our office</h2>
+          <address className="mt-4 text-sm not-italic leading-7 text-[var(--muted)]">
+            E-4, 271, Arera Colony,
+            <br />
+            Bhopal, Madhya Pradesh 462016
+          </address>
+            <address className="mt-4 text-sm not-italic leading-7 text-[var(--muted)]">
+           114,G&H, MG Road, TASS Industrial Estate,   SIDCO,
+            <br />
+            Ambattur, Chennai, Tamilnadu , INDIA PIN-600098
+          </address>
+          <ul className="mt-8 space-y-4 border-t border-[var(--line)] pt-8 text-sm">
+            {socials.map((social) => {
+              const Icon = social.icon;
+
+              return (
+                <a
+                  key={social.name}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.name}
+                  title={social.name}
+                  className="flex items-center  gap-3 hover:underline"
+                >
+                  <Icon
+                    size={20}
+                    strokeWidth={1.8}
+                    className="text-[var(--main)] transition-transform duration-300 group-hover:scale-110 "
+                  />{" "}
+                  {social.name}
+                </a>
+              );
+            })}
+          </ul>
+        </aside>
       </section>
     </main>
   );
 }
-
-const css = `
-:root {
-  --cp-ink: #050505; --cp-text: #1c1c2b; --cp-muted: #74736f; --cp-paper: #ffffff;
-  --cp-soft: #f9f8f6; --cp-line: #e8e6e2; --cp-accent: #6a0dff; --cp-lilac: #dcd4ff;
-  --cp-photo: #8a6f57; 
-}
-html, body { margin: 0; overflow-x: clip; }
-.cp { font-family: var(--cp-font); color: var(--cp-text); background: var(--cp-paper); line-height: 1.5; }
-.cp *, .cp *::before { box-sizing: border-box; }
-.cp h1, .cp h2, .cp p { margin: 0; font-weight: 500; overflow-wrap: break-word; min-width: 0; }
-.cp p { font-weight: 400; }
-.cp-wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 30px; }
-.cp-hero { padding-top: 140px; font-size: 1.125rem; color: var(--cp-ink); position: relative; z-index: 1; }
-.cp-hero h1 { font-size: clamp(2.75rem, 6vw, 4rem); line-height: 1.1; margin-bottom: 36px; }
-.cp-hero .cp-lead { font-size: 1.5rem; font-weight: 500; margin-bottom: 30px; }
-.cp { background-image: linear-gradient(var(--cp-lilac), var(--cp-paper) 300px); background-repeat: no-repeat; }
-.cp-photo { aspect-ratio: 1542 / 461; min-height: 260px; margin-top: 2px; background: var(--cp-photo); clip-path: url(#cp-shape); }
-.cp-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.cp-body { display: grid; grid-template-columns: minmax(0, 495px) minmax(0, 576px); justify-content: space-between; gap: 40px; align-items: start; }
-.cp-info { padding-top: 60px; }
-.cp-list h2 { font-size: 1.25rem; margin-bottom: 20px; }
-.cp-list ul { list-style: none; margin: 0; padding: 0; }
-.cp-list li { display: flex; gap: 17px; margin-bottom: 9px; }
-.cp svg { fill: none; stroke: currentColor; stroke-width: 2; }
-.cp-list svg { flex: none; width: 16px; height: 12px; margin-top: 8px; color: var(--cp-accent); }
-.cp hr { border: 0; border-top: 1px solid var(--cp-line); margin: 62px 0; }
-.cp-contacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 15px; margin-top: 62px; }
-.cp-contacts a { background: var(--cp-soft); border-radius: 8px; padding: 18px 20px; color: inherit; text-decoration: none; font-weight: 500; overflow-wrap: anywhere; }
-.cp-contacts span { display: block; font-size: .75rem; font-weight: 400; text-transform: uppercase; letter-spacing: .08em; }
-.cp-card { position: relative; margin-top: -140px; background: var(--cp-soft); border-radius: 20px; padding: 36px 39px 38px; }
-.cp .cp-phone { display: block; width: 46px; height: 46px; margin: 0 auto 18px; stroke-width: .8; }
-.cp-card h2 { text-align: center; font-size: 1.5rem; color: var(--cp-ink); padding-bottom: 18px; border-bottom: 1px solid var(--cp-line); }
-.cp-card .cp-intro { text-align: center; color: var(--cp-muted); margin: 14px 0 24px; }
-.cp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; }
-.cp-full { grid-column: 1 / -1; }
-.cp-field { display: block; }
-.cp-field span { display: block; font-size: .75rem; text-transform: uppercase; margin-bottom: 4px; }
-.cp-field :is(input, select, textarea) { width: 100%; font: inherit; color: var(--cp-ink); background: var(--cp-paper); border: 1px solid var(--cp-line); border-radius: 8px; padding: 0 16px; }
-.cp-field :is(input, select) { height: 46px; }
-.cp-field textarea { padding-block: 10px; resize: vertical; display: block; }
-.cp .cp-note { font-size: .875rem; color: var(--cp-muted); margin: 20px 0 22px; }
-.cp button { display: inline-flex; align-items: center; gap: 20px; font: inherit; font-weight: 600; color: var(--cp-paper); background: var(--cp-ink); border: 0; border-radius: 99px; padding: 14px 25px; cursor: pointer; transition: transform .2s; }
-.cp button:hover { transform: translateY(-2px); }
-.cp button:active { transform: none; }
-.cp button:disabled { opacity: .6; cursor: wait; }
-.cp button svg { width: 18px; height: 14px; }
-.cp :is(a, button, input, select, textarea):focus-visible { outline: 2px solid var(--cp-accent); outline-offset: 2px; }
-.cp .cp-status:not(:empty) { margin-top: 14px; }
-.cp .cp-wave { display: block; width: 100%; height: 107px; margin-top: 60px; fill: var(--cp-soft); stroke: none; }
-.cp-next { background: var(--cp-soft); padding: 80px 0; color: var(--cp-ink); }
-.cp-next p { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; }
-.cp-next h2 { font-size: clamp(2rem, 5vw, 2.75rem); }
-.cp-offices { padding-top: 72px; }
-.cp-offices h2 { font-size: 2rem; margin-bottom: 24px; }
-.cp-offices > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 15px; }
-.cp-offices address { background: var(--cp-soft); border-radius: 8px; padding: 24px; font-style: normal; overflow-wrap: anywhere; }
-.cp-offices h3 { margin: 0 0 10px; font-size: 1.25rem; font-weight: 500; }
-.cp-offices p { margin-top: 6px; }
-.cp-offices a { color: inherit; }
-@media (max-width: 900px) {
-  .cp-hero { padding-top: 80px; }
-  .cp-body { grid-template-columns: minmax(0, 1fr); }
-  .cp-card { margin-top: 0; }
-}
-@media (max-width: 520px) {
-  .cp-grid > * { grid-column: 1 / -1; }
-  .cp-card { padding: 28px 20px; }
-}
-@media (prefers-reduced-motion: reduce) { .cp button { transition: none; } }
-`;
