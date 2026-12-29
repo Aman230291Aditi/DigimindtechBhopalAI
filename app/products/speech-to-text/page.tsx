@@ -534,263 +534,7 @@ type Summary = {
   format: string;
   spec: string;
 };
-// function Demo() {
-//   const [voice, setVoice] = useState(voices[0]);
-//   const [text, setText] = useState(voices[0].sample);
-//   const [playing, setPlaying] = useState(false);
-//   const [format, setFormat] = useState<(typeof formats)[number]>(formats[0]);
-//   const [status, setStatus] = useState<"idle" | "generating" | "ready">("idle");
-//   const [summary, setSummary] = useState(true);
-//   const [copied, setCopied] = useState(false);
-//   const ok = useRef(false);
-//   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-//   useEffect(() => {
-//     ok.current = "speechSynthesis" in window;
-//     return () => {
-//       if (ok.current) window.speechSynthesis.cancel();
-//       if (timer.current) clearTimeout(timer.current);
-//     };
-//   }, []);
-
-//   // Any change to the inputs makes an old summary out of date, so clear it.
-//   function reset() {
-//     if (timer.current) clearTimeout(timer.current);
-//     setSummary(null);
-//     setStatus("idle");
-//   }
-
-//   function pick(v: (typeof voices)[number]) {
-//     if (ok.current) window.speechSynthesis.cancel();
-//     setPlaying(false);
-//     setVoice(v);
-//     setText(v.sample);
-//     reset();
-//   }
-
-//   function toggle() {
-//     if (!ok.current) return;
-//     const s = window.speechSynthesis;
-//     if (playing) {
-//       s.cancel();
-//       setPlaying(false);
-//       return;
-//     }
-//     const u = new SpeechSynthesisUtterance(text);
-//     u.lang = voice.code;
-//     u.onend = u.onerror = () => setPlaying(false);
-//     s.speak(u);
-//     setPlaying(true);
-//   }
-
-//   // Demo only: replace the timeout with a call to your TTS API and use the duration it returns.
-//   function generate() {
-//     if (!text.trim() || status === "generating") return;
-//     setStatus("generating");
-//     setSummary(null);
-//     const words = text.trim().split(/\s+/).length;
-//     timer.current = setTimeout(() => {
-//       setSummary({
-//         voice: voice.name,
-//         language: voice.lang,
-//         characters: text.length,
-//         words,
-//         seconds: Math.max(1, Math.round(words / 2.6)),
-//         format: format.id,
-//         spec: format.spec,
-//       });
-//       setStatus("ready");
-//     }, 900);
-//   }
-
-//   async function copy() {
-//     if (!summary) return;
-//     const body = JSON.stringify(
-//       {
-//         voice: voice.id,
-//         language: voice.code,
-//         format: summary.format.toLowerCase(),
-//         characters: summary.characters,
-//         estimated_seconds: summary.seconds,
-//       },
-//       null,
-//       2,
-//     );
-//     try {
-//       await navigator.clipboard.writeText(body);
-//       setCopied(true);
-//       setTimeout(() => setCopied(false), 1500);
-//     } catch {
-//       /* clipboard blocked: ignore */
-//     }
-//   }
-
-//   const rows: [string, string][] = summary
-//     ? [
-//         ["Voice", `${summary.voice || "100"} · ${summary.language || "Hindi"}`],
-//         ["Format", `${summary.format || "Hindi"} · ${summary.spec || "Hindi"}`],
-//         ["Length", `${summary.characters || 0} characters · ${summary.words || 0  } words`],
-//         ["Duration", `≈ ${fmt(summary.seconds || 0)}`],
-//       ]
-//     : [];
-
-//   return (
-//     <div className="relative isolate overflow-hidden rounded-[4px] border border-white/20 bg-[#2d56d7] p-6">
-//       {/* Glass gradient glow */}
-//       <div className="pointer-events-none absolute -right-20 -top-20 -z-10 h-56 w-56 rounded-full bg-[#06a5e7]/20 blur-[90px]" />
-//       <div className="pointer-events-none absolute -bottom-20 -left-20 -z-10 h-56 w-56 rounded-full bg-[#12e408]/15 blur-[90px]" />
-
-//       {/* Voice tabs */}
-//       <div
-//         className="relative flex flex-wrap gap-2"
-//         role="tablist"
-//         aria-label="Voice"
-//       >
-//         {voices.map((v) => (
-//           <button
-//             key={v.id}
-//             role="tab"
-//             aria-selected={voice.id === v.id}
-//             onClick={() => pick(v)}
-//             className={`rounded-full border px-4 py-2 text-sm font-medium transition-all duration-300 ${
-//               voice.id === v.id
-//                 ? "border-[#2143a2]/50 bg-[#2143a2] text-white shadow-[0_0_20px_rgba(6,165,231,0.12)]"
-//                 : "border-white/15 bg-white/[0.04] text-white/70 hover:border-white/30 hover:bg-white/10 hover:text-white"
-//             }`}
-//           >
-//             {v.name} · {v.lang}
-//           </button>
-//         ))}
-//       </div>
-
-//       {/* Text area */}
-//       <label htmlFor="tts" className="sr-only">
-//         Text to speak
-//       </label>
-//       <textarea
-//         id="tts"
-//         rows={3}
-//         maxLength={300}
-//         value={text}
-//         onChange={(e) => {
-//           setText(e.target.value);
-//           reset();
-//         }}
-//         placeholder="Enter your text here..."
-//         className="relative mt-5 w-full resize-none rounded-[4px] border border-white/15 bg-black/25 p-4 text-sm leading-relaxed text-white backdrop-blur-xl transition-all duration-300 placeholder:text-white/40 hover:border-white/25 focus:border-[#06a5e7]/60 focus:outline-none focus:ring-2 focus:ring-[#06a5e7]/20"
-//       />
-
-//       {/* Output format + Generate */}
-//       <div className="relative mt-4 flex flex-wrap items-center justify-between gap-3">
-//         <div
-//           className="flex gap-2"
-//           role="radiogroup"
-//           aria-label="Output format"
-//         >
-//           {formats.map((f) => (
-//             <button
-//               key={f.id}
-//               role="radio"
-//               aria-checked={format.id === f.id}
-//               onClick={() => {
-//                 setFormat(f);
-//                 reset();
-//               }}
-//               className={`rounded-[4px] border px-3 py-1.5 text-xs font-semibold transition ${
-//                 format.id === f.id
-//                   ? "border-white bg-white text-[#2d56d7]"
-//                   : "border-white/20 text-white/70 hover:border-white/40 hover:text-white"
-//               }`}
-//             >
-//               {f.id}
-//             </button>
-//           ))}
-//         </div>
-//         <button
-//           onClick={generate}
-//           disabled={!text.trim() || status === "generating"}
-//           className="inline-flex items-center gap-2 rounded-full bg-[#12e408] px-5 py-2.5 text-sm font-semibold text-slate-900 transition hover:bg-[#45f13c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-50"
-//         >
-//           <Icon
-//             name="sparkles"
-//             className={`h-4 w-4 ${status === "generating" ? "animate-spin" : ""}`}
-//           />
-//           {status === "generating" ? "Generating…" : "Click Here to Generate"}
-//         </button>
-//       </div>
-
-//       {/* Audio controls */}
-//       <div className="relative mt-5 flex items-center gap-4">
-//         <button
-//           onClick={toggle}
-//           disabled={!text.trim()}
-//           aria-label={playing ? "Stop" : "Play"}
-//           className="group relative flex h-12 w-12 flex-none items-center justify-center rounded-full bg-[#06a5e7] text-black shadow-lg shadow-[#06a5e7]/20 transition-all duration-300 hover:scale-110 hover:shadow-[#12e408]/30 disabled:opacity-50"
-//         >
-//           {playing && (
-//             <span className="absolute inset-0 animate-ping rounded-full bg-[#12e408]/30" />
-//           )}
-//           <Icon name={playing ? "stop" : "play"} className="relative h-5 w-5" />
-//         </button>
-
-//         {/* Audio waveform */}
-//         <div
-//           className="flex h-10 flex-1 items-center gap-[3px]"
-//           aria-hidden="true"
-//         >
-//           {Array.from({ length: 34 }).map((_, i) => (
-//             <span
-//               key={i}
-//               className={`w-[3px] flex-1 rounded-full ${
-//                 playing
-//                   ? "animate-[wave_0.8s_ease-in-out_infinite] bg-[#12e408] motion-reduce:animate-none"
-//                   : "bg-white/60"
-//               }`}
-//               style={{
-//                 height: `${25 + Math.abs(Math.sin(i * 0.8)) * 75}%`,
-//                 animationDelay: `${(i % 8) * 90}ms`,
-//               }}
-//             />
-//           ))}
-//         </div>
-
-//         <span className="whitespace-nowrap text-xs text-white/50">
-//           {text.length}/300
-//         </span>
-//       </div>
-
-//       {/* Generation summary */}
-//       <div aria-live="polite" className="relative">
-//         {summary && (
-//           <div className="anim fadein mt-5 rounded-[4px] border border-white/20 bg-black/20 p-4">
-//             <div className="flex items-center justify-between gap-3">
-//               <p className="flex items-center gap-2 text-sm font-semibold text-white">
-//                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#12e408] text-slate-900">
-//                   <Icon name="check" className="h-3.5 w-3.5" />
-//                 </span>
-//                 Generation summary
-//               </p>
-//               <button
-//                 onClick={copy}
-//                 className="rounded-full border border-white/25 px-3 py-1 text-xs font-medium text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-//               >
-//                 {copied ? "Copied" : "Copy summary"}
-//               </button>
-//             </div>
-//             <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
-//               {rows.map(([k, v]) => (
-//                 <div key={k}>
-//                   <dt className="text-white/50">{k}</dt>
-//                   <dd className="font-medium text-white">{v}</dd>
-//                 </div>
-//               ))}
-//             </dl>
-//           </div>
-//         )}
-//       </div>
-//     </div>
-//   );
-// }
 
 /* ───────────── Minimal SVGs for the team showcase ───────────── */
 const L = {
@@ -1158,27 +902,8 @@ function VideoSection() {
         <div className=" rounded-[4px] ">
           <div className="relative overflow-hidden ">
             <div className="">
-              <Demo />
-              {/* <Demo /> */}
+              <Demo />     
             </div>
-            {/* <video ref={ref} className="h-full w-full object-cover" poster={VIDEO_POSTER} controls={started} playsInline preload="metadata" onEnded={() => setStarted(false)} aria-label="Text to speech demo video">
-              <source src={VIDEO_SRC} type="video/mp4" onError={() => setFailed(true)} />
-            </video>
-            {!started && !failed && (
-              <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-t from-[#2d56d7]/70 to-transparent">
-                <button onClick={() => play()} aria-label="Play demo video" className="relative flex h-20 w-20 items-center justify-center rounded-full bg-[#12e408] text-slate-900 transition hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-                  <span className="anim ping absolute inset-0 rounded-full bg-[#12e408]" />
-                  <Icon name="play" className="relative h-8 w-8 fill-current" />
-                </button>
-              </div>
-            )}
-            {failed && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#2d56d7] p-6 text-center text-white">
-                <Icon name="wave" className="h-10 w-10" />
-                <p className="font-semibold">Demo video coming soon</p>
-                <p className="text-sm text-white/80">Add your file at public{VIDEO_SRC}</p>
-              </div>
-            )} */}
           </div>
         </div>
       </div>
@@ -1266,12 +991,7 @@ export default function TextToSpeechPage() {
                 & Hinglish. Built for voice agents, contact centers and content
                 teams.
               </SoftBlurIn>
-              {/* <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/contact" className="group inline-flex items-center gap-2 rounded-full bg-[#12e408] px-7 py-3 font-semibold text-slate-900 transition hover:bg-[#45f13c]">
-                Start building <Icon name="arrow" className="h-4 w-4 transition group-hover:translate-x-1" />
-              </Link>
-              <a href="#video" className="inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-3 font-semibold transition hover:bg-white/10"><Icon name="play" className="h-4 w-4 fill-current" /> Watch demo</a>
-            </div> */}
+            
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button href="/" label="Click to Download PDF" />
               </div>
@@ -1281,16 +1001,7 @@ export default function TextToSpeechPage() {
             </div>
           </div>
 
-          {/* Language marquee */}
-          {/* <div className="relative border-t border-white/10 py-4" aria-label="Supported languages">
-          <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
-            <ul className="marquee flex w-max gap-3">
-              {[...languages, ...languages].map((l, i) => (
-                <li key={i} className="rounded-full border border-white/15 px-4 py-1.5 text-sm text-white/70" aria-hidden={i >= languages.length}>{l}</li>
-              ))}
-            </ul>
-          </div>
-        </div> */}
+         
         </section>
 
         <section>

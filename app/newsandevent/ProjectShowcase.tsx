@@ -16,7 +16,7 @@ export interface Project {
   images: string[];
   subtitle?: string; // e.g. "Photography by Teo Mori"
   category?: string; // e.g. "Fragrance"
-  onBack: () => void;
+ 
 }
 
 interface ProjectDetailsProps {
@@ -190,7 +190,7 @@ const Gallery: React.FC<{
           {heading}
         </div>
       ) : (
-        <div className="grid grid-cols-2 md:grid-cols-3 auto-rows-[180px] md:auto-rows-[320px] gap-2   rounded-[4px] overflow-hidden">
+        <div className="grid grid-cols-2 md:grid-cols-3 auto-rows-[120px] md:auto-rows-[260px] gap-2   rounded-[4px] overflow-hidden">
           {Array.from({ length: shown }, (_, slot) => {
             const src = images[(start + slot) % count];
             // On mobile the first tile is full width; so is a leftover last tile

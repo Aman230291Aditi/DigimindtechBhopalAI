@@ -69,7 +69,7 @@ const aboutData = [
     title: "Values and Beliefs",
     description:
       "Integrity, Innovation, Customer Focus, Accountability, Collaboration, Continuous Learning",
-    link: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=500&auto=format&fit=crop",
+   link: "/images/about/AIsoftware.jpg",
     color: "#ed649e",
     image: "/images/banner/st4.webp",
   },
@@ -78,7 +78,7 @@ const aboutData = [
     title: "Digimind AI for the enterprise",
     description:
       "In 2025, we launched DIGIMIND AI, an intelligent platform that transforms data into actionable insights and automates complex processes. Our expertise spans AI/ML, Computer Vision, Document Intelligence, and Speech Technologies. We also deliver SCADA solutions, Water Treatment Plant Automation, and Industrial Hardware Integration. By combining intelligent software with advanced hardware, we help businesses improve operational efficiency, optimize resources, and drive innovation.",
-    link: "https://images.unsplash.com/photo-1506792006437-256b665541e2?w=500&auto=format&fit=crop",
+    link: "/images/about/ai.png",
     color: "#cf491d",
     image: "/images/banner/st5.webp",
   },

@@ -40,7 +40,7 @@ const TABS_CONTENT: TabData[] = [
     quote:
       "Digimind Technology Services Pvt. Ltd. is a team of experienced, energetic, and skilled IT professionals committed to delivering customized technology solutions that enhance productivity and give businesses a competitive edge in today’s evolving digital landscape.\n \n With expertise in software development, project management, and diverse business domains, we leverage moderntechnologies to address complex business challenges and streamline operations. Our capabilities span enterprise applications, web and mobile development, AI and machine learning, cloud solutions, automation, and IT consulting.",
     imageSrc:
-      "https://images.unsplash.com/photo-1599566150163-29194dcaad36?q=80&w=400&auto=format&fit=crop",
+      "/images/about/who_we_ are.webp",
     type: "content",
   },
   {
@@ -49,7 +49,7 @@ const TABS_CONTENT: TabData[] = [
     quote:
       "Our focus is on understanding business requirements and delivering reliable, scalable, and innovative solutions thatsimplify operations, improve efficiency, and support long-term growth.\n \n DIGIMIND Technology can bring you the benefits of working with a partner having software skills, project management experience and domain knowledge in every aspect of Information Technology",
     imageSrc:
-      "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=400&auto=format&fit=crop",
+      "/images/about/what_We_do.png",
     type: "content",
   },
  

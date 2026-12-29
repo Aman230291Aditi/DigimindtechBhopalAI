@@ -54,7 +54,7 @@ const TiltCard: React.FC<{ project: Project; onOpen: () => void }> = ({
         className="absolute inset-0 bg-cover bg-center transition-all duration-700 ease-in-out"
         style={{ backgroundImage: `url(${project.images[imageIndex]})` }}
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-80 group-hover:opacity-95 transition-opacity z-10" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent opacity-80 group-hover:opacity-95 transition-opacity z-10" />
       <div className="absolute inset-0 p-6 flex flex-col justify-end z-20">
         <h3 className="text-xl font-bold text-white mb-2 leading-tight group-hover:-translate-y-1.5 transition-transform">
           {project.title}

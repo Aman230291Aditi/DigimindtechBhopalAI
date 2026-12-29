@@ -50,7 +50,7 @@ export const StackinCard = ({
 
   const imageScale = useTransform(scrollYProgress, [0, 1], [2, 1]);
   const scale = useTransform(progress, range, [1, targetScale]);
-  console.log(image);
+
   return (
     <div
       ref={container}

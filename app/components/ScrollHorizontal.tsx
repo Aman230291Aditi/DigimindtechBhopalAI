@@ -114,7 +114,7 @@ export default function ScrollHorizontal() {
       <div ref={containerRef} className="scroll-wrap">
         <div className="absolute inset-0 z-0">
           <MicroSlats
-            preset="storm"
+            preset="signal"
             color="#0a0a0f"
             glintColor="#2d56d7"
             backgroundColor="#0a0a0f"

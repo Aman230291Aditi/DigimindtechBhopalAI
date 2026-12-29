@@ -12,7 +12,7 @@ import {
   eyebrow,
   h2,
   title,
-  wrap,
+
 } from "@/app/components/services/ui";
 import MicroSlats from "@/components/MicroSlats";
 

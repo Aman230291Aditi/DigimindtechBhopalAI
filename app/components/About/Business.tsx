@@ -142,18 +142,7 @@ const leaders = [
     linkedin: "http://www.linkedin.com/in/shreni-jain-158947314",
     twitter: "",
     email: "",
-  },
-  {
-    id: 13,
-    name: "Muskan Gautam",
-    designation: "Procurement Associate",
-    image: "/images/teams/Muskan_Gautam.jpeg",
-     bio: "Anoop Upadhyay is Digiminid’s Chief executive officer (CEO), leading the company’s global ridesharing strategy, operations & corporate development. Over 15+ years of extensive experience in IT consulting, having developed several customized enterprise software for prestigious corporations across the globe. With a strong and influencing personality, thought-leading Entrepreneur and Strategic Advisory, he has been instrumental in effectuating various technologies like cloud, mobility, big data and analytics, to provide powerful solutions and products for clients in a wide range of industries./n/nDigimind Technology Services Pvt. Ltd. established in 2010 with an aim to revolutionize global IT solutions. He believes that with strategy and innovation every technological challenge can be addressed effectively. Digimind is the fastest growing and globally recognized IT consulting and services company, with multiple delivery centres all over the globe. Digimind is awarded by various reputed organizations for excellently delivering and providing Enterprise Software Solutions, IT consulting and Services across the globe for the past years./n/nAnoop leads a team of over 60+ professionals in 5+ global locations helping forward-looking enterprises re–imagine and transform their businesses. Known for his hands-on approach, motivational content, diligence and deep connect with his teams and clients, Anoop’s leadership style is commendable and recognized by everyone.",
-    expertise:'Leadership, strategy, operations, and digital transformation.',
-    linkedin: "",
-    twitter: "",
-    email: "",
-  },
+  }
 ];
 // --- VARIANTS ---
 const textVariants: Variants = {

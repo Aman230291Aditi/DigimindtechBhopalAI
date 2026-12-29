@@ -35,7 +35,7 @@ const solutions = [
   },
   {
     id: 2,
-    imageSrc: "/images/pmis/pmis.png",
+    imageSrc: "/images/solutions/PMIS.png",
     title: "Project Management Information System",
     description:
       "Driving the next generation of technology through continuous research, innovation, and digital transformation.",
@@ -62,7 +62,7 @@ const solutions = [
   },
   {
     id: 7,
-    imageSrc: "/images/solutions/solution5.avif",
+    imageSrc: "/images/solutions/HRMS.png",
     title: "Human resource management system",
     description:
       "Convert spoken language into accurate text with our enterprise-grade speech recognition platform.",
