@@ -1,3 +1,4 @@
+
 export type Job = {
   id: string;
   jobPositionId: number;
@@ -41,11 +42,18 @@ type JobApiResponse = {
   results: ApiJob[];
 };
 
-export const JOB_API =
-  "https://erp.applicone.com/job-posting/api/public/list/?company=4";
+// Call your Next.js API proxy instead of the external ERP API
+export const JOB_API = "/api/jobs";
 
 export async function getJobs(signal?: AbortSignal): Promise<Job[]> {
-  const response = await fetch(JOB_API, { signal });
+  const response = await fetch(JOB_API, {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+    },
+    cache: "no-store",
+    signal,
+  });
 
   if (!response.ok) {
     throw new Error(`API Error: ${response.status}`);
@@ -53,7 +61,7 @@ export async function getJobs(signal?: AbortSignal): Promise<Job[]> {
 
   const data: JobApiResponse = await response.json();
 
-  return data.results.map((item) => ({
+  return (data.results || []).map((item) => ({
     id: String(item.job_position_id),
     jobPositionId: item.job_position_id,
     code: item.position_code,
@@ -69,8 +77,8 @@ export async function getJobs(signal?: AbortSignal): Promise<Job[]> {
     skills: item.skills || [],
     responsibilities: item.responsibilities || "",
     applyUrl:
-      `https://erp.applicone.com/job-posting/public/${item.position_code}/apply/` ||
-      "",
+      item.gen_link ||
+      `https://erp.applicone.com/job-posting/public/${item.position_code}/apply/`,
   }));
 }
 
@@ -81,5 +89,7 @@ export async function getJobDetails(
 ): Promise<Job | null> {
   const jobs = await getJobs(signal);
 
-  return jobs.find((job) => job.jobPositionId === jobPositionId) || null;
+  return jobs.find(
+    (job) => job.jobPositionId === jobPositionId,
+  ) || null;
 }
