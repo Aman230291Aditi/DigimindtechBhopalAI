@@ -89,7 +89,7 @@ const leaders = [
   {
     name: "Gaurav Gupta",
  role: "Software Engineer",
-    image: "/images/teams/Gaurav_Gupta.JPEG",
+    image: "/images/teams/Gaurav_Gupta.jpeg",
     bio: "Emily leads the research division with a focus on developing next-generation genetic screening tools. Her background in RNA biology and computational genomics allows the team to accelerate target discovery.",
     linkedin: "#",
   },

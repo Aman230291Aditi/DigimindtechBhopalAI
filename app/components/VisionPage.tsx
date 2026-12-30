@@ -40,7 +40,7 @@ const TABS_CONTENT: TabData[] = [
     quote:
       "Digimind Technology Services Pvt. Ltd. is a team of experienced, energetic, and skilled IT professionals committed to delivering customized technology solutions that enhance productivity and give businesses a competitive edge in today’s evolving digital landscape.\n \n With expertise in software development, project management, and diverse business domains, we leverage moderntechnologies to address complex business challenges and streamline operations. Our capabilities span enterprise applications, web and mobile development, AI and machine learning, cloud solutions, automation, and IT consulting.",
     imageSrc:
-      "/images/about/who_we_ are.webp",
+      "/images/about/who_we_are.webp",
     type: "content",
   },
   {
