@@ -388,3 +388,7 @@ html {
   z-index: -1;
   pointer-events: none;
 }
+
+.threads-container {
+  background-color: #3b82f6;
+}

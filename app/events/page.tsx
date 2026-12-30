@@ -10,8 +10,7 @@ import type { Project } from "../newsandevent/ProjectShowcase";
 import SoftBlurIn from "../components/About/SoftBlurInProps";
 import Button from "../components/Button";
 import SocialText from "../components/SocialText";
-
-
+import Threads from "@/components/Threads";
 
 /* =========================================================
    PROJECT CARD
@@ -28,9 +27,7 @@ const TiltCard: React.FC<{
     if (!isHovering || project.images.length <= 1) return;
 
     const id = setInterval(() => {
-      setImageIndex(
-        (prev) => (prev + 1) % project.images.length
-      );
+      setImageIndex((prev) => (prev + 1) % project.images.length);
     }, 1200);
 
     return () => clearInterval(id);
@@ -100,67 +97,75 @@ export default function EventPage() {
 
   return (
     <>
-     <div className="relative isolate overflow-hidden">
-            <img
+      <div className="relative isolate overflow-hidden">
+        {/* <img
               src="/images/banner/bg_event.png"
               alt=""
               className="absolute inset-0 w-full h-full object-cover -z-20"
+            /> */}
+        <section className="mx-auto px-8 py-12 md:py-20">
+          <div className="absolute inset-0 bg-black/60 -z-10">
+            <Threads
+              color="#2d56d7"
+              lineCount={71}
+              thickness={2}
+              softness={0.9}
+              amplitude={3.2}
+              distance={0.65}
+              waves={1.05}
+              speed={1}
+              split={0.04}
+              fray={0.65}
+              angle={25}
+              taper={0.75}
+              brightness={1.55}
+              parting={0}
+              enableMouseInteraction
+              fade={0}
+              opacity={1}
+              seed={0}
             />
-            <section className="mx-auto px-8 py-12 md:py-20">
-              <div className="absolute inset-0 bg-black/60 -z-10" />
-              <div className="container mx-auto px-8 py-12 md:py-24 relative z-10">
-                <div className="w-full md:w-3/4 text-center md:text-left">
-                  <SoftBlurIn className="text-4xl md:text-6xl font-bold text-white leading-tight mb-0 block">
-                    Latest News & Events
-                  </SoftBlurIn>
-                  <SoftBlurIn className="text-white text-lg leading-relaxed mb-8 block">
-                    Discover the latest news, events, achievements, and exciting
-                    milestones at Digimind Technology. From industry insights and
-                    company announcements to team celebrations and innovations,
-                    explore what's happening across our organization. We believe
-                    every milestone tells a story of growth, collaboration, and
-                    progress.
-                  </SoftBlurIn>
-                </div>
-                <SocialText/>
-              </div>
-            </section>
           </div>
-        <section className="w-full max-w-7xl mx-auto py-16 bg-[#F5F9FF]">
-
-      {/* SECTION HEADER */}
-   
-
-      {/* PROJECT CARD GRID */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-6 md:px-8">
-
-        {projects.map((project, index) => (
-          <motion.div
-            key={project.id}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{
-              duration: 0.5,
-              delay: index * 0.1,
-            }}
-          >
-            <TiltCard
-              project={project}
-              onOpen={() => show(project)}
-            />
-          </motion.div>
-        ))}
-
+          <div className="container mx-auto px-8 py-12 md:py-20 relative z-10">
+            <div className="w-full md:w-3/4 text-center md:text-left">
+              <h5 className="text-4xl md:text-6xl font-bold text-white leading-tight mb-0 block">
+                Latest News & Events
+              </h5>
+              <p className="text-white text-lg leading-relaxed mb-8 block">
+                Discover the latest news, events, achievements, and exciting
+                milestones at Digimind Technology. 
+              </p>
+            </div>
+            {/* <SocialText /> */}
+          </div>
+        </section>
       </div>
+      <section className="w-full max-w-7xl mx-auto py-16 bg-[#F5F9FF]">
+        {/* SECTION HEADER */}
 
-      {/* VIEW MORE BUTTON */}
-      <div className="flex justify-center my-10">
-        <Button label="View More" />
-      </div>
+        {/* PROJECT CARD GRID */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-6 md:px-8">
+          {projects.map((project, index) => (
+            <motion.div
+              key={project.id}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.5,
+                delay: index * 0.1,
+              }}
+            >
+              <TiltCard project={project} onOpen={() => show(project)} />
+            </motion.div>
+          ))}
+        </div>
 
-    </section>
+        {/* VIEW MORE BUTTON */}
+        <div className="flex justify-center my-10">
+          <Button label="View More" />
+        </div>
+      </section>
     </>
-
   );
 }

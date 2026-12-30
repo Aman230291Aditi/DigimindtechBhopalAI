@@ -15,6 +15,7 @@ import Button from "../components/Button";
 import KeyStatics from "../keystatics/KeyStatics";
 import OpenRolesPage from "../components/Careers/OpenRolesPage";
 import SocialText from "../components/SocialText";
+import Threads from "@/components/Threads";
 
 /**
  * CareersPage
@@ -234,13 +235,13 @@ export default function Page() {
 
   return (
     <div className="">
-      <div className=" relative isolate overflow-hidden">
+      <div className=" relative isolate ">
         {/* ---------- Header ---------- */}
-        <img
+        {/* <img
           src="/images/banner/bg-roles.jpeg"
           alt="Background"
           className="absolute inset-0 w-full h-full object-cover -z-20"
-        />
+        /> */}
         {/* Background Video */}
         {/* <video
           autoPlay
@@ -254,29 +255,50 @@ export default function Page() {
 
         <section className="mx-auto px-8 py-12 md:py-20">
           {/* Dark Overlay */}
-          <div className="absolute inset-0 bg-black/60 -z-10" />
+          <div className="absolute inset-0 bg-black/60 -z-10">
+            <Threads
+              color="#2d56d7"
+              lineCount={71}
+              thickness={2}
+              softness={0.9}
+              amplitude={3.2}
+              distance={0.65}
+              waves={1.05}
+              speed={1}
+              split={0.04}
+              fray={0.65}
+              angle={25}
+              taper={0.75}
+              brightness={1.55}
+              parting={0}
+              enableMouseInteraction
+              fade={0}
+              opacity={1}
+              seed={0}
+            />
+          </div>
 
           {/* Content */}
-          <div className="container mx-auto px-8 py-12 md:py-24 relative z-10">
+          <div className="container mx-auto px-8 py-12 md:py-18 relative z-10">
             <div className="flex flex-col md:flex-row items-center justify-between gap-12">
               <div className="w-full md:w-3/4 text-center md:text-left">
-                <SoftBlurIn className="text-4xl md:text-6xl font-bold text-white leading-tight mb-0 block">
+                <h5 className="text-4xl md:text-6xl font-bold text-white leading-tight mb-0 block">
                   The future is a team effort
-                </SoftBlurIn>
+                </h5>
 
                 {/* <SoftBlurIn className="text-4xl md:text-4xl font-bold text-white leading-tight mb-6 block">
                   Your reputation moves faster.
                 </SoftBlurIn> */}
 
-                <SoftBlurIn className="text-white text-lg leading-relaxed mb-8 block">
-                  We&apos;re a smart, talented, and determined team. Determined to
-                  innovate and make a difference. We&apos;re not just about results
-                  for our clients, but also results for our employees – making
-                  sure every person who joins us grows, learns, and enjoys
-                  coming into work every day.
-                </SoftBlurIn>
+                <p className="text-white text-lg leading-relaxed mb-8 block">
+                  We&apos;re a smart, talented, and determined team. Determined
+                  to innovate and make a difference. We&apos;re not just about
+                  results for our clients, but also results for our employees –
+                  making sure every person who joins us grows, learns, and
+                  enjoys coming into work every day.
+                </p>
 
-             <SocialText/>
+                {/* <SocialText /> */}
               </div>
             </div>
           </div>

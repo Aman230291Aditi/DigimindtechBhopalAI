@@ -42,16 +42,18 @@ type JobApiResponse = {
   results: ApiJob[];
 };
 
-// Call your Next.js API proxy instead of the external ERP API
-export const JOB_API = "/api/jobs";
+// Direct ERP API
+export const JOB_API =
+  "https://erp.applicone.com/job-posting/api/public/list/?company=4";
 
-export async function getJobs(signal?: AbortSignal): Promise<Job[]> {
+export async function getJobs(
+  signal?: AbortSignal
+): Promise<Job[]> {
   const response = await fetch(JOB_API, {
     method: "GET",
     headers: {
       Accept: "application/json",
     },
-    cache: "no-store",
     signal,
   });
 
@@ -82,14 +84,15 @@ export async function getJobs(signal?: AbortSignal): Promise<Job[]> {
   }));
 }
 
-// Get job details using job_position_id
 export async function getJobDetails(
   jobPositionId: number,
-  signal?: AbortSignal,
+  signal?: AbortSignal
 ): Promise<Job | null> {
   const jobs = await getJobs(signal);
 
-  return jobs.find(
-    (job) => job.jobPositionId === jobPositionId,
-  ) || null;
+  return (
+    jobs.find(
+      (job) => job.jobPositionId === jobPositionId
+    ) || null
+  );
 }
