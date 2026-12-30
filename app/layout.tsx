@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import { Geist } from "next/font/google";
@@ -16,8 +15,8 @@ const articulat = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "AI | Digimind Technology",
-  description: "AI | Digimind Technology",
+  title: "Digimind Technology",
+  description: "DIGIMIND, established in 2010, is a fastgrowing enterprise solutions company capturing the market with its multi-tenanted cloud and mobile-based enterprise software.",
 };
 
 export default function RootLayout({

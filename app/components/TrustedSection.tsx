@@ -18,7 +18,11 @@ type LargeColumn = {
 };
 
 type SmallItem = { logoUrl: string; alt: string; link: string };
-type SmallGroupColumn = { type: "small-group"; width: string; items: SmallItem[] };
+type SmallGroupColumn = {
+  type: "small-group";
+  width: string;
+  items: SmallItem[];
+};
 type Column = LargeColumn | SmallGroupColumn;
 
 const textVariants: Variants = {
@@ -32,11 +36,11 @@ const textVariants: Variants = {
 
 // ---------- Data ----------
 const IMG = "../images/clients/";
-const RWS = "https://www.rws.com";
-const CASE = `${RWS}/localization/services/resources/`;
-const TRIDION = `${RWS}/content-management/tridion/resources/`;
-const UBER = `${RWS}/smallworldstudio/uber-eats-case-study/`;
-const PLATFORM_ICON = `${RWS}/media/images/solution-icons_language-platforms_tcm228-287506.svg`;
+const DMT = "";
+const CASE = `${DMT}`;
+const DIGI = `${DMT}`;
+const DMTS = `${DMT}`;
+const PLATFORM_ICON = `${DMT}`;
 
 // [file, alt, link]
 const small = (...items: [string, string, string][]): SmallGroupColumn => ({
@@ -50,27 +54,28 @@ const large = (
   title: string,
   description: string,
   link: string,
-  solutions: Solution[]
+  solutions: Solution[],
 ): LargeColumn => ({
   type: "large",
   width: "445px",
-  content: { logoUrl: IMG + file, logoAlt: title, title, description, link, solutions },
+  content: {
+    logoUrl: IMG + file,
+    logoAlt: title,
+    title,
+    description,
+    link,
+    solutions,
+  },
 });
 
-const platforms = (iconUrl: string): Solution => ({
-  label: "Language platforms",
-  href: "/localization/language-platforms/",
-  iconUrl,
-});
+// const platforms = (iconUrl: string): Solution => ({
+//   label: "Language platforms",
+//   href: "/localization/language-platforms/",
+//   iconUrl,
+  
+// });
 
-const coke = (file: string, iconUrl: string = PLATFORM_ICON) =>
-  large(
-    file,
-    "Coca-Cola Europacific Partners (CCEP)",
-    "Coca-Cola Europacific Partners (CCEP) find a more efficient and cost-effective way to meet increasing translation demand.",
-    `${CASE}coca-cola-case-study/`,
-    [platforms(iconUrl)]
-  );
+
 
 const columnsData: Column[] = [
   large(
@@ -78,53 +83,151 @@ const columnsData: Column[] = [
     "Dial 112",
     "Dial 112 is India's integrated Emergency Response Support System, providing citizens with a single helpline for police & emergency services.",
     "#",
-    [{ label: "Ai Solution", href: "/services/ai-development" }]
+    [{ label: "Ai Solution", href: "/services/ai-development" } , { label: "HRMS", href: "products/hrms" }],
   ),
-  small(["Anushka_power.png", "Uber Eats", UBER], ["Apicom.png", "Uber Eats", UBER]),
-  small(["BBC.png", "Uber Eats", UBER], ["Aurionpro.png", "Uber Eats", UBER]),
-  coke("BMC.png"),
-  small(["Biodiversity.jpg", "MP Madhyam", "#"], ["BSNL.png", "BSNL", "#"]),
-  small(["MP_Madhyam.jpg", "MP Madhyam", "#"], ["IPE.png", "IPE", "#"]),
   small(
-    ["INDIANBANK.png", "MP Madhyam", "#"],
-    ["directorateoflocalfundaudit.png.png", "AIIMS", "#"]
+    ["Anushka_power.png", "DMTS Eats", DMTS],
+    ["Apicom.png", "DMTS Eats", DMTS],
+  ),
+  small(["BBC.png", "DMTS Eats", DMTS], ["Aurionpro.png", "DMTS Eats", DMTS]),
+  large(
+    "AIIMS.png",
+    "AIIMS",
+    "AIIMS Tender EMD simplifies online Earnest Money Deposit submissions. Ensures secure transactions and transparent tender management.",
+    "#",
+    [{ label: "Fund Management System", href: "/products/fms" }],
+  ),
+  // coke("BMC.png"),
+  small(["directorateoflocalfundaudit.png", "directorateoflocalfundaudit", "#"], ["BSNL.png", "BSNL", "#"]),
+
+   large(
+    "Nirasys.png",
+    "Nirasys",
+    "Niraysys Video Analytics provides AI-powered video surveillance and real-time monitoring. It enables intelligent detection, security analysis, and automated alerts. \n",
+    "#",
+    [{ label: "HRMS", href: "/products/fms" },{ label: "Video Analytics", href: "/products/fms" }],
+  ),
+  small(["Katyayni.jpg", "Katyayni", "#"], ["IPE.png", "IPE", "#"]),
+  small(
+    ["Jansampark.jpeg", "Jansampark", "#"],
+    ["Mercedes.png", "Mercedes", "#"],
+  ),
+  large(
+    "MP_Madhyam.jpg",
+    "Madhyam",
+    "Madhyam manages 35,000 virtual accounts for secure and efficient financial transactions, ensuring seamless payment tracking and management.",
+    "#",
+    [{ label: "Fund Management System", href: "/products/fms" }],
   ),
   small(
     ["CII.png", "Kingfisher", `${CASE}kingfisher-case-study/`],
-    ["MP_EOW.png", "Zoho", `${CASE}zoho-case-study/`]
+    ["MP_EOW.png", "EOW", "#"],
   ),
-  coke("Daimler.png"),
-  small(
-    ["MP_Police_Housing.png", "Coachhub", `${CASE}coachhub-case-study/`],
-    ["MP_Police.jpg", "china airlines", `${TRIDION}china-airlines-case-study/`]
+  // coke("Daimler.png"),
+
+  large(
+    "Laxmi.png",
+    "LAXMI",
+    "Laxmi Web SCADA IoT enables real-time industrial monitoring and control. It provides centralized data visualization, remote operations, and smart automation",
+    "#",
+    [{ label: "Web Scada IOT", href: "/products/fms" }],
   ),
-  coke("MPT.png", IMG + "MP_PWD.png"),
   small(
-    ["MSL.png", "Raddison", `${TRIDION}radisson-hotel-group-case-study/`],
-    ["Nokia.png", "Intralox", `${TRIDION}intralox-case-study/`]
+    ["MP_Police_Housing.png", "Coachhub", "#"],
+    ["MP_Police.jpg", "MP_Police", "#"],
   ),
-  coke("Bharart_benz.png"),
+  // coke("MPT.png", IMG + "MP_PWD.png"),
+   large(
+    "Waarta.png",
+    "Waarta",
+    "Waarta Connections delivers smart SCADA, IoT, and industrial automation solutions for irrigation, water management, power, and infrastructure.",
+    "#",
+    [{ label: "ERP Soution", href: "/products/erp" }, { label: "PMIS", href: "/products/pmis" } , { label: "Web Scada IOT", href: "/products/web-scada" }],
+  ),
   small(
-    ["Novartis.png", "Horiba", `${TRIDION}horiba-medical-case-study/`],
-    ["Dompe.png", "RS components", `${RWS}/language-weaver/resources/rs-components/`]
+    ["MSL.png", "Raddison", `${DIGI}radisson-hotel-group-case-study/`],
+    ["Nokia.png", "Intralox", `${DIGI}intralox-case-study/`],
+  ),
+ large(
+    "MP_Police_Housing.png",
+    "MP Police Housing",
+    "MP Police – Technology solutions deployed for Simhastha Kumbh, including PMIS, EBG, and HRMS for efficient event, workforce, and resource management.",
+    "#",
+    [ { label: "PMIS", href: "/products/pmis" } , { label: "BG Management", href: "/products/bg-management" }],
+  ),
+  small(
+    ["Novartis.png", "Horiba", `${DIGI}horiba-medical-case-study/`],
+    [
+      "Dompe.png",
+      "RS components",
+      `${DMT}/language-weaver/resources/rs-components/`,
+    ],
+  ),
+ large(
+    "INDIANBANK.png",
+    "INDIANBANK",
+    "Indian Bank – PMIS solution for efficient project monitoring, workflow management, progress tracking, and centralized reporting.",
+    "#",
+    [ { label: "PMIS", href: "/products/pmis" }],
+  ),
+   large(
+    "ICICI.png",
+    "ICIC Bank",
+    "ICICI Bank – Digital solutions for streamlined banking operations, workflow management, process automation, and efficient data management.",
+    "#",
+    [ { label: "Fund Management System", href: "/products/fms" } , { label: "ERP", href: "/products/erp" }],
+  ),
+   large(
+    "HDFC.png",
+    "HDFC",
+    "HDFC – FMS and PMIS solutions for streamlined facility management, project monitoring, workflow automation, and centralized reporting.",
+    "#",
+    [ { label: "PMIS", href: "/products/pmis" } , { label: "Fund Management System", href: "/products/fms" }],
   ),
   large(
-    "People_link.png",
-    "NETGEAR",
-    "NETGEAR achieves global growth with localization services and technology",
-    `${CASE}netgear-study/`,
-    [
-      {
-        label: "Language expert services",
-        href: "/localization/language-expert-services/",
-        iconUrl: IMG + "Primus.png",
-      },
-      platforms(IMG + "Rewa_MC.png"),
-    ]
+    "SBI.png",
+    "SBI",
+    "SBI – FMS solutions for streamlined facility management, project monitoring, workflow automation, and centralized reporting.",
+    "#",
+    [{ label: "Fund Management System", href: "/products/fms" }],
   ),
   small(
-    ["WCD.jpg", "Best Buy", `${RWS}/language-weaver/resources/best-buy-canada/`],
-    ["Wurth.png", "Panasonics", `${TRIDION}panasonic-case-study/`]
+    [
+      "WCD.jpg",
+      "Best Buy",
+      `${DMT}/language-weaver/resources/best-buy-canada/`,
+    ],
+    ["Wurth.png", "Panasonics", `${DIGI}panasonic-case-study/`],
+  ),
+
+   large(
+    "BMC.png",
+    "BMC",
+    "BMC Bhopal – PMIS solution for project monitoring, work progress tracking, resource management, and centralized reporting.",
+    "#",
+    [{ label: "PMIS", href: "/products/pmis" }],
+  ),
+   large(
+    "MP_PWD.png",
+    "MPPWD",
+    "MP PWD Bhopal – PMIS solution for project monitoring, work progress tracking, resource management, and centralized reporting.",
+    "#",
+    [{ label: "PMIS", href: "/products/pmis" }],
+  ),
+   large(
+    "MPRDC.png",
+    "MPRDC",
+    "MPRDC – PMIS solution for project monitoring, work progress tracking, resource management, and centralized reporting.",
+    "#",
+    [{ label: "PMIS", href: "/products/pmis" }],
+  ),
+  small(
+    ["Rewa_MC.png", "REWA", "#"],
+    ["Primus.png", "Primus", "#"],
+  ),
+  small(
+    ["Technosys.png", "Technosys", "#"],
+    ["Knight.jpg", "Knight", "#"],
   ),
 ];
 
@@ -138,14 +241,14 @@ const ColumnRenderer = ({ column }: { column: Column }) => {
           <div className="bg-white border rounded-md ">
             <div className="grid_cards__card border-b px-6 py-6 pb-7">
               <div className="grid_cards__card_content">
-                <a
-                  href={content.link}
+                <div
+                  // href={content.link}
                   className="card_inner card_inner__link block"
-                  target="_blank"
+                  // target="_blank"
                   rel="noopener noreferrer"
                 >
                   <div className="text_header">
-                    <div className="card-logo mb-4">
+                    <div className="card-logo mb-2">
                       <img
                         alt={content.logoAlt}
                         className="card-logo-image h-[70px] w-[70px] object-contain"
@@ -159,12 +262,12 @@ const ColumnRenderer = ({ column }: { column: Column }) => {
                       <p className="text-sm">{content.description}</p>
                     </div>
                   </div>
-                </a>
+                </div>
               </div>
             </div>
             <div className="grid_cards__card px-6 py-6">
               <div className="grid_cards__card_content">
-                <div className="card_inner card_buttons buttons--row flex flex-wrap gap-2 mt-4">
+                <div className="card_inner card_buttons buttons--row flex flex-wrap gap-2">
                   <div className="text_header__tagline text-xs font-semibold text-gray-500 w-full">
                     Solutions used
                   </div>
@@ -172,16 +275,17 @@ const ColumnRenderer = ({ column }: { column: Column }) => {
                     <a
                       key={idx}
                       href={solution.href}
-                      className="btn btn--small btn--outline btn--light inline-flex items-center gap-1 px-3 py-1 border border-gray-300 rounded-full text-sm hover:bg-gray-50"
+                      className="btn btn--small btn--outline btn--light inline-flex items-center gap-1 px-3 py-1 border border-gray-300 rounded-[4px] text-sm hover:bg-gray-50"
                     >
                       <span className="icon">
-                        <img
+                        <svg className="left-icon-image w-3 h-3" version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 297"><g id="Digimind_fav-removebg-preview"><path id="Path 0" className="s0" d="m153.38 2.25c-1.69 1.24-15.3 14.63-30.25 29.75-14.95 15.13-27.19 27.73-27.2 28-0.01 0.27 0.56 1.05 1.28 1.71 0.98 0.93 17.89 1.29 70.29 1.5l69 0.29c0.03 9.3 0.14 40.91 0.27 76.25 0.22 60.44 0.33 64.25 1.98 64.24 0.96 0 14.9-13.17 30.98-29.25l29.22-29.24c0.05-133.27-0.14-142.69-1.45-144-1.3-1.3-10.59-1.5-71.27-1.5h-69.78z"></path><path id="Path 1" className="s1" d="m33.15 122.25c-22.48 22.35-29.27 29.66-28.78 31 0.59 1.64 4.85 1.75 70.13 1.75h69.5c0 107.73 0.23 139.68 0.5 140.5 0.28 0.82 1.06 1.51 1.75 1.51 0.69 0.01 14.4-13.15 30.47-29.25l29.22-29.26c0.06-142.51 0.03-143.51-1.94-144.5-1.28-0.64-27.24-1-71.72-1h-69.71z"></path></g></svg>
+                        {/* <img
                           src={solution.iconUrl}
                           className="left-icon-image w-5 h-5"
                           alt="ai icon"
                           width="24"
                           height="24"
-                        />
+                        /> */}
                       </span>
                       <span className="btn--text">{solution.label}</span>
                     </a>
@@ -199,11 +303,11 @@ const ColumnRenderer = ({ column }: { column: Column }) => {
     <div className="mq-column flex-shrink-0" style={{ width: "100%" }}>
       <div className="mq-column-group flex flex-col gap-4">
         {column.items.map((item, idx) => (
-          <a
+          <div
             key={idx}
-            href={item.link}
+            // href={item.link}
             className="grid_cards__card bg-white border border-gray-200 rounded-md p-6 flex items-center justify-center h-[160px] hover:shadow-md transition-shadow"
-            target="_blank"
+          
             rel="noopener noreferrer"
           >
             <div className="grid_cards__card_content">
@@ -218,7 +322,7 @@ const ColumnRenderer = ({ column }: { column: Column }) => {
                 />
               </div>
             </div>
-          </a>
+          </div>
         ))}
       </div>
     </div>
@@ -239,7 +343,8 @@ export default function TrustedMarquee() {
     const track = trackRef.current;
     if (!track) return;
     const copy = track.children[columnsData.length] as HTMLElement;
-    const setWidth = copy.offsetLeft - (track.children[0] as HTMLElement).offsetLeft;
+    const setWidth =
+      copy.offsetLeft - (track.children[0] as HTMLElement).offsetLeft;
     if (!setWidth) return;
     offset.current = (offset.current + dx) % setWidth;
     if (offset.current > 0) offset.current -= setWidth;
@@ -252,7 +357,8 @@ export default function TrustedMarquee() {
     const tick = (now: number) => {
       const seconds = Math.min(Math.max(now - last, 0) / 1000, 0.05);
       last = now;
-      if (!hovering.current && !drag.current.active) move(-PX_PER_SECOND * seconds);
+      if (!hovering.current && !drag.current.active)
+        move(-PX_PER_SECOND * seconds);
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
@@ -298,7 +404,8 @@ export default function TrustedMarquee() {
             variants={textVariants}
             className="text-gray-500 text-sm md:text-sm max-w-2xl mx-auto mt-2 text-center"
           >
-            We offer innovative consulting to help your business excel in a dynamic world
+            We offer innovative consulting to help your business excel in a
+            dynamic world
           </motion.p>
         </div>
 
@@ -314,7 +421,12 @@ export default function TrustedMarquee() {
           }}
           onPointerDown={(e) => {
             if (e.button !== 0) return;
-            drag.current = { active: true, moved: false, startX: e.clientX, lastX: e.clientX };
+            drag.current = {
+              active: true,
+              moved: false,
+              startX: e.clientX,
+              lastX: e.clientX,
+            };
           }}
           onPointerMove={(e) => {
             const d = drag.current;
