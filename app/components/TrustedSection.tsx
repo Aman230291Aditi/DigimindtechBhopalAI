@@ -35,7 +35,7 @@ const textVariants: Variants = {
 };
 
 // ---------- Data ----------
-const IMG = "../images/clients/";
+const IMG = "/images/clients/";
 const DMT = "";
 const CASE = `${DMT}`;
 const DIGI = `${DMT}`;

@@ -5,7 +5,7 @@ import Navbar from "./components/Navbar";
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
 import Footer from "./components/Footer";
-
+import SmoothScroll from "./components/SmoothScroll";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -16,7 +16,8 @@ const articulat = localFont({
 
 export const metadata: Metadata = {
   title: "Digimind Technology",
-  description: "DIGIMIND, established in 2010, is a fastgrowing enterprise solutions company capturing the market with its multi-tenanted cloud and mobile-based enterprise software.",
+  description:
+    "DIGIMIND, established in 2010, is a fastgrowing enterprise solutions company capturing the market with its multi-tenanted cloud and mobile-based enterprise software.",
 };
 
 export default function RootLayout({
@@ -27,9 +28,11 @@ export default function RootLayout({
   return (
     <html lang="en" className={cn("font-sans", geist.variable)}>
       <body className={articulat.className}>
-        <Navbar />
-        {children}
-        <Footer />
+        <SmoothScroll>
+          <Navbar />
+          {children}
+          <Footer />
+        </SmoothScroll>
       </body>
     </html>
   );

@@ -1,13 +1,5 @@
 "use client";
-/**
- * AccessForm: single-file component (the right-hand section).
- * Needs: react, motion (npm i motion), Tailwind CSS.
- *
- * Props
- *  - onSubmit(values): optional async handler. Throw an Error to show its message.
- *    Without it the form simulates a 1.2 s request.
- *  - privacyHref: link for the privacy policy line.
- */
+
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { AnimatePresence, motion, useAnimationControls, type Variants } from "motion/react";
 import Button from "./Button";

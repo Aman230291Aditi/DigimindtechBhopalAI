@@ -4,41 +4,26 @@ import { AISolution } from "./aiSolution/AISolution";
 import KeyStatics from "./keystatics/KeyStatics";
 import WorkTogether from "./components/WorkTogether";
 import VisionPage from "./components/VisionPage";
-import Solut from "./components/Solut";
-import { Testimonials } from "./components/Testimonials";
-
+// import { Testimonials } from "./components/Testimonials";
 import NewsAndEvents from "./components/NewsAndEvents";
 import TrustedSection from "./components/TrustedSection";
-
-// import ServicesSlider from "./components/ServicesSlider";
-import Solutionss from "./solutions/Solutionss";
 import ScrollHorizontal from "./components/ScrollHorizontal";
-import Clients from "./components/Clients/Clients";
 import IndustriesMarquee from "./components/IndustriesMarquee/IndustriesMarquee";
-// import Test from "./components/Test";
-// import ExpertDetails from "./components/ExpertDetails";
-// import PortfolioPage from "./solutions/PortfolioPage";
+import Business from "./components/About/Business";
+import ScrollRevealParagraph from "./components/About/ScrollRevealParagraph";
+import HoverCanvas from "./hook/HoverCanvas";
 // import Banner from "./components/Banner";
-// import Clients from "./components/Clients";
-// import SliderExample from "./components/SliderExample";
-// import SolutionSlider from "./components/ServicesSlider";
-// import Image from "next/image";
-// import ServicesSlider from "./components/ServicesSlider";
-
-// import LiquidChrome from "./components/LiquidChrome";
 // import SplashCursor from "./components/SpalshColor";
 export default function Home() {
   return (
     <div className="h-full">
+      {/* <GlobeFlights/> */}
       <main>
+  
         <HeroSlider />
         <AISolution />
         <SolutionSection />
-        <ScrollHorizontal />
-
-        {/* <Solut/> */}
-
-        {/* <ServicesSlider /> */}
+        <ScrollHorizontal />  
         <KeyStatics />
         <IndustriesMarquee
           items={[
@@ -51,18 +36,12 @@ export default function Home() {
             "Fintech",
           ]}
         />
-        {/* <LiquidChrome/> */}
+     
         {/* <SplashCursor/> */}
-        <VisionPage />
-        {/* <PortfolioPage /> */}
-        {/* <Clients /> */}
-
-        {/* <ExpertDetails/>  Details page of CEO     */}
-        {/* <Solutionss /> */}
+        <VisionPage /> 
         <NewsAndEvents />
         {/* <Testimonials /> */}
         <TrustedSection />
-        {/* <Clients/> */}
         <WorkTogether />
         {/* <Banner/> */}
       </main>

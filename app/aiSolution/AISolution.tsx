@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import SoftBlurIn from "../components/About/SoftBlurInProps";
+import ScrollRevealParagraph from "../components/About/ScrollRevealParagraph";
 // --- Data for the image accordion ---
 const accordionItems = [
   {
@@ -111,7 +112,7 @@ export function AISolution() {
               business. We work with the world's leading forest products, paper.
             </SoftBlurIn>
           </div>
-
+  
           {/* Right Side: Image Accordion */}
           <div className="w-full md:w-1/2">
             {/* Changed flex-col to flex-row to keep the layout consistent */}
