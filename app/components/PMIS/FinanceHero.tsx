@@ -19,7 +19,7 @@ const FinanceHero = () => {
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-12">
         {/* LEFT CONTENT */}
         <div className="space-y-6">
-          <h1 className="text-4xl md:text-4xl font-bold text-gray-900 leading-tight mb-2">
+          <div className="text-4xl md:text-4xl font-bold text-gray-900 leading-tight mb-2">
             Manage Your Project Easier at
             <br />
             <motion.h2
@@ -43,7 +43,7 @@ const FinanceHero = () => {
                 Digimind PMIS
               </motion.span>
             </motion.h2>
-          </h1>
+          </div>
 
           <p className="text-sm leading-7 font-medium md:text-md text-gray-800">
             Digimind – PMIS is a comprehensive project planning and monitoring
